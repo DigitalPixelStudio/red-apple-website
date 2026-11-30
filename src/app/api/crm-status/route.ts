@@ -14,7 +14,7 @@ const Schema = z.object({
 
 type CustomerRow = { id: string; phone?: string | null };
 type RepairRow = {
-  id: string; token: string; device: string; issue: string;
+  id: string; token: string; customer_id?: string | null; device: string; issue: string;
   status: string; created_at?: string | null;
 };
 type InvoiceRow = { code?: string | null; repair_id?: string | null; phone?: string | null };
@@ -110,7 +110,7 @@ export async function POST(request: Request) {
   try {
     // Resolve the repair by its unique ticket token before checking the phone.
     let repairs = await getRows<RepairRow>(baseUrl, key, "repairs", {
-      select: "id,token,device,issue,status,created_at",
+      select: "id,token,customer_id,device,issue,status,created_at",
       token: `eq.${ticket}`, is_test: "eq.false", limit: "1",
     });
 
@@ -124,7 +124,7 @@ export async function POST(request: Request) {
       invoice = invoices[0];
       if (invoice?.repair_id) {
         repairs = await getRows<RepairRow>(baseUrl, key, "repairs", {
-          select: "id,token,device,issue,status,created_at",
+          select: "id,token,customer_id,device,issue,status,created_at",
           id: `eq.${invoice.repair_id}`, is_test: "eq.false", limit: "1",
         });
       }
