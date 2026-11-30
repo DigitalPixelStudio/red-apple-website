@@ -18,9 +18,10 @@ import { CONTENT_CATEGORY, CITY } from "@/lib/seo/adsTargeting";
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
 // NEXT_PUBLIC_GTAG_ID is canonical; NEXT_PUBLIC_GA_ID is the repo's existing slot.
 const GTAG_ID = process.env.NEXT_PUBLIC_GTAG_ID || process.env.NEXT_PUBLIC_GA_ID || "";
+const BING_UET_ID = process.env.NEXT_PUBLIC_BING_UET_ID || "";
 
 /** True when at least one ad destination is configured. */
-export const AD_SIGNALS_READY = Boolean(META_PIXEL_ID || GTAG_ID);
+export const AD_SIGNALS_READY = Boolean(META_PIXEL_ID || GTAG_ID || BING_UET_ID);
 
 // Context fields are sourced from the single ads-targeting config so events can
 // never drift from the canonical category/city used across SEO and layout.
@@ -44,6 +45,7 @@ type AdBrowser = {
   fbq?: (...args: unknown[]) => void;
   gtag?: (...args: unknown[]) => void;
   __AD_SIGNALS_CONSENT__?: boolean;
+  uetq?: { push: (...args: unknown[]) => void };
 };
 
 let consentOverride: boolean | null = null;
@@ -85,6 +87,13 @@ function emit(event: AdSignalEvent): void {
     }
     if (GTAG_ID && typeof w.gtag === "function") {
       w.gtag("event", event.event, payload);
+    }
+    if (BING_UET_ID && w.uetq && typeof w.uetq.push === "function") {
+      w.uetq.push("event", event.event, {
+        event_category: CONTENT_CATEGORY,
+        event_label: clean("service" in event ? event.service : "channel" in event ? event.channel : event.device),
+        event_value: "value" in event ? event.value : 0,
+      });
     }
   } catch {
     /* ad signals must never break the UI */
