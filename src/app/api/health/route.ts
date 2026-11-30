@@ -52,6 +52,11 @@ export async function GET() {
     services: {
       concierge: hasGemini,
       imageUnderstanding: process.env.GEMINI_IMAGE_INPUT_ENABLED === "true",
+      googleAnalytics: Boolean(process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_GTAG_ID),
+      metaPixel: Boolean(process.env.NEXT_PUBLIC_META_PIXEL_ID),
+      bingUet: Boolean(process.env.NEXT_PUBLIC_BING_UET_ID),
+      metaConversionsApi: Boolean(process.env.META_CAPI_ENDPOINT && process.env.META_CAPI_ACCESS_TOKEN),
+      bingConversionsApi: Boolean(process.env.BING_CAPI_ENDPOINT && process.env.BING_CAPI_ACCESS_TOKEN),
       leadWebhook: Boolean(process.env.LEAD_WEBHOOK_URL),
       leadStorage,
       crm,
