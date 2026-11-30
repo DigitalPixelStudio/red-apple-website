@@ -14,7 +14,7 @@ type StatusResponse = {
   error?: string;
   ticket?: string;
   phoneMasked?: string;
-  configured: boolean;
+  configured: boolean;\n  ticketFound?: boolean;\n  phoneMismatch?: boolean;
   jobNumber?: string | null;
   invoiceNumber?: string | null;
   deviceModel?: string | null;
@@ -93,7 +93,7 @@ export default function RepairStatusPage() {
                   <div className="mt-1 text-[13px] text-[#6e6e73]">Registered to <strong>{result?.phoneMasked ?? phone}</strong></div>
                 </div>
                 <div className="rounded-full bg-[#ff2d55]/10 px-4 py-2 text-[12.5px] font-bold text-[#ff2d55]">
-                  {result?.currentStage ? result.currentStage.label : "Awaiting WhatsApp confirmation"}
+                  {result?.currentStage ? result.currentStage.label : result?.phoneMismatch ? "Phone number mismatch" : "Awaiting WhatsApp confirmation"}
                 </div>
               </div>
 
