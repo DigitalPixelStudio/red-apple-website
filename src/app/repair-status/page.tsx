@@ -14,7 +14,9 @@ type StatusResponse = {
   error?: string;
   ticket?: string;
   phoneMasked?: string;
-  configured: boolean;\n  ticketFound?: boolean;\n  phoneMismatch?: boolean;
+  configured: boolean;
+  ticketFound?: boolean;
+  phoneMismatch?: boolean;
   jobNumber?: string | null;
   invoiceNumber?: string | null;
   deviceModel?: string | null;
