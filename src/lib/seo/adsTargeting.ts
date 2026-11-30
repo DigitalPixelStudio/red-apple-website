@@ -63,7 +63,7 @@ const SEED_KEYWORDS: readonly string[] = [
 ];
 
 /**
- * 25 NEW strategic positive keywords added in the v18 SEO pass.
+ * Additional strategic positive keywords for the v19 SEO pass.
  * Themes: whole-display/back-glass/front-glass/OLED/True Tone, same-day +
  * pickup intent, model+fault (the highest-converting repair query shape),
  * and other Apple-ecosystem displays. Every term is a service we actually
@@ -113,7 +113,7 @@ export const NEW_POSITIVE_KEYWORDS: readonly string[] = [
   "iPhone screen repair Indiranagar",
   "Apple device repair MG Road Bengaluru",
   "same day Apple device repair Bengaluru",
-  "free iPhone repair pickup Bengaluru",
+  "iPhone repair with free pickup Bengaluru",
 ];
 
 /**
@@ -132,7 +132,7 @@ export const ZONE_KEYWORDS: readonly string[] = Object.freeze(
   ]),
 );
 
-/** 19 hand-written new positives + 6 single-source zone positives = 25. */
+/** All hand-written service positives plus 6 single-source zone positives are deduplicated into PRIMARY_KEYWORDS. */
 export const NEW_POSITIVE_KEYWORD_COUNT =
   NEW_POSITIVE_KEYWORDS.length + ZONE_KEYWORDS.length;
 
@@ -186,7 +186,7 @@ export const NEGATIVE_KEYWORDS: readonly string[] = Object.freeze([
   "technician vacancy", "repair shop franchise", "wholesale display",
 ]);
 
-export const NEW_NEGATIVE_KEYWORD_COUNT = 48;
+export const NEW_NEGATIVE_KEYWORD_COUNT = 49;
 
 /** GA4 / Ads conversion event names. Wire these in GTM, Meta CAPI and CRM. */
 export const CONVERSION_EVENTS = {
