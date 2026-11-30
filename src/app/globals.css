@@ -5869,3 +5869,50 @@ html[data-theme="dark"] .tile-wash-violet .stage-label {
 #canvas-estimate-ipad {
   border-radius: 18px;
 }
+
+
+/* FINAL OWNER REQUEST — clean white canvas with extremely restrained ambient motion.
+   Neutral cool-white light only; no orange tint, grids, dots or decorative particles. */
+html, body, main, #__next {
+  background-color: #fff !important;
+}
+body {
+  background: #fff !important;
+  background-image: none !important;
+}
+.bg-3d, .bg-grid, .bg-orb-3d, .fx-dots {
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+}
+.light-3d {
+  background: #fff !important;
+  opacity: .55 !important;
+}
+.light-3d .l1,
+.light-3d .l2,
+.light-3d .l3 {
+  background: radial-gradient(circle, rgba(226,232,240,.22), transparent 70%) !important;
+  animation: whiteAmbientDrift 34s ease-in-out infinite alternate !important;
+}
+.light-3d .l2 { animation-delay: -11s !important; }
+.light-3d .l3 { animation-delay: -22s !important; }
+.light-3d::after {
+  background:
+    radial-gradient(ellipse 42% 30% at 18% 22%, rgba(241,245,249,.24), transparent 72%),
+    radial-gradient(ellipse 38% 30% at 82% 70%, rgba(226,232,240,.20), transparent 72%) !important;
+  animation: whiteAmbientDrift 42s ease-in-out infinite alternate !important;
+}
+@keyframes whiteAmbientDrift {
+  from { transform: translate3d(-.6%, -.3%, 0) scale(1); opacity: .48; }
+  to   { transform: translate3d(.6%, .3%, 0) scale(1.025); opacity: .78; }
+}
+.site-header {
+  background: rgba(255,255,255,.96) !important;
+  background-image: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .light-3d .l1, .light-3d .l2, .light-3d .l3, .light-3d::after {
+    animation: none !important;
+  }
+}
