@@ -1363,19 +1363,23 @@
             const layoutFit = isLargeScreen && isLowerStage && isMacbook ? 0.86 : 1;
             // MODEL_CAMERA_ZOOM_BOOST: camera-only framing; hero and laptop stay unchanged.
             // Machinery gets a measured stronger fill; other non-hero models get a modest increase.
-            const machineZoom = isLargeScreen ? 1.05 : 0.86;
+            const machineZoom = isLargeScreen ? 1.05 : 0.86; // keep OCA press unchanged
+            const machine90LZoom = isLargeScreen ? 1.02 : 0.84;
+            const machine958Zoom = isLargeScreen ? 1.08 : 0.90;
             // FINAL CAMERA TUNING: a very small zoom-out for the architecture,
             // iPad and free-pickup stages; the 90L chamber gets an even subtler
             // adjustment. Camera-only values preserve mesh scale, materials,
             // lighting, animation, texture resolution and renderer quality.
-            const machine90LZoom = isLargeScreen ? 0.98 : 0.80;
+            // Slight, isolated camera-only zoom increases for the bubble chamber and UV laser.
             const isTbk90L = id === 'canvas-tbk-90l';
             const isAirpods = id === 'canvas-airpods';
             const isComponentArchitecture = id === 'canvas-internals';
             const isEstimateTablet = id === 'canvas-estimate-ipad';
             const isPickupModel = id === 'canvas-pickup-iphone';
             const modelZoom = id === 'canvas-hero' ? 1.04
-              : isTbkMachine ? (isTbk90L ? machine90LZoom : machineZoom)
+              : id === 'canvas-tbk-90l' ? machine90LZoom
+              : id === 'canvas-tbk-958' ? machine958Zoom
+              : isTbkMachine ? machineZoom
               : isMacbook ? 1.14
               : isAirpods ? 1.05
               : (isComponentArchitecture || isEstimateTablet || isPickupModel) ? 1.04
