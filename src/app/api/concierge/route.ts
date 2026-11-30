@@ -10,7 +10,8 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 40;
 
 // Current stable Flash family, ordered for reliable low-latency fallback.
-const MODELS = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"] as const;
+// Text-first path uses Flash-Lite for lower latency; fallbacks preserve capability.
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash"] as const;
 const IMAGE_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"] as const;
 const BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 // Image forwarding is controlled per deployment; preview uses the free Gemini tier with the privacy disclosure shown on-site.
