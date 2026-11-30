@@ -1569,3 +1569,29 @@ html:not([data-motion="off"]) .text-brand-grad {
   background-position: 0 50% !important;
   filter: none !important;
 }
+
+
+/* TARGETED DARK-MODE READABILITY — the doorstep standards panel intentionally
+   keeps its pale warm surface; its copy must therefore remain dark and legible. */
+html[data-theme="dark"] [class*="from-orange-50"][class*="via-amber-50"] {
+  color-scheme: light !important;
+  color: #29221d !important;
+}
+html[data-theme="dark"] [class*="from-orange-50"][class*="via-amber-50"] h2,
+html[data-theme="dark"] [class*="from-orange-50"][class*="via-amber-50"] p,
+html[data-theme="dark"] [class*="from-orange-50"][class*="via-amber-50"] li,
+html[data-theme="dark"] [class*="from-orange-50"][class*="via-amber-50"] strong {
+  color: #29221d !important;
+}
+html[data-theme="dark"] [class*="from-orange-50"][class*="via-amber-50"] .text-red-600 {
+  color: #b91c1c !important;
+}
+html[data-theme="dark"] [class*="from-orange-50"][class*="via-amber-50"] .text-brand-grad {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+/* Hero iPhone only: a restrained saturation trim to better match the real
+   iPhone 17 Pro Max finish. Other 3D canvases and site imagery are untouched. */
+#canvas-hero {
+  filter: saturate(.90) !important;
+}
