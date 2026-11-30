@@ -1648,7 +1648,7 @@
           const padGeo = new THREE.ExtrudeGeometry(roundedShape(2.4, 3.05, 0.16), { depth: 0.07, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3 });
           padGeo.center();
           const pad = new THREE.Mesh(padGeo, silverMat);
-          const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.22, 2.86), screenMat);
+          const scr = new THREE.Mesh(new THREE.ShapeGeometry(roundedShape(2.22, 2.86, 0.13), 16), screenMat);
           scr.position.z = 0.055;
           const cam = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.05), darkObs);
           cam.position.set(-0.82, 1.15, -0.06);
