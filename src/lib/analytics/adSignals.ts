@@ -91,7 +91,7 @@ function emit(event: AdSignalEvent): void {
     if (BING_UET_ID && w.uetq && typeof w.uetq.push === "function") {
       w.uetq.push("event", event.event, {
         event_category: CONTENT_CATEGORY,
-        event_label: clean("service" in event ? event.service : "channel" in event ? event.channel : event.device),
+        event_label: clean("service" in event ? event.service : "channel" in event ? event.channel : "estimateId" in event ? event.estimateId : ""),
         event_value: "value" in event ? event.value : 0,
       });
     }
