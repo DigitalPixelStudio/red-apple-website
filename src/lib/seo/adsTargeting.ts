@@ -157,7 +157,7 @@ export const PRIMARY_KEYWORDS: readonly string[] = Object.freeze(
 export const NEGATIVE_KEYWORDS: readonly string[] = Object.freeze([
   // Original 27
   "jobs", "career", "careers", "salary", "vacancy", "hiring", "recruitment",
-  "diy", "do it yourself", "tutorial", "how to replace myself", "free",
+  "diy", "do it yourself", "tutorial", "how to replace myself", "free phone repair", "free screen replacement", "free spare parts",
   "used", "second hand", "refurbished", "wholesale", "cheap copy",
   "authorized service center", "authorised service center",
   "apple authorized", "apple authorised", "genuine apple parts",
@@ -186,7 +186,7 @@ export const NEGATIVE_KEYWORDS: readonly string[] = Object.freeze([
   "technician vacancy", "repair shop franchise", "wholesale display",
 ]);
 
-export const NEW_NEGATIVE_KEYWORD_COUNT = 49;
+export const NEW_NEGATIVE_KEYWORD_COUNT = 51;
 
 /** GA4 / Ads conversion event names. Wire these in GTM, Meta CAPI and CRM. */
 export const CONVERSION_EVENTS = {
