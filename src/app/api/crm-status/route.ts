@@ -83,7 +83,7 @@ export async function POST(request: Request) {
   const last10 = phone.slice(-10);
   const phoneMasked = maskPhone(phone);
   const whatsapp = whatsappFallback(ticket, phone);
-  const baseUrl = (process.env.CRM_SUPABASE_URL || process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\\/$/, "");
+  const baseUrl = (process.env.CRM_SUPABASE_URL || process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
   const key = process.env.CRM_SUPABASE_READONLY_KEY ||
     process.env.CRM_SUPABASE_SERVICE_ROLE_KEY ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
