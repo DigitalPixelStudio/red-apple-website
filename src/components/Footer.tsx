@@ -21,15 +21,15 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-12 xl:gap-x-10">
           {/* Brand */}
           <div className="lg:col-span-3">
-            <div className="flex items-center gap-2.5">
+            <Link href="/#top" aria-label="Red Apple Mobile Repair Store home" className="flex items-center gap-2.5">
               <span className="footer-brand-live grid h-12 w-12 place-items-center rounded-xl bg-white shadow-lg">
                 <BrandMark size={34} priority />
               </span>
-              <div>
-                <div className="font-apple text-[18px] font-extrabold tracking-tight animate-brand-breathe">Red Apple</div>
-                <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--accent2)]">Mobile Repair Store</div>
-              </div>
-            </div>
+              <span>
+                <span className="block font-apple text-[18px] font-extrabold tracking-tight animate-brand-breathe">Red Apple</span>
+                <span className="block text-[11px] font-extrabold uppercase tracking-[0.2em] text-[var(--accent2)]">Mobile Repair Store</span>
+              </span>
+            </Link>
             <p className="mt-4 text-[13.5px] leading-relaxed text-white/70">
               <span className="footer-tagline">Apple repairs, perfected.</span>{" "}
               The Apple repair specialist of Halasuru, Bengaluru — iPhone, iPad, Watch,
