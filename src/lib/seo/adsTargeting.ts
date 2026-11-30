@@ -93,6 +93,27 @@ export const NEW_POSITIVE_KEYWORDS: readonly string[] = [
   "MacBook screen replacement Bengaluru",
   "Apple Watch screen replacement Bengaluru",
   "iPhone display replacement near me",
+  // Additional model, fault and high-intent local phrases — only real services.
+  "iPhone 17 Pro Max screen repair Bengaluru",
+  "iPhone 17 Pro screen replacement Bengaluru",
+  "iPhone 16 Pro Max display repair Bengaluru",
+  "iPhone 15 Pro screen repair near me",
+  "iPhone battery replacement Halasuru",
+  "iPhone charging port repair Bengaluru",
+  "iPhone camera repair Bengaluru",
+  "iPhone motherboard repair Halasuru",
+  "iPhone water damage diagnosis Bengaluru",
+  "iPhone back glass laser repair Bengaluru",
+  "MacBook logic board repair Bengaluru",
+  "MacBook battery service Halasuru",
+  "iPad charging port repair Bengaluru",
+  "Apple Watch battery repair Bengaluru",
+  "AirPods repair Bengaluru",
+  "iPhone repair Ulsoor",
+  "iPhone screen repair Indiranagar",
+  "Apple device repair MG Road Bengaluru",
+  "same day Apple device repair Bengaluru",
+  "free iPhone repair pickup Bengaluru",
 ];
 
 /**
@@ -156,9 +177,16 @@ export const NEGATIVE_KEYWORDS: readonly string[] = Object.freeze([
   "warranty claim",
   // Remote / no-cost intent (out of scope)
   "remote support", "free repair", "online repair",
+  // Additional exclusions: accessory shopping, bypass requests and unrelated intent.
+  "buy iPhone", "new iPhone price", "iPhone price in India",
+  "screen protector", "tempered glass protector", "phone case", "phone cover",
+  "mobile accessories", "charger", "cable", "wallpaper download",
+  "iCloud bypass", "activation lock bypass", "passcode unlock", "FRP bypass",
+  "free software download", "firmware download", "repair course online",
+  "technician vacancy", "repair shop franchise", "wholesale display",
 ]);
 
-export const NEW_NEGATIVE_KEYWORD_COUNT = 28;
+export const NEW_NEGATIVE_KEYWORD_COUNT = 48;
 
 /** GA4 / Ads conversion event names. Wire these in GTM, Meta CAPI and CRM. */
 export const CONVERSION_EVENTS = {
