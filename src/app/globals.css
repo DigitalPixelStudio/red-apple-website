@@ -5916,3 +5916,48 @@ body {
     animation: none !important;
   }
 }
+
+
+/* OWNER OVERRIDE — SITE-WIDE PURE WHITE BACKGROUND.
+   This is intentionally placed last because the homepage is mounted from
+   final-site-html and its legacy final-site.css contains separate warm/dot
+   textures that are independent of the body background. */
+html, body, #__next {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+body {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+.ambient-warm,
+.ambient-clean,
+.stage-3d-box,
+.stage-3d-orange-bg,
+.stage-3d-white {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+.ambient-warm::before,
+.ambient-warm::after,
+.ambient-clean::before,
+.ambient-clean::after,
+.grid-breathe,
+.studio-laser-hairline,
+.studio-warm-glow::after {
+  background: none !important;
+  background-image: none !important;
+  opacity: 0 !important;
+}
+.ambient-orb,
+.ambient-dust,
+#ambient-particles,
+#ambient-particles canvas {
+  display: none !important;
+}
+.stage-3d-orange-bg {
+  animation: none !important;
+}
