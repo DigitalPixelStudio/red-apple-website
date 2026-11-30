@@ -12,7 +12,7 @@ const Schema = z.object({
   phone: z.string().trim().min(10).max(20),
 });
 
-type CustomerRow = { id: string };
+type CustomerRow = { id: string; phone?: string | null };
 type RepairRow = {
   id: string; token: string; device: string; issue: string;
   status: string; created_at?: string | null;
@@ -32,13 +32,17 @@ const stageKeyByStatus: Record<string, string> = {
   delivered: "completed",
 };
 
+function digitsOnly(value: string | null | undefined): string {
+  return (value ?? "").replace(/\\D/g, "");
+}
+
 function maskPhone(value: string): string {
-  const digits = value.replace(/\D/g, "");
+  const digits = digitsOnly(value);
   return digits.length > 4 ? `${"*".repeat(Math.max(0, digits.length - 4))}${digits.slice(-4)}` : "****";
 }
 
 function whatsappFallback(ticket: string, phone: string): string {
-  return wa(`Hi Red Apple, please confirm the live status of repair ticket ${ticket} registered to phone ending ${phone.replace(/\D/g, "").slice(-4)}.`);
+  return wa(`Hi Red Apple, please confirm the live status of repair ticket ${ticket} registered to phone ending ${digitsOnly(phone).slice(-4)}.`);
 }
 
 async function getRows<T>(
@@ -53,16 +57,17 @@ async function getRows<T>(
     method: "GET",
     headers: { apikey: key, Authorization: `Bearer ${key}`, Accept: "application/json" },
     cache: "no-store",
-    signal: AbortSignal.timeout(2500),
+    signal: AbortSignal.timeout(4000),
   });
   if (!response.ok) throw new Error(`crm_read_${table}_${response.status}`);
   return (await response.json()) as T[];
 }
 
 /**
- * Public repair lookup. It reads the same customers / repairs / invoices tables
- * used by Red Apple CRM. Only a phone suffix and ticket must match; no customer
- * profile, address, email, or full phone number is returned to the browser.
+ * Public repair lookup. Resolve the ticket first, then verify the supplied phone
+ * against the CRM's registered phone on the server. Normalising both values
+ * locally handles +91 prefixes, spaces, brackets and hyphens consistently.
+ * No full phone number or customer profile is returned to the browser.
  */
 export async function POST(request: Request) {
   const limited = rateLimit(request, "crm-status", 12, 60_000);
@@ -74,11 +79,11 @@ export async function POST(request: Request) {
   }
 
   const ticket = parsed.data.ticket.toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 80);
-  const phone = parsed.data.phone.replace(/\D/g, "");
+  const phone = digitsOnly(parsed.data.phone);
   const last10 = phone.slice(-10);
   const phoneMasked = maskPhone(phone);
   const whatsapp = whatsappFallback(ticket, phone);
-  const baseUrl = (process.env.CRM_SUPABASE_URL || process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
+  const baseUrl = (process.env.CRM_SUPABASE_URL || process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\\/$/, "");
   const key = process.env.CRM_SUPABASE_READONLY_KEY ||
     process.env.CRM_SUPABASE_SERVICE_ROLE_KEY ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
@@ -86,6 +91,7 @@ export async function POST(request: Request) {
 
   const empty = {
     ok: true, configured: Boolean(baseUrl && key), ticket, phoneMasked,
+    ticketFound: false, phoneMismatch: false,
     jobNumber: null as string | null, invoiceNumber: null as string | null,
     deviceModel: null as string | null, serviceType: null as string | null,
     stageStep: null as number | null, stageLabel: null as string | null,
@@ -102,37 +108,24 @@ export async function POST(request: Request) {
   }
 
   try {
-    // Red Apple CRM has customers.phone (not alt_phone). Match the final 10
-    // digits to support both local and +91-formatted phone numbers.
-    const customers = await getRows<CustomerRow>(baseUrl, key, "customers", {
-      select: "id", phone: `ilike.*${last10}`, is_test: "eq.false",
-      order: "created_at.desc", limit: "1",
-    });
-    const customerId = customers[0]?.id;
-    if (!customerId) {
-      return NextResponse.json(empty, { headers: { ...meta.headers, "Cache-Control": "no-store" } });
-    }
-
+    // Resolve the repair by its unique ticket token before checking the phone.
     let repairs = await getRows<RepairRow>(baseUrl, key, "repairs", {
       select: "id,token,device,issue,status,created_at",
-      token: `eq.${ticket}`, customer_id: `eq.${customerId}`,
-      is_test: "eq.false", order: "created_at.desc", limit: "1",
+      token: `eq.${ticket}`, is_test: "eq.false", limit: "1",
     });
 
-    let invoiceNumber: string | null = null;
+    let invoice: InvoiceRow | undefined;
     if (!repairs[0]) {
-      // CRM invoices have a phone snapshot and repair_id; there is no
-      // customer_id column on invoices.
+      // Some customers use the invoice code rather than the repair token.
       const invoices = await getRows<InvoiceRow>(baseUrl, key, "invoices", {
         select: "code,repair_id,phone", code: `eq.${ticket}`,
-        phone: `ilike.*${last10}`, is_test: "eq.false", limit: "1",
+        is_test: "eq.false", limit: "1",
       });
-      invoiceNumber = invoices[0]?.code ?? null;
-      if (invoices[0]?.repair_id) {
+      invoice = invoices[0];
+      if (invoice?.repair_id) {
         repairs = await getRows<RepairRow>(baseUrl, key, "repairs", {
           select: "id,token,device,issue,status,created_at",
-          id: `eq.${invoices[0].repair_id}`, customer_id: `eq.${customerId}`,
-          is_test: "eq.false", limit: "1",
+          id: `eq.${invoice.repair_id}`, is_test: "eq.false", limit: "1",
         });
       }
     }
@@ -142,11 +135,27 @@ export async function POST(request: Request) {
       return NextResponse.json(empty, { headers: { ...meta.headers, "Cache-Control": "no-store" } });
     }
 
-    if (!invoiceNumber) {
+    const customers = await getRows<CustomerRow>(baseUrl, key, "customers", {
+      select: "id,phone", id: `eq.${repair.customer_id}`, is_test: "eq.false", limit: "1",
+    });
+    const customer = customers[0];
+    if (!invoice) {
       const invoices = await getRows<InvoiceRow>(baseUrl, key, "invoices", {
-        select: "code", repair_id: `eq.${repair.id}`, is_test: "eq.false", limit: "1",
+        select: "code,repair_id,phone", repair_id: `eq.${repair.id}`,
+        is_test: "eq.false", limit: "1",
       });
-      invoiceNumber = invoices[0]?.code ?? null;
+      invoice = invoices[0];
+    }
+
+    const registeredDigits = digitsOnly(customer?.phone || invoice?.phone);
+    const phoneMatches = registeredDigits.length >= 10 && registeredDigits.slice(-10) === last10;
+    if (!phoneMatches) {
+      return NextResponse.json({
+        ...empty,
+        ticketFound: true,
+        phoneMismatch: true,
+        message: "We found this repair ticket, but the phone number entered does not match the number registered with the repair. Please check the registered number or ask our team on WhatsApp.",
+      }, { headers: { ...meta.headers, "Cache-Control": "no-store" } });
     }
 
     const stageKey = stageKeyByStatus[repair.status.toLowerCase()] ?? null;
@@ -154,9 +163,10 @@ export async function POST(request: Request) {
     const currentStage = stageIndex >= 0 ? REPAIR_STATUS_FLOW[stageIndex] : null;
     return NextResponse.json({
       ...empty,
+      ticketFound: true,
       ticket: repair.token,
       jobNumber: repair.token,
-      invoiceNumber,
+      invoiceNumber: invoice?.code ?? null,
       deviceModel: repair.device,
       serviceType: repair.issue,
       stageStep: stageIndex >= 0 ? stageIndex + 1 : null,
