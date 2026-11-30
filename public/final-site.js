@@ -1694,15 +1694,42 @@
 
         // 5. TBK 90L Autoclave Bubble Chamber 3D
         queueSlot(() => { registerSlot('canvas-tbk-90l', 5.9, (root) => {
+          // Detailed procedural 3D autoclave/bubble-removal chamber. No flat image
+          // substitute: the drum, front door, retaining ring, gauge and controls are
+          // real low-poly meshes and remain lightweight on mobile GPUs.
           const base = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.42, 2.0), darkObs); base.position.y = -1.15;
-          const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 0.98, 2.05, 32), slateMat); tank.rotation.x = Math.PI / 2;
+          const feet = [-0.72, 0.72].flatMap((x) => [-0.62, 0.62].map((z) => {
+            const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 0.28, 12), darkObs);
+            foot.position.set(x, -1.48, z); return foot;
+          }));
+          const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 0.98, 2.05, 40), slateMat); tank.rotation.x = Math.PI / 2;
+          const glassDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 1.48, 32), glassClear);
+          glassDrum.rotation.x = Math.PI / 2; glassDrum.material = glassClear;
+          const frontRing = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.075, 12, 40), silverMat);
+          frontRing.position.z = 1.03;
           const dPivot = new THREE.Group(); dPivot.position.set(-0.98, 0, 1.04);
-          const hatch = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.16, 32), silverMat); hatch.rotation.x = Math.PI / 2; hatch.position.x = 0.98;
-          const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.055, 12, 28), darkObs); wheel.position.set(0.98, 0, 0.15);
+          const hatch = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.16, 40), silverMat); hatch.rotation.x = Math.PI / 2; hatch.position.x = 0.98;
+          const hatchInner = new THREE.Mesh(new THREE.CircleGeometry(0.76, 32), glassClear); hatchInner.position.set(0.98, 0, 0.095);
+          const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.055, 12, 32), darkObs); wheel.position.set(0.98, 0, 0.15);
           const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.16, 16), redGlow); hub.rotation.x = Math.PI / 2; hub.position.set(0.98, 0, 0.15);
-          dPivot.add(hatch, wheel, hub);
-          root.add(base, tank, dPivot);
-          return (t) => { dPivot.rotation.y = -Math.max(0, Math.sin(t * 0.9)) * 0.72; };
+          const clampBars = [];
+          for (let k = 0; k < 4; k++) {
+            const a = (k / 4) * Math.PI * 2;
+            const clamp = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.3, 0.18), darkObs);
+            clamp.position.set(0.98 + Math.cos(a) * 0.84, Math.sin(a) * 0.84, 0.14);
+            clamp.rotation.z = a; clampBars.push(clamp);
+          }
+          dPivot.add(hatch, hatchInner, wheel, hub, ...clampBars);
+          const gaugeBody = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.1, 20), darkObs);
+          gaugeBody.position.set(-0.62, 0.68, 0.86); gaugeBody.rotation.x = Math.PI / 2;
+          const gaugeFace = new THREE.Mesh(new THREE.CircleGeometry(0.15, 24), silverMat);
+          gaugeFace.position.set(-0.62, 0.68, 0.92);
+          const controlPanel = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.62, 0.12), darkObs);
+          controlPanel.position.set(1.08, -0.38, 0.74);
+          const indicator = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), redGlow);
+          indicator.position.set(1.08, -0.22, 0.82);
+          root.add(base, tank, glassDrum, frontRing, gaugeBody, gaugeFace, controlPanel, indicator, ...feet, dPivot);
+          return (t) => { dPivot.rotation.y = -Math.max(0, Math.sin(t * 0.9)) * 0.72; indicator.material.emissiveIntensity = 0.7 + Math.sin(t * 2.1) * 0.25; };
         }, -0.35, 0.18) });;
 
         // 6. TBK-958 Cold UV Purple Laser 3D
