@@ -36,7 +36,7 @@ export default function Navbar() {
             className="h-11 w-11 shrink-0 rounded-[10px] object-contain transition-transform duration-300 group-hover:scale-[1.04]"
           />
           <span className="leading-tight">
-            <span className="brand-name block whitespace-nowrap font-apple text-[17px] font-extrabold tracking-tight">Red Apple</span>
+            <span className="brand-name block whitespace-nowrap font-apple text-[18px] font-extrabold tracking-tight">Red Apple</span>
             <span className="brand-sub block whitespace-nowrap text-[10px] font-extrabold uppercase tracking-[0.14em] sm:text-[11px] sm:tracking-[0.2em]">Mobile Repair Store</span>
           </span>
         </a>
