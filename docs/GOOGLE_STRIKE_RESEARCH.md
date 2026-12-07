@@ -88,3 +88,9 @@ Official Google Ads policy pages rechecked on 2026-11-26:
 - /api/health: ok=true; concierge, image understanding, CRM, lead storage, website lead ledger all true; customers/leads/repairs/invoices tables true; 59 models. leadWebhook=false (not configured).
 - /api/ads-diagnostics: lead storage and CRM read configured; persistent event_id dedup active; SHA-256 email/phone hashing; gclid, fbclid, msclkid captured; qualification threshold 65; Meta CAPI and Bing CAPI are false (owner endpoint/token configuration still required). Rate limiting reports best-effort per instance.
 - These false integration flags are explicit configuration gaps, not deployment omissions. Do not fabricate credentials or silently enable outbound conversion delivery.
+
+## Maintenance update — 2026-12-08
+
+- The November 23 research figures above are retained as a historical snapshot (4.9 / 1,103). The current website source of truth now displays 4.9 / 1,107; recheck the live Google Business Profile before using a count in new ads or collateral.
+- The active site does not publish self-serving `AggregateRating` review markup. The redundant meta-keyword list has been removed; page titles, descriptions, visible content and structured data remain the relevant SEO signals.
+- Referenced homepage and service-page photographs now use smaller WebP derivatives. Original image files remain unchanged and available as homepage fallbacks.

@@ -28,9 +28,10 @@ test('SEO schema and sitemap avoid self-serving ratings and fake build timestamp
   assert.doesNotMatch(sitemap, /lastModified|new Date\(\)/);
 });
 
-test('AI-facing knowledge uses the confirmed warranty and contains no raw hashtag block', () => {
+test('AI-facing knowledge uses confirmed service facts without volatile review counts', () => {
   assert.match(llms, /motherboard repairs are excluded/i);
   assert.match(llms, /Vignesh Dresses/i);
-  assert.match(llms, /1,107/);
+  assert.match(llms, /free for eligible repairs above.*₹2,999/i);
+  assert.doesNotMatch(llms, /1,107|1,103|reviews? from [0-9,]+/i);
   assert.doesNotMatch(html, /#PremiumMobileRepair/);
 });

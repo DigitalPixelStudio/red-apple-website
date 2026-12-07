@@ -74,12 +74,12 @@ export const wa = (message: string) =>
 
 // ---------- Apple ecosystem device families ----------
 export const DEVICE_FAMILIES = [
-  { id: "iphone", name: "iPhone", icon: "phone", tag: "All models", desc: "Displays, batteries, cameras, back glass & full hardware service.", img: "/images/v5/iphone-pro-max-burgundy.jpg" },
-  { id: "ipad", name: "iPad", icon: "ipad", tag: "All models", desc: "iPad, iPad Pro, iPad Air & iPad mini — screens, battery & logic.", img: "/images/v5/ipad-pro-129.jpg" },
-  { id: "watch", name: "Apple Watch", icon: "watch", tag: "All series", desc: "Screens, batteries, sensors & straps across all Watch series.", img: "/images/v5/service-watch.jpg" },
-  { id: "airpods", name: "AirPods", icon: "airpods", tag: "All generations", desc: "Battery, charging case, speaker & microphone repair.", img: "/images/v5/service-airpods.jpg" },
-  { id: "macbook", name: "MacBook", icon: "macbook", tag: "Pro · Air · Mini", desc: "MacBook Pro, Air, Mac mini & iMac — display, battery, board.", img: "/images/v5/service-macbook.jpg" },
-  { id: "software", name: "Software & Recovery", icon: "wrench", tag: "iOS · macOS · firmware", desc: "System diagnostics, signed firmware restore, boot loops and board-level storage IC repair.", img: "/images/v5/motherboard-macro.jpg" },
+  { id: "iphone", name: "iPhone", icon: "phone", tag: "All models", desc: "Displays, batteries, cameras, back glass & full hardware service.", img: "/images/optimized/v5/iphone-pro-max-burgundy.webp" },
+  { id: "ipad", name: "iPad", icon: "ipad", tag: "All models", desc: "iPad, iPad Pro, iPad Air & iPad mini — screens, battery & logic.", img: "/images/optimized/v5/ipad-pro-129.webp" },
+  { id: "watch", name: "Apple Watch", icon: "watch", tag: "All series", desc: "Screens, batteries, sensors & straps across all Watch series.", img: "/images/optimized/v5/service-watch.webp" },
+  { id: "airpods", name: "AirPods", icon: "airpods", tag: "All generations", desc: "Battery, charging case, speaker & microphone repair.", img: "/images/optimized/v5/service-airpods.webp" },
+  { id: "macbook", name: "MacBook", icon: "macbook", tag: "Pro · Air · Mini", desc: "MacBook Pro, Air, Mac mini & iMac — display, battery, board.", img: "/images/optimized/v5/service-macbook.webp" },
+  { id: "software", name: "Software & Recovery", icon: "wrench", tag: "iOS · macOS · firmware", desc: "System diagnostics, signed firmware restore, boot loops and board-level storage IC repair.", img: "/images/optimized/v5/motherboard-macro.webp" },
 ] as const;
 
 // ---------- Devices for the quote engine ----------
@@ -145,95 +145,95 @@ export const SERVICES: {
     id: "display", title: "Front Display Replacement", icon: "display",
     desc: "OLED-grade panels with True Tone, installed in ~45 minutes while you wait.",
     time: "~60 min", devices: "iPhone · iPad · MacBook",
-    featured: true, img: "/images/v5/display-panel.jpg",
+    featured: true, img: "/images/optimized/v5/display-panel.webp",
     points: ["True Tone preserved", "OEM-grade panel", "6 Months warranty"],
   },
   {
     id: "frontglass", title: "Front Glass Restoration", icon: "display",
     desc: "For devices where the original display/OLED is still suitable and only the front glass or touch layer is damaged. Eligibility is confirmed after a technician inspection — if the display itself is damaged we recommend full display replacement instead.",
     time: "Same day", devices: "iPhone · iPad · Apple Watch",
-    img: "/images/craft/before-after-screen.webp",
+    img: "/images/optimized/craft/before-after-screen.webp",
     points: ["Eligibility checked first", "Original display retained where suitable", "6 Months hardware warranty"],
   },
   {
     id: "backglass", title: "Back Glass Replacement", icon: "backglass",
     desc: "Laser-aligned factory-grade back glass. MagSafe-compatible, seamless finish.",
     time: "~60 min", devices: "iPhone 8 → 16 series",
-    featured: true, img: "/images/v5/back-glass.jpg",
+    featured: true, img: "/images/optimized/v5/back-glass.webp",
     points: ["MagSafe compatible", "Camera lens protected", "6 Months warranty"],
   },
   {
     id: "battery", title: "Battery Replacement", icon: "battery",
     desc: "High-capacity cells with a free health check before and after.",
     time: "~45 min", devices: "iPhone · iPad · Watch · MacBook",
-    img: "/images/v5/charging-port-flex.jpg",
+    img: "/images/optimized/v5/charging-port-flex.webp",
     points: ["85%+ health on hand-back", "Free health report", "6 Months warranty"],
   },
   {
     id: "camera", title: "Camera Repair", icon: "camera",
     desc: "Rear & front modules, OIS, zoom and lens replacement.",
     time: "~60 min", devices: "iPhone · iPad",
-    img: "/images/v5/triple-camera.jpg",
+    img: "/images/optimized/v5/triple-camera.webp",
     points: ["OEM modules", "OIS calibration", "6 Months warranty"],
   },
   {
     id: "charging", title: "Charging Port / Flex", icon: "charging",
     desc: "Lightning / USB-C port, charging flex and fast-charge restoration.",
     time: "~40 min", devices: "iPhone · iPad · MacBook",
-    img: "/images/v3/tech-workbench.jpg",
+    img: "/images/optimized/v3/tech-workbench.webp",
     points: ["Fast charge restored", "Data transfer tested", "6 Months warranty"],
   },
   {
     id: "water", title: "Water Damage Revival", icon: "water",
     desc: "Ultrasonic cleaning + corrosion treatment at chip level.",
     time: "Same day", devices: "iPhone · iPad · Watch",
-    img: "/images/v4/water-damage-iphone.jpg",
+    img: "/images/optimized/v4/water-damage-iphone.webp",
     points: ["Ultrasonic bath", "Corrosion treatment", "6 Months warranty"],
   },
   {
     id: "logicboard", title: "Motherboard / IC Repair", icon: "board",
     desc: "Micro-soldering, board-level diagnosis, NAND, PMIC & baseband.",
     time: "1–2 days", devices: "iPhone · iPad · MacBook",
-    img: "/images/v5/motherboard-macro.jpg",
+    img: "/images/optimized/v5/motherboard-macro.webp",
     points: ["Microscope precision", "Chip-level fix", "Quoted separately — board work excluded from standard cover"],
   },
   {
     id: "speaker", title: "Speaker / Mic / Haptics", icon: "speaker",
     desc: "Earpiece, loudspeaker, microphones and Taptic Engine.",
     time: "~40 min", devices: "iPhone · iPad",
-    img: "/images/v5/service-iphone.jpg",
+    img: "/images/optimized/v5/service-iphone.webp",
     points: ["Full audio system", "OEM parts", "6 Months warranty"],
   },
   {
     id: "os", title: "System Diagnostics & Signed Firmware Restore", icon: "settings",
     desc: "Signed iOS/iPadOS/macOS restore workflows, boot-loop diagnosis, DFU recovery and setup troubleshooting.",
     time: "30–120 min", devices: "All Apple devices",
-    img: "/images/v5/macbook-pro-latest.jpg",
+    img: "/images/optimized/v5/macbook-pro-latest.webp",
     points: ["Apple-Signed Restore", "Zero-Passcode Workflow", "6 Months Warranty"],
   },
   {
     id: "data", title: "Board-Level Storage IC Repair", icon: "data",
     desc: "Board-level diagnosis and storage IC repair when photos, chats or files are inaccessible because of hardware faults. No data outcome is promised before assessment.",
     time: "1–3 days", devices: "iPhone · iPad · Mac",
-    img: "/images/v5/data-recovery-bench.jpg",
+    img: "/images/optimized/v5/data-recovery-bench.webp",
     points: ["Board-Level Diagnosis", "Confidential Handling", "6 Months Warranty"],
   },  {
     id: "faceid", title: "Face ID & Sensor Repair", icon: "camera",
     desc: "Diagnosis for Face ID, proximity, ambient-light and front-sensor faults, with repair options confirmed after device-specific testing.",
     time: "Free diagnosis", devices: "Supported iPhone models",
-    img: "/images/v5/triple-camera.jpg",
+    img: "/images/optimized/v5/triple-camera.webp",
     points: ["Sensor-path diagnostics", "Compatibility checked first", "Quote before repair"],
   },
 ];
 
 // ---------- Repair journey ----------
 export const PROCESS_STEPS = [
-  { step: "01", title: "Walk In or WhatsApp", desc: "Tell us your device & issue. Free inspection & honest diagnosis.", icon: "chat", img: "/images/v3/store-interior.jpg" },
-  { step: "02", title: "Free Diagnosis", desc: "We open, test and show you exactly what's wrong — with photos.", icon: "search", img: "/images/v5/motherboard-macro.jpg" },
-  { step: "03", title: "Transparent Quote", desc: "Fixed price confirmed before any work. No hidden charges, ever.", icon: "price", img: "/images/v5/quote-desk.jpg" },
-  { step: "04", title: "Expert Repair", desc: "Certified technicians work with OEM-grade parts, Precision TBK Lab Equipment & signed restore workflows.", icon: "wrench", img: "/images/v3/tech-workbench.jpg" },
-  { step: "05", title: "Quality Check", desc: "Every repair passes a 32-point test — display, battery, sensors, audio.", icon: "check", img: "/images/v4/quality-testing.jpg" },
-  { step: "06", title: "6 Months Warranty", desc: "Collect your device with a written invoice. Claim any covered issue for 6 Months.", icon: "shield", img: "/images/v5/store-warranty.jpg" },
+  { step: "01", title: "Walk In or WhatsApp", desc: "Tell us your device & issue. Free inspection & honest diagnosis.", icon: "chat", img: "/images/optimized/v3/store-interior.webp" },
+  { step: "02", title: "Free Diagnosis", desc: "We open, test and show you exactly what's wrong — with photos.", icon: "search", img: "/images/optimized/v5/motherboard-macro.webp" },
+  { step: "03", title: "Transparent Quote", desc: "Fixed price confirmed before any work. No hidden charges, ever.", icon: "price", img: "/images/optimized/v5/quote-desk.webp" },
+  { step: "04", title: "Expert Repair", desc: "Certified technicians work with OEM-grade parts, Precision TBK Lab Equipment & signed restore workflows.", icon: "wrench", img: "/images/optimized/v3/tech-workbench.webp" },
+  { step: "05", title: "Quality Check", desc: "Every repair passes a 32-point test — display, battery, sensors, audio.", icon: "check", img: "/images/optimized/v4/quality-testing.webp" },
+  { step: "06", title: "6 Months Warranty", desc: "Collect your device with a written invoice. Claim any covered issue for 6 Months.", icon: "shield", img: "/images/optimized/v5/store-warranty.webp" },
 ] as const;
 
 // ---------- Repair status pipeline ----------

@@ -1,0 +1,359 @@
+{
+  "format": "WebP",
+  "quality": 82,
+  "method": 6,
+  "generatedFrom": "src/lib/final-site-html.ts and src/lib/site.ts",
+  "images": [
+    {
+      "source": "/images/craft/before-after-backglass.webp",
+      "optimized": "/images/optimized/craft/before-after-backglass.webp",
+      "sourceBytes": 90808,
+      "optimizedBytes": 77892,
+      "width": 1800,
+      "height": 1150,
+      "quality": 82
+    },
+    {
+      "source": "/images/craft/before-after-screen.webp",
+      "optimized": "/images/optimized/craft/before-after-screen.webp",
+      "sourceBytes": 95702,
+      "optimizedBytes": 81156,
+      "width": 1800,
+      "height": 993,
+      "quality": 82
+    },
+    {
+      "source": "/images/craft/uv-laser-station.webp",
+      "optimized": "/images/optimized/craft/uv-laser-station.webp",
+      "sourceBytes": 254156,
+      "optimizedBytes": 232554,
+      "width": 1200,
+      "height": 1551,
+      "quality": 82
+    },
+    {
+      "source": "/images/gallery/bench-phone-store.webp",
+      "optimized": "/images/optimized/gallery/bench-phone-store.webp",
+      "sourceBytes": 59678,
+      "optimizedBytes": 44270,
+      "width": 765,
+      "height": 1020,
+      "quality": 82
+    },
+    {
+      "source": "/images/gallery/logo-counter.jpg",
+      "optimized": "/images/optimized/gallery/logo-counter.webp",
+      "sourceBytes": 134313,
+      "optimizedBytes": 105720,
+      "width": 620,
+      "height": 1400,
+      "quality": 82
+    },
+    {
+      "source": "/images/gallery/orange-wall.jpg",
+      "optimized": "/images/optimized/gallery/orange-wall.webp",
+      "sourceBytes": 144856,
+      "optimizedBytes": 84592,
+      "width": 1361,
+      "height": 1400,
+      "quality": 82
+    },
+    {
+      "source": "/images/gallery/waiting-area.jpg",
+      "optimized": "/images/optimized/gallery/waiting-area.webp",
+      "sourceBytes": 138963,
+      "optimizedBytes": 107078,
+      "width": 1400,
+      "height": 620,
+      "quality": 82
+    },
+    {
+      "source": "/images/machines/tbk-bubble-chamber.webp",
+      "optimized": "/images/optimized/machines/tbk-bubble-chamber.webp",
+      "sourceBytes": 62866,
+      "optimizedBytes": 49856,
+      "width": 580,
+      "height": 960,
+      "quality": 82
+    },
+    {
+      "source": "/images/machines/tbk-oca-press.webp",
+      "optimized": "/images/optimized/machines/tbk-oca-press.webp",
+      "sourceBytes": 29268,
+      "optimizedBytes": 22964,
+      "width": 610,
+      "height": 600,
+      "quality": 82
+    },
+    {
+      "source": "/images/machines/tbk-uv-laser.webp",
+      "optimized": "/images/optimized/machines/tbk-uv-laser.webp",
+      "sourceBytes": 102534,
+      "optimizedBytes": 79052,
+      "width": 940,
+      "height": 1420,
+      "quality": 82
+    },
+    {
+      "source": "/images/tbk-90l-studio.webp",
+      "optimized": "/images/optimized/tbk-90l-studio.webp",
+      "sourceBytes": 155788,
+      "optimizedBytes": 109552,
+      "width": 1613,
+      "height": 2160,
+      "quality": 82
+    },
+    {
+      "source": "/images/tbk-958-studio.webp",
+      "optimized": "/images/optimized/tbk-958-studio.webp",
+      "sourceBytes": 151944,
+      "optimizedBytes": 115808,
+      "width": 1613,
+      "height": 2160,
+      "quality": 82
+    },
+    {
+      "source": "/images/tbk-oca-studio.webp",
+      "optimized": "/images/optimized/tbk-oca-studio.webp",
+      "sourceBytes": 164662,
+      "optimizedBytes": 121274,
+      "width": 1613,
+      "height": 2160,
+      "quality": 82
+    },
+    {
+      "source": "/images/v3/store-interior.jpg",
+      "optimized": "/images/optimized/v3/store-interior.webp",
+      "sourceBytes": 146353,
+      "optimizedBytes": 76928,
+      "width": 1200,
+      "height": 1500,
+      "quality": 82
+    },
+    {
+      "source": "/images/v3/tech-workbench.jpg",
+      "optimized": "/images/optimized/v3/tech-workbench.webp",
+      "sourceBytes": 89836,
+      "optimizedBytes": 34640,
+      "width": 1200,
+      "height": 797,
+      "quality": 82
+    },
+    {
+      "source": "/images/v4/quality-testing.jpg",
+      "optimized": "/images/optimized/v4/quality-testing.webp",
+      "sourceBytes": 126106,
+      "optimizedBytes": 62866,
+      "width": 1200,
+      "height": 800,
+      "quality": 82
+    },
+    {
+      "source": "/images/v4/water-damage-iphone.jpg",
+      "optimized": "/images/optimized/v4/water-damage-iphone.webp",
+      "sourceBytes": 78433,
+      "optimizedBytes": 20892,
+      "width": 1200,
+      "height": 1449,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/back-glass.jpg",
+      "optimized": "/images/optimized/v5/back-glass.webp",
+      "sourceBytes": 40207,
+      "optimizedBytes": 16796,
+      "width": 1200,
+      "height": 800,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/charging-port-flex.jpg",
+      "optimized": "/images/optimized/v5/charging-port-flex.webp",
+      "sourceBytes": 56790,
+      "optimizedBytes": 31066,
+      "width": 1200,
+      "height": 800,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/data-recovery-bench.jpg",
+      "optimized": "/images/optimized/v5/data-recovery-bench.webp",
+      "sourceBytes": 74014,
+      "optimizedBytes": 38754,
+      "width": 1200,
+      "height": 800,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/display-panel.jpg",
+      "optimized": "/images/optimized/v5/display-panel.webp",
+      "sourceBytes": 113205,
+      "optimizedBytes": 69472,
+      "width": 1200,
+      "height": 800,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/ipad-pro-129.jpg",
+      "optimized": "/images/optimized/v5/ipad-pro-129.webp",
+      "sourceBytes": 375862,
+      "optimizedBytes": 300164,
+      "width": 1200,
+      "height": 1600,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/iphone-pro-max-burgundy.jpg",
+      "optimized": "/images/optimized/v5/iphone-pro-max-burgundy.webp",
+      "sourceBytes": 293268,
+      "optimizedBytes": 111818,
+      "width": 1280,
+      "height": 1707,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/macbook-pro-latest.jpg",
+      "optimized": "/images/optimized/v5/macbook-pro-latest.webp",
+      "sourceBytes": 47136,
+      "optimizedBytes": 16956,
+      "width": 1200,
+      "height": 800,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/motherboard-macro.jpg",
+      "optimized": "/images/optimized/v5/motherboard-macro.webp",
+      "sourceBytes": 141082,
+      "optimizedBytes": 103192,
+      "width": 1200,
+      "height": 800,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/quote-desk.jpg",
+      "optimized": "/images/optimized/v5/quote-desk.webp",
+      "sourceBytes": 93598,
+      "optimizedBytes": 56674,
+      "width": 1200,
+      "height": 800,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/service-airpods.jpg",
+      "optimized": "/images/optimized/v5/service-airpods.webp",
+      "sourceBytes": 13716,
+      "optimizedBytes": 5308,
+      "width": 1200,
+      "height": 800,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/service-iphone.jpg",
+      "optimized": "/images/optimized/v5/service-iphone.webp",
+      "sourceBytes": 48843,
+      "optimizedBytes": 19708,
+      "width": 1200,
+      "height": 1800,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/service-macbook.jpg",
+      "optimized": "/images/optimized/v5/service-macbook.webp",
+      "sourceBytes": 15859,
+      "optimizedBytes": 5122,
+      "width": 1200,
+      "height": 675,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/service-watch.jpg",
+      "optimized": "/images/optimized/v5/service-watch.webp",
+      "sourceBytes": 51302,
+      "optimizedBytes": 23662,
+      "width": 1200,
+      "height": 1800,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/store-warranty.jpg",
+      "optimized": "/images/optimized/v5/store-warranty.webp",
+      "sourceBytes": 148883,
+      "optimizedBytes": 98300,
+      "width": 1200,
+      "height": 801,
+      "quality": 82
+    },
+    {
+      "source": "/images/v5/triple-camera.jpg",
+      "optimized": "/images/optimized/v5/triple-camera.webp",
+      "sourceBytes": 66758,
+      "optimizedBytes": 32606,
+      "width": 1200,
+      "height": 800,
+      "quality": 82
+    },
+    {
+      "source": "/images/craft/bench-overhead-tools.webp",
+      "optimized": "/images/optimized/craft/bench-overhead-tools.webp",
+      "sourceBytes": 376346,
+      "optimizedBytes": 340986,
+      "width": 1200,
+      "height": 1805,
+      "quality": 80
+    },
+    {
+      "source": "/images/craft/microsolder-setup.webp",
+      "optimized": "/images/optimized/craft/microsolder-setup.webp",
+      "sourceBytes": 226292,
+      "optimizedBytes": 205182,
+      "width": 1200,
+      "height": 1600,
+      "quality": 80
+    },
+    {
+      "source": "/images/craft/website-crm-desk.webp",
+      "optimized": "/images/optimized/craft/website-crm-desk.webp",
+      "sourceBytes": 279708,
+      "optimizedBytes": 252356,
+      "width": 1800,
+      "height": 1350,
+      "quality": 80
+    },
+    {
+      "source": "/images/gallery/lab-wide-three-techs.webp",
+      "optimized": "/images/optimized/gallery/lab-wide-three-techs.webp",
+      "sourceBytes": 327844,
+      "optimizedBytes": 290718,
+      "width": 1800,
+      "height": 1350,
+      "quality": 80
+    },
+    {
+      "source": "/images/gallery/store-glass-front.webp",
+      "optimized": "/images/optimized/gallery/store-glass-front.webp",
+      "sourceBytes": 185568,
+      "optimizedBytes": 162972,
+      "width": 1600,
+      "height": 1200,
+      "quality": 80
+    },
+    {
+      "source": "/images/gallery/tech-at-microscope.webp",
+      "optimized": "/images/optimized/gallery/tech-at-microscope.webp",
+      "sourceBytes": 227230,
+      "optimizedBytes": 207930,
+      "width": 1200,
+      "height": 1600,
+      "quality": 80
+    },
+    {
+      "source": "/images/gallery/tech-under-red-apple-sign.webp",
+      "optimized": "/images/optimized/gallery/tech-under-red-apple-sign.webp",
+      "sourceBytes": 212070,
+      "optimizedBytes": 188682,
+      "width": 1600,
+      "height": 1146,
+      "quality": 80
+    }
+  ]
+}

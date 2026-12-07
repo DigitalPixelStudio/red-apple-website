@@ -1590,3 +1590,49 @@ html[data-theme="dark"] [class*="from-orange-50"][class*="via-amber-50"] .text-b
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
 }
+
+/* Accessible touch targets: retain the existing visual language while making
+   frequently used controls easier to activate on phones and tablets. */
+#theme-toggle { width:44px !important; height:44px !important; min-width:44px; min-height:44px; }
+#pwa-install-button, #page-plan-pagelog,
+#btn-copy-slip, #btn-send-wa, #btn-crm-lookup, #btn-book-pickup, #btn-run-qc,
+#btn-close-ai, #btn-clear-ai, #btn-toast-open-ai,
+#ai-voice-button, #ai-speak-last, #btn-ai-photo, #ai-wa-handoff,
+.p-dev-btn, .wcard-btn, .dock-quote-btn, .dock-wa-btn { min-height:44px; }
+.wcard-btn { padding: .55rem .8rem; }
+#btn-close-ai { min-width:44px; min-height:44px; }
+#ai-voice-button, #ai-speak-last, #btn-ai-photo { padding-inline: .75rem; }
+
+/* The desktop section rail keeps its small visual dot but receives a larger
+   hit area and a programmatic name for assistive technology. */
+.page-rail-dot, .page-rail-dot.is-active {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px !important;
+  height:24px !important;
+  min-width:24px;
+  min-height:24px;
+  flex:0 0 24px;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+.page-rail-dot::before {
+  content:"";
+  display:block;
+  width:8px;
+  height:8px;
+  border-radius:9999px;
+  background:#52525b;
+  transition:transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+.page-rail-dot.is-active::before {
+  background:#dc2626;
+  transform:scale(1.35);
+  box-shadow:0 0 10px rgba(220,38,38,.55);
+}
+.page-rail-dot:hover::before { background:#ea580c; transform:scale(1.5); }
+@media (prefers-reduced-motion: reduce) {
+  .page-rail-dot::before { transition:none; }
+}

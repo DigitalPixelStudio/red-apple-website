@@ -9,7 +9,7 @@ Fetches the ten public routes with a Googlebot UA and asserts:
   (c) no duplicate brand pipes in any <title> (multiple '|' or repeated brand)
   (d) robots.txt names Googlebot, GPTBot, PerplexityBot, ClaudeBot, Applebot
   (e) llms.txt contains Bengaluru and 560008
-  (f) raw SSR HTML on '/' contains 'data-target="4.9"' and '1,103', and does
+  (f) raw SSR HTML on '/' contains 'data-target="4.9"' and a numeric verified-review count, and does
       NOT contain '1.3/5' (counter bot-proof)
   (g) source public/final-site.js has NO legacy counter-animation pattern
       ('(now - start) / dur' or 'target * ease') — number animation removed
@@ -86,7 +86,8 @@ REQUIRED_BOTS = ("Googlebot", "GPTBot", "PerplexityBot", "ClaudeBot", "Applebot"
 REQUIRED_LLMS = ("Bengaluru", "560008")
 
 # (f) counter bot-proof tokens in the server-rendered homepage HTML.
-REQUIRED_SSR = ('data-target="4.9"', "1,103")
+REQUIRED_SSR = ('data-target="4.9"',)
+REVIEW_COUNT_RE = re.compile(r"\b\d{1,3}(?:,\d{3})*\s+Verified Google Reviews\b", re.IGNORECASE)
 FORBIDDEN_SSR = ("1.3/5",)
 
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
@@ -304,16 +305,19 @@ def main() -> int:
 
     # (f) counter bot-proof: canonical rating/review must be in raw SSR HTML.
     missing_ssr = [token for token in REQUIRED_SSR if token not in home]
+    has_review_count = bool(REVIEW_COUNT_RE.search(home))
     bad_ssr = [token for token in FORBIDDEN_SSR if token in home]
     f_parts = []
     if missing_ssr:
         f_parts.append("missing SSR token(s): " + ", ".join(repr(t) for t in missing_ssr))
+    if not has_review_count:
+        f_parts.append("missing numeric Verified Google Reviews count in SSR")
     if bad_ssr:
         f_parts.append("forbidden SSR token(s): " + ", ".join(repr(t) for t in bad_ssr))
     add(
         "f_ssr_counter_botproof",
-        not missing_ssr and not bad_ssr,
-        'SSR has data-target="4.9" and 1,103; no 1.3/5'
+        not missing_ssr and has_review_count and not bad_ssr,
+        'SSR has data-target="4.9" and a numeric verified-review count; no 1.3/5'
         if not f_parts
         else "; ".join(f_parts),
     )

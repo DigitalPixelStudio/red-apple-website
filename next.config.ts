@@ -10,7 +10,7 @@ const securityHeaders = [
 ];
 
 const mediaCacheHeaders = [
-  { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+  { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
 ];
 
 const crawlerCacheHeaders = [
@@ -46,6 +46,13 @@ const nextConfig: NextConfig = {
       { source: "/robots.txt", headers: crawlerCacheHeaders },
       { source: "/sitemap.xml", headers: crawlerCacheHeaders },
       { source: "/images/:path*", headers: mediaCacheHeaders },
+      { source: "/icon-192.png", headers: mediaCacheHeaders },
+      { source: "/icon-512.png", headers: mediaCacheHeaders },
+      { source: "/icon-maskable-512.png", headers: mediaCacheHeaders },
+      { source: "/apple-touch-icon.png", headers: mediaCacheHeaders },
+      { source: "/logo.png", headers: mediaCacheHeaders },
+      { source: "/og-card.jpg", headers: mediaCacheHeaders },
+      { source: "/og-image.png", headers: mediaCacheHeaders },
       // Do not override Next/Vercel's built-in immutable /_next/static caching.
       // Keep the noindex shield scoped to vercel.app hosts, never the custom domain.
     ];
