@@ -1,17 +1,20 @@
+const STREET_ADDRESS = "Metro Pillar No. 125, No. 38, next to Vignesh Dresses, opposite Bhadra Landmark, Halasuru";
+const FULL_ADDRESS = `${STREET_ADDRESS}, Bengaluru 560008`;
+
 export const SITE = {
   name: "Red Apple Mobile Repair Store",
   legalName: "RED APPLE MOBILE REPAIR STORE",
   shortName: "Red Apple",
   tagline: "Apple Device Repairs, Perfected.",
   shortDescription:
-    "Bengaluru's specialist Apple repair studio in Halasuru. iPhone, iPad, AirPods, Apple Watch, MacBook & Mac repairs — Component-Level Micro-Soldering, OEM Displays & Front-Glass Restoration on TBK machinery, backed by a 6 Months repair warranty.",
+    "Bengaluru's independent Apple repair studio in Halasuru. iPhone, iPad, AirPods, Apple Watch, MacBook & Mac repairs — component-level micro-soldering, OEM-grade displays and front-glass restoration on TBK machinery, backed by a six-month hardware warranty on covered repairs (motherboard repairs excluded).",
   phone: "+918660663776",
   phoneHref: "tel:+918660663776",
   whatsapp: "918660663776",
   email: "support@redmobilerepair.in",
-  address:
-    "Metro Pillar No. 125, No. 38, Opposite Bhadra Landmark, Halasuru, Bengaluru 560008",
-  addressVerified: "Google My Business & Maps Verified Address",
+  streetAddress: STREET_ADDRESS,
+  address: FULL_ADDRESS,
+  addressVerified: "Google Business Profile & Maps listing",
   area: "Halasuru, Bengaluru",
   city: "Bengaluru",
   pincode: "560008",
@@ -24,29 +27,25 @@ export const SITE = {
   closeTime: "23:59",
   geo: { lat: 12.9767, lng: 77.6245 },
   rating: "4.9",
-  ratingCount: "1,103",
+  ratingCount: "1,107",
   yearsActive: "9+",
   warrantyMonths: "6",
   warrantyLabel: "6 Months",
   warrantyNote:
-    "6 Months repair service warranty on all repairs, displays, batteries and glass work — motherboard repairs are excluded. Claims are made with your repair invoice.",
-  avgRepairTime: "30",
+    "6 Months written hardware repair warranty on covered hardware repairs, displays, batteries and glass work — motherboard repairs are excluded. Claims are made with your repair invoice.",
   placeId: "ChIJmY-X9asXrjsRCLyeUhrkrfk",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Red+Apple+Mobile+Repair+Store+Halasuru+Bengaluru&query_place_id=ChIJmY-X9asXrjsRCLyeUhrkrfk",
   mapsReviewUrl: "https://share.google/12Pqrwl3lJq4mL75p",
-  mapsEmbed:
-    "https://www.google.com/maps?q=Metro+Pillar+No.+125%2C+No.+38%2C+Opposite+Bhadra+Landmark%2C+Halasuru%2C+Bengaluru+560008&z=17&output=embed",
+  mapsEmbed: `https://www.google.com/maps?q=${encodeURIComponent(FULL_ADDRESS)}&z=17&output=embed`,
   gmbUrl: "https://share.google/12Pqrwl3lJq4mL75p",
   justdialUrl: "https://www.justdial.com/Bengaluru/Red-Apple-Mobile-Repair-Store-Halasuru",
   youtubeUrl: "https://youtube.com/@redmobilerepairinginstitute340",
-  facebookUrl: "https://www.facebook.com/profile.php?id=100082952451220&sk=reels_tab",
-  instagramUrl: "https://www.instagram.com/red_apple_mobile_repair",
+  facebookUrl: "https://www.facebook.com/profile.php?id=100082952451220",
+  instagramUrl: "https://www.instagram.com/red_apple_mobile_repair/",
   telegramUrl: "https://t.me/RedAppleMobileRepairStore",
   appleMapsUrl:
     "https://maps.apple.com/?q=Red+Apple+Mobile+Repair+Store+Halasuru+Bengaluru",
-  bingPlacesUrl:
-    "https://www.bing.com/maps?q=Red+Apple+Mobile+Repair+Store+Halasuru+Bengaluru",
   xUrl: "",
 } as const;
 
@@ -68,7 +67,6 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
   { label: "Google Business Profile / Maps", icon: "gmb", href: SITE.gmbUrl },
   { label: "JustDial", icon: "store", href: SITE.justdialUrl, short: "JD" },
   { label: "Apple Maps", icon: "pin", href: SITE.appleMapsUrl },
-  { label: "Bing Places", icon: "location", href: SITE.bingPlacesUrl },
 ];
 
 export const wa = (message: string) =>
@@ -146,7 +144,7 @@ export const SERVICES: {
   {
     id: "display", title: "Front Display Replacement", icon: "display",
     desc: "OLED-grade panels with True Tone, installed in ~45 minutes while you wait.",
-    time: "~45 min", devices: "iPhone · iPad · MacBook",
+    time: "~60 min", devices: "iPhone · iPad · MacBook",
     featured: true, img: "/images/v5/display-panel.jpg",
     points: ["True Tone preserved", "OEM-grade panel", "6 Months warranty"],
   },
@@ -167,7 +165,7 @@ export const SERVICES: {
   {
     id: "battery", title: "Battery Replacement", icon: "battery",
     desc: "High-capacity cells with a free health check before and after.",
-    time: "~30 min", devices: "iPhone · iPad · Watch · MacBook",
+    time: "~45 min", devices: "iPhone · iPad · Watch · MacBook",
     img: "/images/v5/charging-port-flex.jpg",
     points: ["85%+ health on hand-back", "Free health report", "6 Months warranty"],
   },
@@ -250,24 +248,24 @@ export const REPAIR_STATUS_FLOW = [
 
 // ---------- Trust signals ----------
 export const STATS = [
-  { value: "4.9", label: "Google Rating", sub: "1,103 verified Google reviews", icon: "star" },
-  { value: "9+ yrs", label: "Apple Specialists", sub: "Halasuru, Bengaluru", icon: "experience" },
-  { value: "30 min", label: "Avg. repair time", sub: "Most repairs", icon: "clock" },
+  { value: "4.9", label: "Google Rating", sub: "1,107 verified Google reviews", icon: "star" },
+  { value: "9+ yrs", label: "Repair Experience", sub: "Halasuru, Bengaluru", icon: "experience" },
+  { value: "Model-specific", label: "Repair Timing", sub: "Confirmed after diagnosis", icon: "clock" },
   { value: "6 Months", label: "Repair Warranty", sub: "Claim with your invoice", icon: "shield" },
 ] as const;
 
 // ---------- Why Choose Us vs Local Market ----------
 export const WHY_VS_LOCAL = [
   { feature: "Price", us: "Usually below authorised service centre rates", apple: "Apple India official pricing" },
-  { feature: "Turnaround", us: "30 min avg for screen/battery — while you wait", apple: "3–7 days, device must be left at store" },
+  { feature: "Turnaround", us: "Timing depends on model, fault and parts; confirmed before work", apple: "Service timing varies by provider and repair" },
   { feature: "Walk-In Service", us: "No appointment needed, walk in anytime", apple: "Appointment required, slot availability limited" },
   { feature: "OEM-Grade Parts", us: "True Tone panels, MagSafe back glass, genuine battery cells", apple: "Apple-sourced parts only" },
   { feature: "Board-Level Repair", us: "Micro-soldering under microscope, chip-level diagnosis", apple: "Full unit replacement, no component repair" },
-  { feature: "Warranty", us: "6 Months repair warranty on every repair, display & battery — claim with your invoice (motherboard work excepted)", apple: "Apple's standard service warranty" },
+  { feature: "Warranty", us: "6 Months hardware warranty on covered repairs, displays and batteries — claim with your invoice (motherboard repairs excluded)", apple: "Apple's standard service warranty" },
   { feature: "Free Diagnosis", us: "Open inspection with photos, no charge", apple: "Paid diagnostic at Apple Store" },
-  { feature: "Doorstep Pickup", us: "Free 24/7 pickup & drop across Bengaluru", apple: "Not available — you visit the store" },
+  { feature: "Doorstep Pickup", us: "24/7 across Bengaluru; free for eligible repairs above ₹2,999", apple: "Availability varies by provider" },
   { feature: "Data Handling", us: "Sealed Zero-Passcode Bench Workflow (Passcode Never Requested)", apple: "Standard service policies vary" },
-  { feature: "Google Rating", us: "4.9 stars from 1,103 Google reviews", apple: "Varies by Apple Store location" },
+  { feature: "Google Rating", us: "4.9 stars from 1,107 Google reviews", apple: "Varies by Apple Store location" },
 ];
 
 // ---------- Pricing: Apple India Official vs Red Apple (35% cheaper) ----------
@@ -342,19 +340,19 @@ export const PRICING_GROUPS = [
 export const FAQS: { q: string; a: string }[] = [
   { q: "Which Apple Devices Do You Repair?", a: "iPhone (all models), iPad, iPod touch, AirPods, Apple Watch, MacBook Pro/Air, Mac mini, iMac and Mac Studio — plus Apple accessories." },
   { q: "How Long Does a Typical Repair Take?", a: "Most common repairs — screen, battery, charging port — take 30–60 minutes. Board-level and water damage repairs may take 1–2 days." },
-  { q: "Do You Give a Warranty?", a: "Yes. Every repair, display, battery and glass service carries a 6 Months repair service warranty. Motherboard repairs are the only exception. Your repair invoice is your warranty record — keep it safe and bring it back if an issue appears." },
+  { q: "Do You Give a Warranty?", a: "Yes. Covered hardware repairs, displays, batteries and glass work carry a 6 Months written hardware warranty. Motherboard repairs are excluded. Your repair invoice is your warranty record — keep it safe and bring it back if an issue appears." },
   { q: "How Do I Claim Under Warranty?", a: "Bring the device and your repair invoice to the store, or WhatsApp the invoice number with a photo or video of the issue. We assess it, confirm whether the fault is covered and repair it under the written policy. Diagnosis and the covered repair are handled through the same invoice — no new quote for an in-warranty fault." },
   { q: "What Does the Warranty Not Cover?", a: "It does not cover physical or accidental damage after hand-back, liquid damage after hand-back, a later repair or opening by another shop, normal wear and tear, cosmetic marks, software issues unrelated to the repair, or damage caused by misuse. Motherboard repairs are excluded from the standard cover. The full policy is on our Refund & Warranty page." },
   { q: "Are Parts Genuine?", a: "We use OEM-grade parts and explain your options before any work so you can choose what fits your budget." },
   { q: "Do I Need an Appointment?", a: "Walk-ins are welcome all day. For faster service, WhatsApp us your device model and issue." },
   { q: "Can You Diagnose Inaccessible Photos or Files?", a: "Yes — we inspect the storage hardware first and can quote board-level storage IC repair when a hardware fault is found. A data outcome is never promised before diagnosis, and we never wipe data without your permission." },
   { q: "Do You Offer Pickup and Delivery?", a: "Yes — doorstep pickup runs 24/7 across Bengaluru, any hour and any day. Free for repairs above ₹2,999. You get live CRM-driven WhatsApp updates at every repair stage until final handover." },
-  { q: "Where Are You Located?", a: "Metro Pillar No. 125, No. 38, Opposite Bhadra Landmark, Halasuru, Bengaluru 560008 — our Google My Business & Maps Verified Address, one minute from Halasuru Metro, open 10 AM – 12 AM midnight daily." },
+  { q: "Where Are You Located?", a: `${FULL_ADDRESS} — one minute from Halasuru Metro. Store hours are 10 AM – 12 AM midnight daily.` },
   { q: "Will My Data Stay Safe?", a: "Absolutely. We keep your data private, never access your accounts, and return your device with locks intact." },
   { q: "What If You Can't Fix It?", a: "If we can't repair your device, there is no charge for the failed attempt." },
-  { q: "How Do I Track My Repair Status?", a: "You get automatic WhatsApp updates from our repair CRM at every stage — received, diagnosis, quote approval, repair, quality check and ready for handover — whether you walked in or used free doorstep pickup. You never need to call us for a status update." },
+  { q: "How Do I Track My Repair Status?", a: "You get automatic WhatsApp updates from our repair CRM at every stage — received, diagnosis, quote approval, repair, quality check and ready for handover — whether you walked in or used doorstep pickup (free for eligible repairs above ₹2,999). You never need to call us for a status update." },
   { q: "Do You Repair MacBooks Too?", a: "Yes — MacBook Pro, MacBook Air, Mac mini, iMac and Mac Studio. Display, battery, keyboard, logic board, thermal and storage upgrades." },
-  { q: "What Is Front Glass Restoration?", a: "It replaces only the damaged outer glass while keeping your original OLED display, touch layer and True Tone. We bond the new glass with a TBK OCA laminating press, cure it in a 90-litre high-pressure bubble-remover chamber, and use the TBK-958 cold UV laser for precise, low-heat separation. It carries our 6 Months repair warranty." },
+  { q: "What Is Front Glass Restoration?", a: "It replaces only the damaged outer glass while keeping your original OLED display, touch layer and True Tone. We bond the new glass with a TBK OCA laminating press, cure it in a 90-litre high-pressure bubble-remover chamber, and use the TBK-958 cold UV laser for precise, low-heat separation. Covered glass restoration carries our 6 Months hardware warranty; motherboard repairs are excluded." },
   { q: "How Much Does Front Glass Restoration Cost?", a: "Published glass-restoration prices range from ₹2,500 for an iPhone 8 / SE (Gen 2/3) to ₹19,500 for an iPhone 18 Pro Max. Final eligibility is confirmed on inspection — if the OLED itself is damaged, we recommend a full display replacement instead." },
 ];
 

@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE, SOCIAL_LINKS, baseUrl, SERVICE_PAGES } from "@/lib/site";
 import Script from "next/script";
-import { RED_APPLE_JSON_LD } from "@/lib/seo/localSchema";
+import { BENGALURU_ZONES } from "@/lib/seo/localSchema";
 import { PRIMARY_KEYWORDS, CONTENT_CATEGORY, CITY } from "@/lib/seo/adsTargeting";
 import PWAInstallPrompt from "@/components/PWAInstallPrompt";
 
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     default: "Red Apple Mobile Repair — Apple Device Repairs, Mastered | Halasuru, Bengaluru",
     template: "%s | Red Apple Mobile Repair Store",
   },
-  description: "Independent Apple repair studio on MG Road, Halasuru, Bengaluru. iPhone front glass restoration on TBK machinery, OLED displays, MacBook logic boards, iPad, Watch & AirPods. 6 Months written warranty.",
+  description: "Independent Apple repair studio in Halasuru, Bengaluru. iPhone front glass restoration on TBK machinery, OLED displays, MacBook logic boards, iPad, Watch & AirPods. Six-month hardware warranty on covered repairs; motherboard repairs excluded.",
   keywords: SEO_KEYWORDS,
   authors: [{ name: SITE.name }],
   creator: SITE.name,
@@ -75,11 +75,11 @@ export const metadata: Metadata = {
     "geo.position": "12.9767;77.6245",
     ICBM: "12.9767, 77.6245",
     // Apple Maps deep link for the Halasuru store (public; no secrets).
-    "apple-maps": "https://maps.apple.com/?q=Red+Apple+Mobile+Repair+Halasuru+Bengaluru",
+    "apple-maps": SITE.appleMapsUrl,
   },
   openGraph: {
     title: "Red Apple Mobile Repair — Apple Device Repairs, Mastered | Halasuru, Bengaluru",
-    description: "Independent Apple repair studio on MG Road, Halasuru, Bengaluru. iPhone front glass restoration on TBK machinery, OLED displays, MacBook logic boards, iPad, Watch & AirPods. 6 Months written warranty.",
+    description: "Independent Apple repair studio in Halasuru, Bengaluru. iPhone front glass restoration on TBK machinery, OLED displays, MacBook logic boards, iPad, Watch & AirPods. Six-month hardware warranty on covered repairs; motherboard repairs excluded.",
     siteName: SITE.name,
     locale: "en_IN",
     type: "website",
@@ -95,7 +95,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Red Apple Mobile Repair — Apple Device Repairs, Mastered | Halasuru, Bengaluru",
-    description: "Independent Apple repair studio on MG Road, Halasuru, Bengaluru. iPhone front glass restoration on TBK machinery, OLED displays, MacBook logic boards, iPad, Watch & AirPods. 6 Months written warranty.",
+    description: "Independent Apple repair studio in Halasuru, Bengaluru. iPhone front glass restoration on TBK machinery, OLED displays, MacBook logic boards, iPad, Watch & AirPods. Six-month hardware warranty on covered repairs; motherboard repairs excluded.",
     images: [`${baseUrl}/og-card.jpg`],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true }, "max-image-preview": "large", "max-snippet": -1 },
@@ -148,7 +148,7 @@ const localBusinessSchema = {
   priceRange: "₹₹",
   address: {
     "@type": "PostalAddress",
-    streetAddress: SITE.address,
+    streetAddress: SITE.streetAddress,
     addressLocality: "Bengaluru",
     addressRegion: "Karnataka",
     postalCode: SITE.pincode,
@@ -163,13 +163,11 @@ const localBusinessSchema = {
   openingHoursSpecification: [{
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-    opens: "10:00", closes: "23:59"
+    opens: "10:00", closes: "24:00"
   }],
   areaServed: [
     { "@type": "City", name: "Bengaluru" },
-    { "@type": "Place", name: "Halasuru" },
-    { "@type": "Place", name: "Indiranagar" },
-    { "@type": "Place", name: "MG Road" },
+    ...BENGALURU_ZONES.map((name) => ({ "@type": "Place", name })),
     {
       "@type": "GeoCircle",
       geoMidpoint: { "@type": "GeoCoordinates", latitude: 12.9767, longitude: 77.6245 },
@@ -211,12 +209,12 @@ const organizationSchema = {
     height: 512,
   },
   image: `${baseUrl}/og-image.png`,
-  description: "Independent Apple repair studio on MG Road, Halasuru, Bengaluru. iPhone front glass restoration on TBK machinery, OLED displays, MacBook logic boards, iPad, Watch & AirPods. 6 Months written warranty.",
+  description: "Independent Apple repair studio in Halasuru, Bengaluru. iPhone front glass restoration on TBK machinery, OLED displays, MacBook logic boards, iPad, Watch & AirPods. Six-month hardware warranty on covered repairs; motherboard repairs excluded.",
   email: SITE.email,
   telephone: SITE.phone,
   address: {
     "@type": "PostalAddress",
-    streetAddress: SITE.address,
+    streetAddress: SITE.streetAddress,
     addressLocality: "Bengaluru",
     addressRegion: "Karnataka",
     postalCode: SITE.pincode,
@@ -260,11 +258,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
         {children}
         <PWAInstallPrompt />
-        {/* Single JSON-LD array: existing entities are preserved and the local
-            MobilePhoneRepair entity is merged in as one extra node. None of the
-            other nodes carries an aggregateRating, so the 4.9/1103 rating in
-            RED_APPLE_JSON_LD stays unique on the page. */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([localBusinessSchema, organizationSchema, serviceSchema, RED_APPLE_JSON_LD]) }} />
+        {/* One canonical LocalBusiness entity plus the existing Organization and Service nodes.
+            The visible Google rating is not marked up as self-serving AggregateRating. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([localBusinessSchema, organizationSchema, serviceSchema]) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceListSchema) }} />
 
         {META_PIXEL_ID ? (

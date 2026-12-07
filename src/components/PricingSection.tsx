@@ -99,8 +99,8 @@ export default function PricingSection() {
           </div>
           <p className="flex items-center justify-center gap-1.5 border-t border-[var(--border)] bg-[var(--bg-alt)] px-6 py-3 text-center text-[11.5px] font-semibold text-[var(--text-muted)]">
             <LineIcon name="shield" size={13} className="shrink-0 text-[var(--accent)]" />
-            6 Months repair warranty on all repairs, displays, batteries and glass. Motherboard
-            repairs excluded — keep your invoice as the warranty record.
+            Six-month written hardware warranty on covered repairs, displays, batteries and glass work.
+            Motherboard repairs are excluded — keep your invoice as the warranty record.
           </p>
         </Reveal>
 

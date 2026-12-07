@@ -35,7 +35,7 @@ export default function Gifts() {
   const [progress, setProgress] = useState(0);
   const [active, setActive] = useState("top");
   const [copied, setCopied] = useState(false);
-  const [openNow, setOpenNow] = useState(true);
+  const [openNow, setOpenNow] = useState<boolean | null>(null);
   const ticking = useRef(false);
   const offsets = useRef<{ id: string; top: number }[]>([]);
 
@@ -183,7 +183,7 @@ export default function Gifts() {
       <div className="mx-auto mt-6 flex max-w-[1100px] flex-wrap items-center justify-center gap-2.5 px-6 text-[11.5px] print:hidden">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--orange)]/10 px-3 py-1.5 font-bold text-[var(--orange-deep)]">
           <span className={`h-1.5 w-1.5 rounded-full ${openNow ? "bg-green-500" : "bg-gray-400"}`} />
-          {openNow ? "Open now · until 12 AM" : "Closed · opens 10 AM"}
+          {openNow === null ? "Store hours · 10 AM – 12 AM" : openNow ? "Open now · until 12 AM" : "Closed · opens 10 AM"}
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-black/[0.04] px-3 py-1.5 font-semibold text-[var(--text)]/70">
           Walk-ins welcome · no appointment needed

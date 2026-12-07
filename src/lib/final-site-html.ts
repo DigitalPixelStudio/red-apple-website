@@ -1,3 +1,5 @@
+import { SITE } from "./site";
+
 // Generated from the owner-approved final HTML. Do not hand-edit.
 export const finalSiteHtml = `
   <!-- Left-Side Dark Breathing Page Indicator (Desktop) -->
@@ -68,13 +70,13 @@ export const finalSiteHtml = `
   
   
 
-  <!-- 1. HERO SECTION (PROPERLY FRAMED iPhone 17 Pro Max · Orange 3D) -->
+  <!-- 1. HERO SECTION -->
     <section id="hero" class="laser-stage ambient-warm border-b border-zinc-100 pt-5 sm:pt-7 pb-10"><span class="laser-line" aria-hidden="true"></span>
       <div class="ambient-orb -left-20 -top-20 h-72 w-72 bg-red-500"></div>
       <div class="ambient-orb -bottom-24 right-10 h-80 w-80 bg-orange-400" style="animation-delay: -4s;"></div>
       <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-          <div class="flex min-w-0 flex-col gap-3.5 lg:col-span-6">
+        <div class="grid grid-cols-1 items-center gap-6">
+          <div class="flex min-w-0 max-w-4xl flex-col gap-3.5">
 
 
             <h1 class="heading-breathe font-display text-4xl font-black leading-[1.06] tracking-tight text-zinc-950 sm:text-5xl">
@@ -82,20 +84,20 @@ export const finalSiteHtml = `
             </h1>
 
             <p data-preserve-case class="text-sm leading-relaxed text-zinc-600 sm:text-base">
-              Independent Apple Repair Studio On MG Road, Halasuru - Component-level Micro-soldering, Oem-grade Displays &amp; Front-glass Restoration On Specialised TBK Machinery. 30-Minute Turnarounds, Backed By 6 Months Repair Warranty.
+              Independent Apple Repair Studio in Halasuru, Bengaluru — component-level micro-soldering, OEM-grade displays and front-glass restoration on specialised TBK machinery. Fast turnarounds on eligible repairs, backed by a six-month hardware warranty on covered repairs (motherboard repairs excluded).
             </p>
 
             <div class="fast-breathe-badge inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono-num text-[11px] font-bold text-emerald-800">
               <span class="relative flex h-2 w-2"><span class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-500"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span></span>
-              <span id="live-ist-clock">Open now · 10 AM – 12 AM · Halasuru, Bengaluru</span>
+              <span id="live-ist-clock">Store hours · 10 AM – 12 AM · Halasuru, Bengaluru</span>
             </div>
 
             <!-- 4 Trust Pills -->
             <div class="hero-trust-row grid grid-cols-2 gap-1.5 text-[10px] font-bold sm:flex sm:flex-nowrap sm:gap-2 sm:text-[11px]">
-              <span class="badge-breathe whitespace-nowrap rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-center text-amber-900">★ 4.9/5 · 1,103 Google Reviews</span>
+              <span class="badge-breathe whitespace-nowrap rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-center text-amber-900">★ 4.9/5 · 1,107 Google Reviews</span>
               <span class="badge-breathe whitespace-nowrap rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1.5 text-center text-orange-800" style="animation-delay: 0.8s;">CRM Invoice</span>
               <span class="badge-breathe whitespace-nowrap rounded-full border border-zinc-200 bg-white px-2.5 py-1.5 text-center text-zinc-800" style="animation-delay: 1.6s;">Zero-Password Privacy</span>
-              <span class="badge-breathe whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-center text-emerald-800" style="animation-delay: 2s;">Free 24/7 Pickup</span>
+              <span class="badge-breathe whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-center text-emerald-800" style="animation-delay: 2s;">24/7 Pickup · Free above ₹2,999</span>
             </div>
 
             <!-- Hero CTAs including Visit Us -->
@@ -103,50 +105,39 @@ export const finalSiteHtml = `
               <a href="#estimate" class="dock-quote-btn rounded-full px-5 py-3 text-xs font-extrabold text-white transition active:scale-95">Get 30-Second Estimate</a>
               <a href="https://wa.me/918660663776" target="_blank" rel="noopener noreferrer" class="dock-wa-btn rounded-full px-5 py-3 text-xs font-extrabold text-white transition active:scale-95">WhatsApp Bench 24/7</a>
               <a href="#halasuru-map" class="rounded-full border border-zinc-300 bg-white px-4 py-3 text-xs font-bold text-zinc-900 shadow-sm transition hover:border-red-500 hover:text-red-600">📍 Visit Us</a>
-              <button type="button" id="btn-hero-reset" aria-label="Reset 4D Angle" title="Reset 4D Angle" class="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 shadow-sm transition hover:border-red-400 hover:text-red-600" >
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg>
-              </button>
             </div>
           </div>
 
-          <!-- Hero 3D Stage (HD Flagship iPhone 17 Pro Max · Orange) -->
-          <div class="lg:col-span-6">
-            <div class="stage-3d-box stage-3d-orange-bg relative h-[520px] w-full rounded-3xl border border-zinc-800 shadow-2xl sm:h-[600px]">
-              <canvas id="canvas-hero" aria-label="Interactive 4D iPhone 17 Pro Max Orange"></canvas>
-              <div id="hero-hud" class="pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-zinc-950/80 px-3 py-1 text-[11px] font-semibold text-zinc-200">Drag to orbit 360°</div>
-              <div class="pointer-events-none absolute left-3 top-3 z-20 max-w-[85%] rounded-full border border-orange-500/40 bg-orange-950/85 px-3 py-1 font-mono-num text-[11px] font-bold text-orange-300">iPhone 17 Pro Max · Orange</div>
-            </div>
-          </div>
         </div>
 
         <!-- Clean Full-Width Live Bench Availability (MagSafe 3D Core Removed) -->
         <div class="mt-8">
           <div class="flex flex-col justify-between rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="kicker-shift font-mono-num text-[11px] font-bold uppercase tracking-widest">● Right Now on Our Halasuru Bench</span>
+              <span class="kicker-shift font-mono-num text-[11px] font-bold uppercase tracking-widest">● At Our Halasuru Repair Bench</span>
               <span class="rounded-full bg-zinc-100 px-3 py-1 font-mono-num text-[11px] font-bold text-zinc-700">Open 10 AM – 12 AM · All 7 Days</span>
             </div>
-            <h2 class="mt-2 font-display text-xl font-extrabold text-zinc-950">Walk-In &amp; Same-Day Bench Availability</h2>
+            <h2 class="mt-2 font-display text-xl font-extrabold text-zinc-950">Walk-In Repairs &amp; Specialist Bench Services</h2>
             <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div class="rounded-2xl border border-orange-200 bg-orange-50/70 p-3.5">
                 <div class="text-[10px] font-bold uppercase text-orange-700">Display &amp; Battery</div>
-                <div class="mt-0.5 font-display text-base font-extrabold text-zinc-950">~35–45 mins</div>
-                <div class="text-[11px] text-zinc-600">2 technicians ready</div>
+                <div class="mt-0.5 font-display text-base font-extrabold text-zinc-950">Display ~60 min · Battery ~45 min</div>
+                <div class="text-[11px] text-zinc-600">Typical timing; confirmed after diagnosis</div>
               </div>
               <div class="rounded-2xl border border-red-200 bg-red-50/70 p-3.5">
                 <div class="text-[10px] font-bold uppercase text-red-700">TBK-958 Glass Lab</div>
-                <div class="mt-0.5 font-display text-base font-extrabold text-zinc-950">Same Day</div>
-                <div class="text-[11px] text-zinc-600">UV Laser &amp; OCA open</div>
+                <div class="mt-0.5 font-display text-base font-extrabold text-zinc-950">Same-day eligible</div>
+                <div class="text-[11px] text-zinc-600">Subject to model, inspection and parts</div>
               </div>
               <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-3.5">
                 <div class="text-[10px] font-bold uppercase text-zinc-700">Board-Level IC Lab</div>
-                <div class="mt-0.5 font-display text-base font-extrabold text-zinc-950">Microscope Ready</div>
+                <div class="mt-0.5 font-display text-base font-extrabold text-zinc-950">Microscope diagnosis</div>
                 <div class="text-[11px] text-zinc-600">Free diagnosis first</div>
               </div>
               <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5">
-                <div class="text-[10px] font-bold uppercase text-emerald-700">Free 24/7 Pickup</div>
+                <div class="text-[10px] font-bold uppercase text-emerald-700">24/7 Pickup · Free above ₹2,999</div>
                 <div class="mt-0.5 font-display text-base font-extrabold text-zinc-950">All Bengaluru</div>
-                <div class="text-[11px] text-zinc-600">Insured &amp; sealed</div>
+                <div class="text-[11px] text-zinc-600">Sealed &amp; tracked</div>
               </div>
             </div>
           </div>
@@ -159,12 +150,12 @@ export const finalSiteHtml = `
             <div class="mt-0.5 text-[11px] font-semibold text-zinc-500">Google Rating</div>
           </div>
           <div class="rounded-2xl border border-zinc-200 bg-white p-4 text-center shadow-sm">
-            <div class="stat-counter font-display text-2xl font-extrabold text-red-600 font-mono-num" data-target="1103" data-dec="0" data-suf="">1,103</div>
+            <div class="stat-counter font-display text-2xl font-extrabold text-red-600 font-mono-num" data-target="1107" data-dec="0" data-suf="">1,107</div>
             <div class="mt-0.5 text-[11px] font-semibold text-zinc-500">Verified Reviews</div>
           </div>
           <div class="rounded-2xl border border-zinc-200 bg-white p-4 text-center shadow-sm">
-            <div class="stat-counter font-display text-2xl font-extrabold text-zinc-950 font-mono-num" data-target="30" data-dec="0" data-suf=" min">30 min</div>
-            <div class="mt-0.5 text-[11px] font-semibold text-zinc-500">Avg. Repair Time</div>
+            <div class="font-display text-xl font-extrabold text-zinc-950">Model-specific</div>
+            <div class="mt-0.5 text-[11px] font-semibold text-zinc-500">Repair Timing</div>
           </div>
           <div class="rounded-2xl border border-zinc-200 bg-white p-4 text-center shadow-sm">
             <div class="stat-counter font-display text-2xl font-extrabold text-orange-600 font-mono-num" data-target="32" data-dec="0" data-suf=" pts">32 pts</div>
@@ -185,19 +176,19 @@ export const finalSiteHtml = `
         <div class="mx-auto max-w-2xl text-center">
           <div class="kicker-shift font-mono-num text-[11px] font-bold uppercase tracking-widest">The Real Store</div>
           <h2 class="heading-breathe mt-1 font-display text-3xl font-black text-zinc-950 sm:text-4xl">A Real Shop, a Real Bench &amp; <span class="text-brand-grad">The Real People</span></h2>
-          <p class="mt-2 text-sm text-zinc-600">Before you hand over a ₹80,000 phone, you should know where it goes. This is our store on MG Road, our benches, and the people who will open it — <strong class="text-zinc-900">photographed, not illustrated.</strong></p>
+          <p class="mt-2 text-sm text-zinc-600">Before you hand over a ₹80,000 phone, you should know where it goes. This is our Halasuru store, our benches, and the people who will open it — <strong class="text-zinc-900">photographed, not illustrated.</strong></p>
         </div>
 
         <div class="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="1600" height="1200" src="/images/gallery/store-glass-front.webp" alt="Walk in off MG Road — Halasuru Storefront" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/store-glass-front.webp'">
+              <img loading="lazy" decoding="async" width="1600" height="1200" src="/images/gallery/store-glass-front.webp" alt="Red Apple Mobile Repair storefront in Halasuru, Bengaluru" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/store-glass-front.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">01 · Store</span>
             </div>
             <div class="flex flex-col justify-center p-4 sm:p-5">
-              <h3 class="font-display text-base font-extrabold text-zinc-950">Walk in off MG Road — 1 min from Halasuru Metro</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-zinc-600">Opposite Bhadra Landmark, Metro Pillar No. 125. Walk right in 10 AM – 12 AM midnight, all 7 days.</p>
+              <h3 class="font-display text-base font-extrabold text-zinc-950">Walk in at Halasuru — 1 min from Halasuru Metro</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-zinc-600">${SITE.address}. Walk right in 10 AM – 12 AM midnight, all 7 days.</p>
             </div>
           </article>
 
@@ -245,7 +236,7 @@ export const finalSiteHtml = `
             </div>
             <div class="flex flex-col justify-center p-4 sm:p-5">
               <h3 class="font-display text-base font-extrabold text-zinc-950">Our own sign, our own bench</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-zinc-600">9+ years of dedicated Apple technicians working in-house under one MG Road roof.</p>
+              <p class="mt-1.5 text-xs leading-relaxed text-zinc-600">Experienced Apple-device technicians working in-house at our Halasuru repair studio.</p>
             </div>
           </article>
 
@@ -356,7 +347,7 @@ export const finalSiteHtml = `
               <div class="pointer-events-none absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-extrabold text-zinc-900 shadow">Front Glass from ₹2,500</div>
               <div class="pointer-events-none absolute right-3 top-14 rounded-full bg-red-600/95 px-3 py-1 text-[11px] font-bold text-white shadow">OLED Display ~45 min</div>
               <div class="pointer-events-none absolute bottom-14 left-3 rounded-full bg-emerald-600/95 px-3 py-1 text-[11px] font-bold text-white shadow">6 Months Written Warranty</div>
-              <div class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-zinc-950/90 px-3 py-1 text-[11px] font-bold text-orange-300 shadow">Motherboard ₹10,500–₹14,500</div>
+              <div class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-zinc-950/90 px-3 py-1 text-[11px] font-bold text-orange-300 shadow">Board-level diagnosis first</div>
             </div>
             <div class="mt-3 text-center">
               <div class="font-display text-sm font-extrabold text-zinc-950">Real prices, no surprises.</div>
@@ -379,28 +370,28 @@ export const finalSiteHtml = `
                 <option value="AirPods">AirPods</option>
               </select>
               <select id="est-model" aria-label="Choose model" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2.5 text-xs font-bold text-zinc-900 outline-none focus:border-red-600">
-                <option value="">Loading models…</option>
+                <option value="">Select a model</option>
               </select>
             </div>
 
             <div class="mt-4">
               <label for="est-repair" class="text-xs font-extrabold uppercase tracking-wider text-zinc-900">2. Select Repair Type (All 15 Bench Services)</label>
               <select id="est-repair" class="mt-1.5 w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2.5 text-xs font-semibold text-zinc-900 outline-none focus:border-red-600">
-                <option value="Front Display Replacement" data-price="From ₹4,500">Front Display Replacement — From ₹4,500</option>
-                <option value="Front Glass Restoration (Keep Original OLED)" data-price="₹2,500 – ₹19,500">Front Glass Restoration (Keep OLED) — ₹2,500 – ₹19,500</option>
-                <option value="Back Glass Replacement (TBK-958 Cold UV Laser)" data-price="From ₹3,500">Back Glass Replacement (TBK-958 Laser) — From ₹3,500</option>
-                <option value="Battery Replacement" data-price="From ₹2,400">Battery Replacement — From ₹2,400</option>
-                <option value="Camera Repair (Lens / OIS Module)" data-price="Quote">Camera Repair — Quote</option>
-                <option value="Charging Port / Flex" data-price="From ₹2,200">Charging Port / Flex — From ₹2,200</option>
-                <option value="Speaker / Mic / Haptics" data-price="Quote">Speaker / Mic / Haptics — Quote</option>
-                <option value="Motherboard / IC Repair" data-price="₹10,500 – ₹14,500">Motherboard / IC Repair — ₹10,500 – ₹14,500</option>
-                <option value="Water Damage Revival" data-price="Quote">Water Damage Revival — Quote</option>
-                <option value="Software / iOS Issue" data-price="Quote">Software / iOS Issue — Quote</option>
-                <option value="Data Recovery" data-price="Quote">Data Recovery — Quote</option>
-                <option value="Owner-Verified Factory Restore" data-price="Quote">Owner-Verified Factory Restore — Quote</option>
-                <option value="OS / Firmware Installation" data-price="Quote">OS / Firmware Installation — Quote</option>
-                <option value="Dent / Body / Frame Repair" data-price="Quote">Dent / Body / Frame Repair — Quote</option>
-                <option value="Other / Not sure" data-price="Quote">Other / Not sure — Quote</option>
+                <option value="Front Display Replacement" data-price="From ₹1,200" data-time="~60 min">Front Display Replacement — From ₹1,200</option>
+                <option value="Front Glass Restoration (Keep Original OLED)" data-price="₹2,500 – ₹19,500" data-time="Same day (eligible devices)">Front Glass Restoration (Keep OLED) — ₹2,500 – ₹19,500</option>
+                <option value="Back Glass Replacement (TBK-958 Cold UV Laser)" data-price="From ₹999" data-time="~60 min">Back Glass Replacement (TBK-958 Laser) — From ₹999</option>
+                <option value="Battery Replacement" data-price="From ₹1,200" data-time="~45 min">Battery Replacement — From ₹1,200</option>
+                <option value="Camera Repair (Lens / OIS Module)" data-price="From ₹999" data-time="~60 min">Camera Repair — From ₹999</option>
+                <option value="Charging Port / Flex" data-price="From ₹1,450" data-time="~60 min">Charging Port / Flex — From ₹1,450</option>
+                <option value="Speaker / Mic / Haptics" data-price="From ₹1,200" data-time="~45 min">Speaker / Mic / Haptics — From ₹1,200</option>
+                <option value="Motherboard / IC Repair" data-price="Quote after diagnosis" data-time="1–3 days">Motherboard / IC Repair — Quote after diagnosis</option>
+                <option value="Water Damage Revival" data-price="Quote after diagnosis" data-time="24–48 hrs">Water Damage Revival — Quote after diagnosis</option>
+                <option value="Software / iOS Issue" data-price="Quote after diagnosis" data-time="30–120 min">Software / iOS Issue — Quote after diagnosis</option>
+                <option value="Data Recovery" data-price="Quote after diagnosis" data-time="1–2 days">Data Recovery — Quote after diagnosis</option>
+                <option value="Owner-Verified Factory Restore" data-price="Quote after diagnosis" data-time="By confirmation">Owner-Verified Factory Restore — Quote after diagnosis</option>
+                <option value="OS / Firmware Installation" data-price="Quote after diagnosis" data-time="30–120 min">OS / Firmware Installation — Quote after diagnosis</option>
+                <option value="Dent / Body / Frame Repair" data-price="From ₹1,500" data-time="3–5 days">Dent / Body / Frame Repair — From ₹1,500</option>
+                <option value="Other / Not sure" data-price="Quote after diagnosis" data-time="By confirmation">Other / Not sure — Quote after diagnosis</option>
               </select>
             </div>
 
@@ -408,22 +399,22 @@ export const finalSiteHtml = `
               <input id="est-wrong" type="text" placeholder="What is wrong? (e.g. Cracked glass / working display, fell down, battery draining...)" class="col-span-full w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
               <select id="est-mode" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-medium outline-none focus:border-red-600">
                 <option value="Walk-in at store">Walk-in at store</option>
-                <option value="Free 24/7 Doorstep Pickup">Free 24/7 Doorstep Pickup</option>
+                <option value="24/7 Doorstep Pickup · Free above ₹2,999">24/7 Doorstep Pickup · Free above ₹2,999</option>
               </select>
               <input id="est-when" type="text" value="Today at 2 PM" placeholder="Preferred Time" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
               <select id="est-urgency" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-medium outline-none focus:border-red-600">
                 <option value="Urgent — Need it fixed today">Urgent — Need it fixed today</option>
                 <option value="Standard — Within 24 hours">Standard — Within 24 hours</option>
               </select>
-              <input id="est-name" type="text" placeholder="Your Name" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
-              <input id="est-phone" type="tel" placeholder="Your Phone (+91...)" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
+              <input id="est-name" type="text" required autocomplete="name" placeholder="Your Name" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
+              <input id="est-phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="Your Phone (+91...)" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
               <input id="est-email" type="email" placeholder="Your Email (Optional)" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
             </div>
 
             <div class="mt-4 flex flex-col justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 sm:flex-row sm:items-center">
               <div>
                 <div id="est-summary-title" class="text-xs font-bold text-zinc-900">Ticket: iPhone 17 Pro Max · Front Display Replacement</div>
-                <div id="est-summary-price" class="font-mono-num text-xs font-extrabold text-red-600">Indicative: From ₹4,500 · 6 Months Warranty</div>
+                <div id="est-summary-price" class="font-mono-num text-xs font-extrabold text-red-600">Model-specific pricing · listed repairs from ₹1,200 · 6 Months Hardware Warranty</div>
               </div>
               <div class="flex flex-wrap gap-2">
                 <button type="button" id="btn-copy-slip" class="rounded-full border border-zinc-300 bg-white px-3.5 py-2 text-[11px] font-bold text-zinc-800 hover:border-zinc-900">📋 Copy Estimate Slip</button>
@@ -443,7 +434,7 @@ export const finalSiteHtml = `
           <div class="lg:col-span-7">
             <div class="kicker-shift font-mono-num text-[11px] font-bold uppercase tracking-widest">Paired · Live Repair Status from Our Halasuru Bench</div>
             <h2 class="heading-breathe mt-1 font-display text-2xl font-black text-zinc-950 sm:text-3xl">Paired — your device, <span class="text-brand-grad">tracked live</span></h2>
-            <p class="mt-2 text-xs leading-relaxed text-zinc-600 sm:text-sm">Red Apple sends live WhatsApp updates from our repair CRM at every repair stage — for walk-in and free doorstep pickup customers alike. Your CRM invoice is your 6 Months warranty record.</p>
+            <p class="mt-2 text-xs leading-relaxed text-zinc-600 sm:text-sm">Red Apple sends live WhatsApp updates from our repair CRM at every repair stage — for walk-in and doorstep-pickup customers alike (free for eligible repairs above ₹2,999). Your CRM invoice is your 6 Months warranty record.</p>
             <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-bold">
               <span class="rounded-full bg-zinc-900 px-3 py-1 text-white">1. Received</span>
               <span class="rounded-full bg-zinc-900 px-3 py-1 text-white">2. Diagnosis</span>
@@ -468,17 +459,17 @@ export const finalSiteHtml = `
       </div>
     </section>
 
-    <!-- 6. FREE DOORSTEP PICKUP, 24/7 (ANIMATED 3D iPHONE ON RIGHT + LIVE BENGALURU ETA CHECKER) -->
+    <!-- 6. 24/7 DOORSTEP PICKUP (ANIMATED 3D iPHONE + WHATSAPP ARRIVAL CONFIRMATION) -->
     <section id="pickup" class="ambient-warm border-b border-zinc-100 py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
         <div class="mx-auto max-w-2xl text-center">
           <div class="kicker-shift font-mono-num text-[11px] font-bold uppercase tracking-widest">Doorstep Convenience</div>
-          <h2 class="heading-breathe mt-1 font-display text-3xl font-black text-zinc-950 sm:text-4xl">Free Doorstep <span class="text-brand-grad">Pickup, 24/7.</span></h2>
-          <p class="mt-2 text-sm text-zinc-600">Free insured pickup and drop across Bengaluru — 24 hours a day, 7 days a week. Zero password policy, live status tracking and expert diagnosis before we touch a screw.</p>
+          <h2 class="heading-breathe mt-1 font-display text-3xl font-black text-zinc-950 sm:text-4xl">24/7 Doorstep <span class="text-brand-grad">Pickup.</span></h2>
+          <p class="mt-2 text-sm text-zinc-600">Doorstep pickup and drop are available across Bengaluru, 24 hours a day, 7 days a week. Pickup is free for eligible repairs above ₹2,999; arrival time and any applicable fee are confirmed on WhatsApp.</p>
         </div>
 
         <div class="mt-9 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-          <!-- Left: 4 Policies + Live Rider ETA Checker -->
+          <!-- Left: 4 Policies + Pickup Area Confirmation -->
           <div class="flex flex-col gap-3 lg:col-span-4">
             <div class="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
               <div class="text-xs font-extrabold text-zinc-950">Zero Password Policy</div>
@@ -489,24 +480,25 @@ export const finalSiteHtml = `
               <p class="mt-0.5 text-[11px] text-zinc-600">Photo and video from our in-house technician team at every stage.</p>
             </div>
             <div class="rounded-2xl border border-zinc-200 bg-white p-3.5 shadow-sm">
-              <div class="text-xs font-extrabold text-zinc-950">Insured Handling &amp; Same-Address Return</div>
-              <p class="mt-0.5 text-[11px] text-zinc-600">Sealed, tracked, tested across 32 checkpoints, and returned to your doorstep.</p>
+              <div class="text-xs font-extrabold text-zinc-950">Sealed Handling &amp; Same-Address Return</div>
+              <p class="mt-0.5 text-[11px] text-zinc-600">Sealed and tracked through collection, repair and same-address handover.</p>
             </div>
             <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5">
-              <div class="text-[11px] font-extrabold uppercase text-emerald-800">Live Bengaluru Pickup ETA</div>
-              <select id="eta-zone" class="mt-1.5 w-full rounded-xl border border-emerald-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-900">
-                <option value="20–30 mins · Free Insured">Halasuru / Indiranagar / MG Road</option>
-                <option value="35–45 mins · Free Insured">Koramangala / HSR / Domlur</option>
-                <option value="45–60 mins · Free Insured">Whitefield / Marathahalli / Bellandur</option>
-                <option value="40–55 mins · Free Insured">Jayanagar / JP Nagar / Hebbal</option>
+              <div class="text-[11px] font-extrabold uppercase text-emerald-800">Pickup coverage area</div>
+              <select id="eta-zone" aria-label="Pickup coverage area" class="mt-1.5 w-full rounded-xl border border-emerald-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-900">
+                <option value="Halasuru / Indiranagar / MG Road">Halasuru / Indiranagar / MG Road</option>
+                <option value="Koramangala / HSR / Domlur">Koramangala / HSR / Domlur</option>
+                <option value="Whitefield / Marathahalli / Bellandur">Whitefield / Marathahalli / Bellandur</option>
+                <option value="Jayanagar / JP Nagar / Hebbal">Jayanagar / JP Nagar / Hebbal</option>
+                <option value="Other Bengaluru area">Other Bengaluru area</option>
               </select>
-              <div id="eta-output" class="mt-1.5 font-mono-num text-xs font-bold text-emerald-900">Rider dispatch ETA: 20–30 mins · Free Insured</div>
+              <div id="eta-output" class="mt-1.5 font-mono-num text-xs font-bold text-emerald-900" aria-live="polite">Express pickup · arrival time confirmed on WhatsApp.</div>
             </div>
           </div>
 
           <!-- Center: Pickup Booking Form -->
           <div class="rounded-3xl border border-zinc-200 bg-white p-5 shadow-md lg:col-span-4">
-            <h3 class="font-display text-base font-extrabold text-zinc-950">Book Free Doorstep Pickup</h3>
+            <h3 class="font-display text-base font-extrabold text-zinc-950">Request Doorstep Pickup</h3>
             <p class="mt-0.5 text-[11px] text-zinc-500">Pickup runs 24/7. Store bench hours: 10 AM – 12 AM.</p>
             <div class="mt-3 flex gap-1.5 text-[11px] font-bold">
               <button type="button" data-pdev="iPhone" class="p-dev-btn flex-1 rounded-xl bg-red-600 py-2 text-white">iPhone</button>
@@ -514,21 +506,26 @@ export const finalSiteHtml = `
               <button type="button" data-pdev="MacBook" class="p-dev-btn flex-1 rounded-xl bg-zinc-100 py-2 text-zinc-700">MacBook</button>
             </div>
             <div class="mt-3 space-y-2.5">
-              <input id="pick-flat" type="text" placeholder="Flat / Floor / Apt (Optional)" class="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
-              <input id="pick-street" type="text" placeholder="Street Address *" class="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
               <div class="grid grid-cols-2 gap-2">
-                <input id="pick-pin" type="text" placeholder="Pincode (560008) *" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
-                <input type="text" value="Bengaluru" readonly class="rounded-xl border border-zinc-200 bg-zinc-100 px-3 py-2 text-xs text-zinc-600">
+                <input id="pick-name" type="text" autocomplete="name" required maxlength="80" placeholder="Your name *" aria-label="Your name" class="min-w-0 rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
+                <input id="pick-phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="24" placeholder="Mobile number *" aria-label="Mobile number" class="min-w-0 rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
               </div>
-              <button type="button" id="btn-book-pickup" class="dock-quote-btn w-full rounded-xl py-2.5 text-xs font-extrabold text-white">Book Pickup via WhatsApp</button>
+              <input id="pick-flat" type="text" autocomplete="address-line2" placeholder="Flat / Floor / Apt (Optional)" aria-label="Flat, floor or apartment, optional" class="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
+              <input id="pick-street" type="text" autocomplete="street-address" required placeholder="Street Address *" aria-label="Street address" class="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
+              <div class="grid grid-cols-2 gap-2">
+                <input id="pick-pin" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" required placeholder="Pincode *" aria-label="Six digit pincode" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
+                <input type="text" value="Bengaluru" readonly aria-label="City" class="rounded-xl border border-zinc-200 bg-zinc-100 px-3 py-2 text-xs text-zinc-600">
+              </div>
+              <button type="button" id="btn-book-pickup" class="dock-quote-btn w-full rounded-xl py-2.5 text-xs font-extrabold text-white">Request Pickup · Continue on WhatsApp</button>
+              <p id="pickup-status" class="text-[10px] leading-relaxed text-zinc-500" aria-live="polite">Your pickup request is logged for follow-up; the team confirms the time on WhatsApp.</p>
             </div>
           </div>
 
           <!-- Right: Animated 3D iPhone Carrying Pickup Badges -->
           <div class="stage-3d-box stage-3d-orange-bg relative min-h-[420px] rounded-3xl sm:min-h-[480px] border border-zinc-800 shadow-lg lg:col-span-4">
-            <canvas id="canvas-pickup-iphone" aria-label="Animated 3D iPhone 24/7 Insured Pickup"></canvas>
+            <canvas id="canvas-pickup-iphone" aria-label="Animated 3D iPhone for 24/7 Doorstep Pickup"></canvas>
             <div class="pointer-events-none absolute left-3 top-3 rounded-full bg-red-600 px-3 py-1 text-[11px] font-extrabold text-white shadow">24/7 Pickup</div>
-            <div class="pointer-events-none absolute right-3 top-14 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-zinc-900 shadow">Insured &amp; Tracked</div>
+            <div class="pointer-events-none absolute right-3 top-14 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-zinc-900 shadow">Sealed &amp; Tracked</div>
             <div class="pointer-events-none absolute bottom-3 left-3 right-3 rounded-xl bg-zinc-950/80 px-3 py-2 text-center text-[11px] font-semibold text-orange-200">Your device never travels unaccounted for.</div>
           </div>
         </div>
@@ -552,7 +549,7 @@ export const finalSiteHtml = `
               <h3 class="font-display text-2xl font-black leading-tight sm:text-3xl">Professional Lab Repair <span class="text-orange-400">&amp; Secure Pickup/Drop</span></h3>
               <p class="mt-3 text-sm leading-relaxed text-zinc-300">We collect your device free of charge, keep it sealed and tracked, complete the repair on our specialist bench, then return it securely.</p>
               <div class="mt-5 flex flex-wrap gap-2 text-[11px] font-bold">
-                <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-zinc-100">Free 24/7 Collection</span>
+                <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-zinc-100">24/7 Collection · Free above ₹2,999</span>
                 <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-zinc-100">In-house TBK Equipment</span>
                 <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-zinc-100">Live CRM Tracking</span>
                 <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-zinc-100">Secure Return</span>
@@ -721,7 +718,7 @@ export const finalSiteHtml = `
               <a id="btn-book-glass" href="#estimate" class="dock-quote-btn block w-full rounded-xl py-3 text-center text-xs font-extrabold text-white">Book iPhone 17 Pro Max glass restoration</a>
               <div class="mt-2.5 flex items-center justify-between text-[11px] text-zinc-400">
                 <span>Published range ₹2,500 – ₹19,500</span>
-                <span class="font-bold text-amber-400">★ 4.9 · 1,103 reviews</span>
+                <span class="font-bold text-amber-400">★ 4.9 · 1,107 reviews</span>
               </div>
             </div>
           </div>
@@ -762,8 +759,8 @@ export const finalSiteHtml = `
         <div class="mt-8 rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="kicker-shift font-mono-num text-[10px] font-bold uppercase tracking-widest">Full Price List · Zero Scroll Jitter</div>
-              <h3 class="font-display text-xl font-extrabold text-zinc-950">Every Listed iPhone, <span class="text-red-600">One Glance</span></h3>
+              <div class="kicker-shift font-mono-num text-[10px] font-bold uppercase tracking-widest">Front-Glass Price List · 32 Listed Models</div>
+              <h3 class="font-display text-xl font-extrabold text-zinc-950">Front-Glass Restoration Prices, <span class="text-red-600">One Glance</span></h3>
             </div>
             <input id="price-search" type="text" placeholder="Filter model (e.g. 16 Pro)..." class="rounded-full border border-zinc-300 bg-zinc-50 px-4 py-2 text-xs outline-none focus:border-red-600">
           </div>
@@ -778,7 +775,7 @@ export const finalSiteHtml = `
               <h3 class="mt-0.5 font-display text-lg font-extrabold tracking-tight text-zinc-950 sm:text-xl">Glass Restoration And Repair Support</h3>
               <p class="mt-1.5 text-xs leading-relaxed text-zinc-600">Specialist front-glass restoration that retains your original OLED, backed by precision TBK equipment, post-repair diagnostics and a six-month repair warranty.</p>
               <div class="ra-glass-tags mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[9px] font-semibold text-zinc-500">
-                <span>#PremiumMobileRepair</span><span>#iPhoneGlassReplacement</span><span>#FactoryLevelRepair</span><span>#OLEDRepair</span><span>#TBK958</span><span>#ColdUVLaser</span><span>#OCALamination</span><span>#ZeroPasswordPolicy</span>
+                <span>Original OLED retained</span><span>TBK-958 cold UV laser</span><span>OCA lamination</span><span>Post-repair diagnostics</span><span>Zero-password policy</span>
               </div>
             </div>
             <div class="flex shrink-0 flex-row flex-wrap gap-2">
@@ -1196,11 +1193,11 @@ export const finalSiteHtml = `
               </tr>
             </thead>
             <tbody class="divide-y divide-zinc-100">
-              <tr><td class="px-4 py-3 font-bold">Turnaround</td><td class="px-4 py-3 font-semibold text-emerald-700">30–45 min avg while you wait</td><td class="px-4 py-3 text-zinc-500">3–7 days leave-at-store</td></tr>
+              <tr><td class="px-4 py-3 font-bold">Turnaround</td><td class="px-4 py-3 font-semibold text-emerald-700">Display ~60 min · battery ~45 min (typical)</td><td class="px-4 py-3 text-zinc-500">3–7 days leave-at-store</td></tr>
               <tr><td class="px-4 py-3 font-bold">Board-Level Repair</td><td class="px-4 py-3 font-semibold text-emerald-700">Micro-soldering &amp; chip-level fix</td><td class="px-4 py-3 text-zinc-500">Full unit replacement</td></tr>
-              <tr><td class="px-4 py-3 font-bold">Doorstep Pickup</td><td class="px-4 py-3 font-semibold text-emerald-700">Free 24/7 pickup &amp; drop</td><td class="px-4 py-3 text-zinc-500">Not available</td></tr>
+              <tr><td class="px-4 py-3 font-bold">Doorstep Pickup</td><td class="px-4 py-3 font-semibold text-emerald-700">24/7 pickup &amp; drop; free for eligible repairs above ₹2,999</td><td class="px-4 py-3 text-zinc-500">Not available</td></tr>
               <tr><td class="px-4 py-3 font-bold">Data Privacy</td><td class="px-4 py-3 font-semibold text-emerald-700">Sealed Zero-Passcode Workflow</td><td class="px-4 py-3 text-zinc-500">Standard service policies vary</td></tr>
-              <tr><td class="px-4 py-3 font-bold">Warranty</td><td class="px-4 py-3 font-semibold text-emerald-700">6 Months Written CRM Warranty</td><td class="px-4 py-3 text-zinc-500">Standard service warranty</td></tr>
+              <tr><td class="px-4 py-3 font-bold">Warranty</td><td class="px-4 py-3 font-semibold text-emerald-700">6 Months Hardware Warranty on Covered Repairs</td><td class="px-4 py-3 text-zinc-500">Standard service warranty</td></tr>
             </tbody>
           </table>
         </div>
@@ -1226,7 +1223,7 @@ export const finalSiteHtml = `
               <div class="card-sheen rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
                 <div class="text-[11px] font-black tracking-tight text-red-600">03 · SAME-DAY</div>
                 <div class="mt-1 font-display text-sm font-black tracking-tight text-zinc-950">Same-Day, Because You Need It</div>
-                <p class="mt-1 text-[11px] text-zinc-600">Display and battery work done in 30–45 mins while you wait, plus 24/7 doorstep pickup.</p>
+                <p class="mt-1 text-[11px] text-zinc-600">Display replacement ~60 min · battery replacement ~45 min, subject to diagnosis and parts; 24/7 pickup requests.</p>
               </div>
               <div class="card-sheen rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
                 <div class="text-[11px] font-black tracking-tight text-emerald-700">04 · FULL TRANSPARENCY</div>
@@ -1251,7 +1248,7 @@ export const finalSiteHtml = `
                 <span class="text-emerald-300">✓ 32-PT QC PASSED</span>
               </div>
               <div class="relative z-10 mt-3 flex items-center justify-between text-[10px] text-zinc-400">
-                <span>Halasuru · MG Road, Bengaluru</span>
+                <span>Halasuru · Bengaluru</span>
                 <span>Excludes physical/liquid &amp; board work</span>
               </div>
             </div>
@@ -1261,7 +1258,6 @@ export const finalSiteHtml = `
                 <button type="button" data-wcard="RA-2051-CERT|iPhone 16 Pro Max · TBK-958 Cold UV Back Glass" class="wcard-btn rounded-full border border-zinc-300 bg-white px-2.5 py-1 font-bold text-zinc-700">Back Glass</button>
                 <button type="button" data-wcard="RA-2064-CERT|MacBook Pro M3 · Battery & Port Service" class="wcard-btn rounded-full border border-zinc-300 bg-white px-2.5 py-1 font-bold text-zinc-700">MacBook</button>
               </div>
-              <button type="button" id="btn-demo-toast" class="rounded-full border border-orange-300 bg-orange-50 px-2.5 py-1 font-bold text-orange-800 hover:bg-orange-100">Preview 10s AI Toast</button>
             </div>
           </div>
         </div>
@@ -1283,7 +1279,7 @@ export const finalSiteHtml = `
             <span class="font-display text-3xl font-extrabold text-zinc-950 font-mono-num">4.9</span>
             <div class="text-left text-xs">
               <div class="font-bold text-amber-500">★★★★★</div>
-              <div class="font-bold text-zinc-800">1,103 Verified Google Reviews</div>
+              <div class="font-bold text-zinc-800">1,107 Verified Google Reviews</div>
             </div>
           </div>
         </div>
@@ -1291,8 +1287,8 @@ export const finalSiteHtml = `
         <div class="mt-7 py-2">
           <div class="marquee-track grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div class="reveal-up rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm"><div class="text-xs font-extrabold text-red-600">Verified Rating 4.9 / 5</div><p class="mt-1 text-xs text-zinc-600">Our public Google rating, shown exactly as Google displays it.</p></div>
-            <div class="reveal-up rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm"><div class="text-xs font-extrabold text-orange-600">1,103 Google Reviews</div><p class="mt-1 text-xs text-zinc-600">Genuine customer feedback live on our Google Business Profile.</p></div>
-            <div class="reveal-up rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm"><div class="text-xs font-extrabold text-emerald-700">Verified Halasuru Address</div><p class="mt-1 text-xs text-zinc-600">Google My Business &amp; Maps verified studio at Metro Pillar 125.</p></div>
+            <div class="reveal-up rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm"><div class="text-xs font-extrabold text-orange-600">1,107 Google Reviews</div><p class="mt-1 text-xs text-zinc-600">Genuine customer feedback live on our Google Business Profile.</p></div>
+            <div class="reveal-up rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm"><div class="text-xs font-extrabold text-emerald-700">Owner-confirmed Halasuru Address</div><p class="mt-1 text-xs text-zinc-600">Metro Pillar No. 125, No. 38, next to Vignesh Dresses, opposite Bhadra Landmark.</p></div>
             <div class="reveal-up rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm"><div class="text-xs font-extrabold text-zinc-900">Reviews Stay at Source</div><p class="mt-1 text-xs text-zinc-600">We never invent, stage or edit testimonials on this site.</p></div>
             
           </div>
@@ -1318,14 +1314,14 @@ export const finalSiteHtml = `
         <div class="text-center">
           <div class="kicker-shift font-mono-num text-[11px] font-bold uppercase tracking-widest">Visit Us</div>
           <h2 class="heading-breathe mt-1 font-display text-3xl font-black text-zinc-950 sm:text-4xl">Easy to Reach. <span class="text-brand-grad">Right in Halasuru.</span></h2>
-          <p class="mx-auto mt-2 max-w-2xl p-0 text-center text-sm text-zinc-600" style="text-indent:0;">Metro Pillar No. 125, No. 38, Opposite Bhadra Landmark, Halasuru, Bengaluru 560008.</p>
+          <p class="mx-auto mt-2 max-w-2xl p-0 text-center text-sm text-zinc-600" style="text-indent:0;">${SITE.address}.</p>
         </div>
 
         <div class="mt-8 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           <div class="overflow-hidden rounded-3xl border-2 border-orange-200 bg-white shadow-md lg:col-span-7">
             <iframe
               title="Red Apple Mobile Repair Halasuru Bengaluru Google Map"
-              src="https://www.google.com/maps?q=Red+Apple+Mobile+Repair+Halasuru+Bengaluru+560008&output=embed"
+              src="${SITE.mapsEmbed.replace(/&/g, "&amp;")}"
               class="h-[360px] w-full border-0"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade">
@@ -1333,14 +1329,14 @@ export const finalSiteHtml = `
           </div>
           <div class="flex flex-col justify-between rounded-3xl border border-zinc-200 bg-white p-6 shadow-md lg:col-span-5">
             <div class="space-y-3 text-xs">
-              <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 font-bold text-emerald-800">✓ Google My Business &amp; Maps Verified · 4.9 (1,103)</span>
-              <div class="rounded-xl border p-2.5 border-orange-100 bg-orange-50/70 text-red-700"><strong>Address:</strong><div class="text-zinc-700">Metro Pillar No. 125, No. 38, Opposite Bhadra Landmark, Halasuru, Bengaluru 560008</div></div>
+              <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 font-bold text-emerald-800">✓ Google Business Profile &amp; Maps · 4.9 (1,107)</span>
+              <div class="rounded-xl border p-2.5 border-orange-100 bg-orange-50/70 text-red-700"><strong>Address:</strong><div class="text-zinc-700">${SITE.address}</div></div>
               <div class="rounded-xl border p-2.5 border-red-100 bg-red-50/60 text-red-700"><strong>Timings:</strong><div class="text-zinc-700">10 AM – 12 AM midnight (Open all 7 days)</div></div>
               <div class="rounded-xl border p-2.5 border-emerald-100 bg-emerald-50/70 text-emerald-700"><strong>Metro:</strong><div class="text-zinc-700">Halasuru Metro — 1 min walk</div></div>
               <div class="rounded-xl border p-2.5 border-amber-100 bg-amber-50/70 text-amber-700"><strong>Pickup &amp; Drop:</strong><div class="text-zinc-700">Free across Bengaluru (24/7)</div></div>
             </div>
             <div class="mt-5 flex flex-wrap gap-2.5">
-              <a href="https://maps.google.com/?q=Red+Apple+Mobile+Repair+Halasuru+Bengaluru" target="_blank" rel="noopener noreferrer" class="dock-quote-btn flex-1 rounded-xl py-3 text-center text-xs font-extrabold text-white">Get Directions</a>
+              <a href="${SITE.mapsUrl}" target="_blank" rel="noopener noreferrer" class="dock-quote-btn flex-1 rounded-xl py-3 text-center text-xs font-extrabold text-white">Get Directions</a>
               <a href="https://wa.me/918660663776" target="_blank" rel="noopener noreferrer" class="dock-wa-btn flex-1 rounded-xl py-3 text-center text-xs font-extrabold text-white">WhatsApp</a>
             </div>
           </div>
@@ -1368,24 +1364,23 @@ export const finalSiteHtml = `
       <!-- Enlarged Real Store Photo Banner -->
       <div class="mb-8 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 p-4 sm:p-5 lg:grid-cols-12">
         <div class="studio-photo-frame h-64 overflow-hidden rounded-2xl bg-zinc-900 lg:col-span-5 sm:h-72">
-          <img loading="lazy" decoding="async" width="1600" height="1200" src="/images/gallery/store-glass-front.webp" alt="Live repair bench at our Halasuru store — technician with a restored iPhone" class="aspect-square h-full w-full object-cover object-center" onerror="this.src='/images/gallery/store-glass-front.webp'">
+          <img loading="lazy" decoding="async" width="1600" height="1200" src="/images/gallery/store-glass-front.webp" alt="Red Apple Mobile Repair storefront in Halasuru, Bengaluru" class="aspect-square h-full w-full object-cover object-center" onerror="this.src='/images/gallery/store-glass-front.webp'">
           <span class="studio-laser-hairline" aria-hidden="true"></span>
         </div>
         <div class="lg:col-span-7">
           <div class="font-display text-lg font-extrabold"><span class="text-zinc-950">Red Apple</span> <span class="text-red-600">Mobile Repairs</span></div>
-          <p class="mt-1 leading-relaxed text-zinc-600">Apple repairs, perfected. The Apple repair specialist of Halasuru, Bengaluru — iPhone, iPad, Watch, AirPods, Mac &amp; MacBook, hardware, software and board-level storage IC repair. MG Road, Halasuru · open 10 AM – 12 AM.</p>
+          <p class="mt-1 leading-relaxed text-zinc-600">Apple repairs, perfected. The independent Apple repair specialist in Halasuru, Bengaluru — iPhone, iPad, Watch, AirPods, Mac &amp; MacBook, hardware, software and board-level storage IC repair. Halasuru · open 10 AM – 12 AM.</p>
           <p class="mt-2 leading-relaxed text-zinc-600">Store Open 10 AM – 12 AM Midnight, All 7 Days. Customer Assistance on WhatsApp 24/7. Walk-ins Welcome.</p>
           <div class="mt-3 flex flex-nowrap flex-wrap gap-1 text-[10px] font-bold sm:gap-1.5">
-            <a href="https://www.facebook.com/profile.php?id=100082952451220&amp;sk=reels_tab" target="_blank" rel="noopener noreferrer" class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-blue-700 hover:bg-blue-100">Facebook</a>
-            <a href="https://www.instagram.com/red_apple_mobile_repair?fbclid=IwY2xjawVyValleHRuA2FlbQIxMABwZG9mBWJyaWQRMWIwM1dNNzRFaklER3NORTFzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEf7hvC0NYVT0O0grCO5ISQt96O7OB5yq7yHSTfH9zOkKAd7_l53VndCrJhGZI_aem__p2KWZFDyi1TfvqxcG8DRQ" target="_blank" rel="noopener noreferrer" class="rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-orange-700 hover:bg-orange-100">Instagram</a>
+            <a href="${SITE.facebookUrl}" target="_blank" rel="noopener noreferrer" class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-blue-700 hover:bg-blue-100">Facebook</a>
+            <a href="${SITE.instagramUrl}" target="_blank" rel="noopener noreferrer" class="rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-orange-700 hover:bg-orange-100">Instagram</a>
             <a href="https://youtube.com/@redmobilerepairinginstitute340" target="_blank" rel="noopener noreferrer" class="rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-red-700 hover:bg-red-100">YouTube</a>
             <a href="#halasuru-map" class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-emerald-700">Google Maps</a>
             <a href="https://share.google/Md28q8mNSzq3tA4bW" target="_blank" rel="noopener noreferrer" class="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-amber-800">JustDial</a>
             <a href="https://share.google/B6bJqzYHRkMOXYNwz" target="_blank" rel="noopener noreferrer" class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-emerald-700">Namma Directory</a>
             <a href="https://share.google/8NXiSWoPN4wJKR5et" target="_blank" rel="noopener noreferrer" class="rounded-full border border-purple-200 bg-purple-50 px-2.5 py-1 text-purple-700">magicpin</a>
             <a href="https://share.google/B8QdSD7l1QrMrOyfs" target="_blank" rel="noopener noreferrer" class="rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-sky-700">LinkedIn</a>
-            <a href="#footer-contact" class="rounded-full border border-zinc-300 bg-white px-2.5 py-1 text-zinc-800">Apple Maps</a>
-            <a href="#footer-contact" title="Bing Places - add your listing URL later" class="rounded-full border border-zinc-300 bg-white px-2.5 py-1 text-zinc-800">Bing Places</a>
+            <a href="${SITE.appleMapsUrl}" target="_blank" rel="noopener noreferrer" class="rounded-full border border-zinc-300 bg-white px-2.5 py-1 text-zinc-800">Apple Maps</a>
           </div>
         </div>
       </div>
@@ -1423,7 +1418,7 @@ export const finalSiteHtml = `
         <div>
           <div class="footer-light-heading font-display text-xs font-extrabold uppercase text-zinc-950">Contact</div>
           <ul class="mt-2.5 space-y-1.5">
-            <li><button id="copy-address" type="button" class="footer-light-link m-0 p-0 text-left hover:underline hover:text-red-600" style="text-indent:0;">Metro Pillar No. 125, No. 38, Opposite Bhadra Landmark, Halasuru, Bengaluru 560008</button><span id="address-copied" class="ml-1.5 hidden text-[9px] font-semibold text-emerald-600">✓ copied</span></li>
+            <li><button id="copy-address" data-copy-address="${SITE.address}" type="button" class="footer-light-link m-0 p-0 text-left hover:underline hover:text-red-600" style="text-indent:0;">${SITE.address}</button><span id="address-copied" class="ml-1.5 hidden text-[9px] font-semibold text-emerald-600">✓ copied</span></li>
             <li class="footer-light-hours font-semibold text-zinc-900">10 AM – 12 AM (All 7 Days)</li>
             <li><a href="tel:+918660663776" class="footer-light-link font-mono-num font-bold text-red-600">+91 86606 63776</a></li>
             <li><a href="https://youtube.com/@redmobilerepairinginstitute340" target="_blank" rel="noopener noreferrer" class="footer-light-link">YouTube Channel</a></li>
@@ -1504,12 +1499,26 @@ export const finalSiteHtml = `
     <div class="border-t border-zinc-200 bg-white px-3 pt-2.5">
       <div class="mb-2 relative"><input id="ai-typing-input" type="text" data-lpignore="true" autocomplete="off" placeholder="Type your first message…" class="w-full rounded-xl border border-red-300 bg-white px-3.5 py-3 pr-22 text-[11px] font-bold placeholder:text-zinc-400 shadow-sm focus:border-red-600 focus:shadow-[0_0_0_3px_rgba(220,38,38,0.1)]" /><button id="ai-typing-send" type="button" class="absolute inset-y-1 right-1 rounded-xl bg-red-600 px-3 text-[10px] font-extrabold text-white shadow-sm transition hover:bg-red-700">Ask AI →</button></div>
       <div class="mb-2 flex items-center gap-2">
+        <button type="button" id="ai-voice-button" aria-label="Dictate a message" aria-pressed="false" class="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-zinc-300 bg-zinc-50 px-2.5 text-[10px] font-bold text-zinc-700 hover:border-red-300">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>Mic
+        </button>
+        <select id="ai-voice-language" aria-label="Voice input language" class="h-8 min-w-0 rounded-lg border border-zinc-300 bg-white px-2 text-[10px] font-semibold text-zinc-700">
+          <option value="en-IN">English</option>
+          <option value="hi-IN">हिन्दी</option>
+          <option value="kn-IN">ಕನ್ನಡ</option>
+        </select>
+        <button type="button" id="ai-speak-last" aria-label="Read latest AI reply aloud" disabled class="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-zinc-300 bg-zinc-50 px-2.5 text-[10px] font-bold text-zinc-700 disabled:opacity-40">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></svg>Listen
+        </button>
+        <span id="ai-voice-status" class="min-w-0 flex-1 text-[9px] leading-tight text-zinc-500" aria-live="polite">Optional voice input · review dictation before sending</span>
+      </div>
+      <div class="mb-2 flex items-center gap-2">
         <input id="ai-photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden />
         <button type="button" id="btn-ai-photo" class="rounded-lg border border-zinc-300 bg-zinc-50 px-3 py-2 text-[10px] font-bold text-zinc-700 hover:border-red-300">＋ Add photo</button>
         <span id="ai-photo-status" class="min-w-0 text-[10px] text-zinc-500" aria-live="polite">Attach up to 3 repair photos</span>
       </div>
       <div id="ai-photo-preview" class="ai-photo-preview hidden" aria-live="polite"></div>
-      <div id="ai-photo-consent-wrap" class="ai-photo-consent hidden"><label for="ai-photo-consent"><input id="ai-photo-consent" type="checkbox" class="mr-2 h-4 w-4 accent-red-600" />I agree to send this device photo through FaiCodex AI for image analysis. FaiCodex AI uses a third-party AI service for image analysis. On free-tier processing, submitted prompts and images may be used by that service to improve its products. Upload device-only photos. Do not include names, phone numbers, passcodes, Apple IDs, or other personal or sensitive information.</label></div>
+      <div id="ai-photo-consent-wrap" class="ai-photo-consent hidden"><label for="ai-photo-consent"><input id="ai-photo-consent" type="checkbox" class="mr-2 h-4 w-4 accent-red-600" />I agree to send this device photo through Red Apple AI Bench (Google Gemini) for image analysis. Google Gemini processes the image for this reply. On free-tier processing, submitted prompts and images may be used by that service to improve its products. Upload device-only photos. Do not include names, phone numbers, passcodes, Apple IDs, or other personal or sensitive information.</label></div>
       
       <div id="ai-triage" class="grid grid-cols-3 gap-1.5 pb-2">
         <select id="ai-device" aria-label="Device" class="rounded-xl border border-zinc-300 bg-zinc-50 px-1.5 py-2 text-[10px] font-bold text-zinc-800 outline-none focus:border-red-600">

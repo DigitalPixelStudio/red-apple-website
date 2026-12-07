@@ -1590,8 +1590,3 @@ html[data-theme="dark"] [class*="from-orange-50"][class*="via-amber-50"] .text-b
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
 }
-/* Hero iPhone only: a restrained saturation trim to better match the real
-   iPhone 17 Pro Max finish. Other 3D canvases and site imagery are untouched. */
-#canvas-hero {
-  filter: saturate(.90) !important;
-}

@@ -1,4 +1,5 @@
 import { GLASS_PRICE_ROWS, GLASS_PRICE_MIN, GLASS_PRICE_MAX, GLASS_WARRANTY_MONTHS } from "./glass-pricing";
+import { SITE } from "./site";
 
 export type KnowledgeDocument = {
   id: string;
@@ -12,7 +13,7 @@ const GLASS_PRICE_SENTENCE = GLASS_PRICE_ROWS
   .join("; ");
 
 /**
- * Curated, version-controlled knowledge for Pixel Ai.
+ * Curated, version-controlled knowledge for Red Apple AI Bench.
  * Update this file alongside the approved repair policy and pricing workbook.
  * The API retrieves only the most relevant chunks for each customer question.
  */
@@ -21,7 +22,7 @@ export const KNOWLEDGE_BASE: KnowledgeDocument[] = [
     id: "shop-profile",
     title: "Shop profile, location and opening hours",
     tags: ["shop", "address", "location", "hours", "timing", "Halasuru", "MG Road", "metro", "Bengaluru", "Bangalore", "verified address", "Google My Business", "GMB", "Google reviews", "rating"],
-    content: "Red Apple Mobile Repair Store is an independent Apple-device repair workshop at Metro Pillar No. 125, No. 38, Opposite Bhadra Landmark, Halasuru, Bengaluru 560008. This is the Google My Business & Maps Verified Address (https://share.google/EinJlCF6U63xVQhgI). It is about one minute from Halasuru Metro. Rated 4.9 from 1,103 Google reviews. Opening hours are 10:00 AM to 12:00 AM, all seven days. Walk-ins are welcome. The workshop is independent and is not an Apple Authorised Service Provider."
+    content: `Red Apple Mobile Repair Store is an independent Apple-device repair workshop at ${SITE.address}. The store is about one minute from Halasuru Metro. Google Business Profile: ${SITE.gmbUrl}. Rated ${SITE.rating} from ${SITE.ratingCount} Google reviews. Store hours are ${SITE.hours}. Walk-ins are welcome. The workshop is independent and is not an Apple Authorised Service Provider.`
   },
   {
     id: "device-coverage",
@@ -51,19 +52,19 @@ export const KNOWLEDGE_BASE: KnowledgeDocument[] = [
     id: "diagnosis-and-quote",
     title: "Free diagnosis, approval and payment",
     tags: ["diagnosis", "inspection", "quote", "estimate", "payment", "advance", "UPI", "cash", "card", "refund"],
-    content: "Diagnosis is free. The technician inspects the device and gives a fixed quote before work begins. The customer approves the quote before repair or payment. No advance payment is required. UPI, card and cash are accepted. If the device cannot be repaired, the customer is not charged for the failed repair attempt."
+    content: "Diagnosis is free. The technician inspects the device and gives a fixed written quote before work begins. The customer must approve the final amount before repair starts. Payment timing and any part-procurement requirement are stated in that written quote; never promise that no advance is required or that payment is only after repair. UPI, card and cash are accepted. If the device cannot be repaired, the customer is not charged for the failed repair attempt."
   },
   {
     id: "warranty-policy",
-    title: "6 Months repair warranty, invoice and exclusions",
+    title: "6 Months hardware repair warranty, invoice and exclusions",
     tags: ["warranty", "guarantee", "6 Months", "6 Months", "invoice", "warranty record", "claim", "display", "battery", "glass", "motherboard", "exclusions", "impact", "liquid", "policy"],
-    content: "Every repair carries a 6 Months warranty: repair work, parts we replaced, displays, batteries and glass are all covered. Motherboard repairs are the only exclusion. The invoice is the warranty record — bring the invoice and the device, or WhatsApp the invoice number and photos, and we handle the diagnosis and the covered repair on that same invoice within 6 Months. Exclusions are explicit: physical/impact damage after hand-back, liquid damage after hand-back, repair or opening by another shop after us, accidental damage, normal wear and tear, misuse, cosmetic issues, and unrelated software faults. Never quote any shorter warranty period or the old address."
+    content: "Covered hardware repairs carry a 6 Months written hardware warranty, including covered display, battery and glass work. Motherboard repairs are excluded. The invoice is the warranty record — bring the invoice and the device, or WhatsApp the invoice number and photos, and we handle the diagnosis and any covered repair on that same invoice within 6 Months. Exclusions include physical/impact damage after hand-back, liquid damage after hand-back, repair or opening by another shop after us, accidental damage, normal wear and tear, misuse, cosmetic issues and unrelated software faults. Never quote any shorter warranty period or the old address."
   },
   {
     id: "warranty-claim",
     title: "How to claim the 6 Months warranty with your invoice",
     tags: ["warranty claim", "claim", "invoice number", "photos", "6 Months", "6 Months", "diagnosis", "same invoice", "exclusions", "motherboard", "proof of repair"],
-    content: "To claim under the 6 Months repair warranty, bring your invoice and the device to the store, or message us on WhatsApp at +91 86606 63776 with the invoice number and clear photos of the fault. We re-diagnose the device and, if the fault is covered, carry out the repair on the same invoice at no extra charge. The invoice is the only warranty record we need; motherboard repairs are excluded. A claim is not covered for physical/impact or liquid damage after hand-back, a repair or opening by another shop after us, accidental damage, normal wear and tear, misuse, cosmetic issues, or unrelated software faults."
+    content: "To claim under the 6 Months hardware warranty, bring your invoice and the device to the store, or message us on WhatsApp at +91 86606 63776 with the invoice number and clear photos of the fault. We re-diagnose the device and, if the fault is covered, carry out the repair on the same invoice at no extra charge. The invoice is the warranty record; motherboard repairs are excluded. A claim is not covered for physical/impact or liquid damage after hand-back, a repair or opening by another shop after us, accidental damage, normal wear and tear, misuse, cosmetic issues, or unrelated software faults."
   },
   {
     id: "crm-whatsapp-updates",

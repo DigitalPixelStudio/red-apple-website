@@ -208,7 +208,7 @@ function priceAnswer(text: string): string | null {
     ? model + " " + repairName.toLowerCase() + ": " + quote + ". This is the listed price."
     : model + " " + repairName.toLowerCase() + ": " + quote + ". The exact part grade/revision is confirmed during free diagnosis.";
   const turnaround = TURNAROUND_HINTS[repairName] ? " Typical turnaround: " + TURNAROUND_HINTS[repairName] + "." : "";
-  return priceText + turnaround + " Every repair carries a 6 Months warranty — your invoice is the warranty record. Motherboard repairs are excluded. Would you like to arrange a visit or doorstep pickup?";
+  return priceText + turnaround + " Covered hardware repairs carry a six-month written hardware warranty; motherboard repairs are excluded. Your invoice is the warranty record. Would you like to arrange a visit or doorstep pickup?";
 }
 
 /* Typed input is matched through this synonym table, so "display kharab hai"
@@ -293,7 +293,7 @@ const MENU: Record<string, { reply: string; chips: string[] }> = {
   },
   about: {
     reply:
-      "Red Apple Mobile Repair has been in Halasuru since 2017 — nine years, same shop, same bench. We are an independent Apple specialist, not affiliated with Apple Inc. We do component-level micro-soldering, OEM-grade displays, and back-glass laser work. Open 10 AM to 12 AM midnight, all seven days. Rated 4.9 from " + SITE.ratingCount + " Google reviews (" + SITE.addressVerified + "): " + SITE.gmbUrl,
+      "Red Apple Mobile Repair has served Halasuru since 2017. We are an independent Apple-device repair workshop, not affiliated with Apple Inc. We do component-level micro-soldering, OEM-grade displays and back-glass laser work. Open 10 AM to 12 AM midnight, all seven days. Rated 4.9 from " + SITE.ratingCount + " Google reviews (" + SITE.addressVerified + "): " + SITE.gmbUrl,
     chips: ["Price list", "Visit the store", "Google reviews", "Talk to a technician"],
   },
   store: {
@@ -308,7 +308,7 @@ const MENU: Record<string, { reply: string; chips: string[] }> = {
   },
   payment: {
     reply:
-      "You pay after the diagnosis and the fixed quote — never before. UPI, cards and cash all work. There is no advance and no hidden charge; the number we quote is the number you pay. If the repair turns out to be impossible, you owe nothing.",
+      "Diagnosis is free and the technician gives you a written quote before work begins. The quote states payment timing and whether any part-procurement advance is required. UPI, cards and cash are accepted. If the device cannot be repaired, there is no charge for the failed repair attempt.",
     chips: ["Price list", "Visit the store", "Talk to a technician"],
   },
   quality: {
@@ -408,7 +408,7 @@ const MENU: Record<string, { reply: string; chips: string[] }> = {
   },
   warranty: {
     reply:
-      "6 Months on every repair — displays, batteries and glass included. Your invoice is the warranty record: bring it with the device, or WhatsApp the invoice number and photos, and we handle the diagnosis and the covered repair on that same invoice. Motherboard repairs are the only exclusion. Not covered: physical/impact or liquid damage after hand-back, repair or opening by another shop after us, accidental damage, normal wear and tear, misuse, cosmetic issues, or unrelated software faults.",
+      "Covered hardware repairs carry a six-month written hardware warranty, including covered displays, batteries and glass work. Your invoice is the warranty record: bring it with the device, or WhatsApp the invoice number and photos. Motherboard repairs are excluded. Other exclusions include physical/impact or liquid damage after hand-back, repair or opening by another shop after us, accidental damage, normal wear and tear, misuse, cosmetic issues, or unrelated software faults.",
     chips: ["Read the full policy", "Talk to a technician"],
   },
   invoice: {

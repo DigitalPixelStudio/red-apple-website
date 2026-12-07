@@ -4,7 +4,7 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-DNS-Prefetch-Control", value: "on" },
 ];
@@ -30,6 +30,9 @@ const nextConfig: NextConfig = {
       // The actual tracking page is /repair-status (the API is /api/crm-status).
       { source: "/track", destination: "/repair-status", permanent: true },
       { source: "/book", destination: "/quote", permanent: true },
+      { source: "/repairs", destination: "/services", permanent: true },
+      { source: "/warranty", destination: "/refund-policy", permanent: true },
+      { source: "/privacy-policy", destination: "/privacy", permanent: true },
     ];
   },
   async headers() {

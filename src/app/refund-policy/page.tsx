@@ -5,11 +5,11 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Refund & Warranty Policy",
-  description: "Our 6 Months repair warranty, how to claim it with your invoice, the exclusions, and our refund terms.",
+  description: "Our six-month hardware repair warranty, how to claim it with your invoice, the exclusions, and our refund terms.",
   alternates: { canonical: `${baseUrl}/refund-policy` },
 };
 
-const UPDATED = "21 November 2026";
+const UPDATED = "8 December 2026";
 
 export default function RefundPage() {
   return (
@@ -20,12 +20,11 @@ export default function RefundPage() {
         <p className="mb-10 text-sm text-[var(--text-muted)]">Last updated: {UPDATED}</p>
 
         <div className="legal">
-          <h2>6 Months repair warranty</h2>
+          <h2>6 Months hardware repair warranty</h2>
           <p>
-            Every repair we carry out is covered for 6 Months from the date you
-            collect the device. That covers the repair work itself, the parts we
-            fitted, and displays, batteries and glass work. Motherboard repairs
-            are the only exclusion.
+            Covered hardware repairs are covered for 6 Months from the date you
+            collect the device. This includes covered repair work and parts fitted,
+            displays, batteries and glass work. Motherboard repairs are excluded.
           </p>
 
           <h2>Your invoice is the warranty record</h2>

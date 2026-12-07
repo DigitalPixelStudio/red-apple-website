@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${baseUrl}/terms` },
 };
 
-const UPDATED = "21 November 2026";
+const UPDATED = "8 December 2026";
 
 export default function TermsPage() {
   return (
@@ -56,8 +56,9 @@ export default function TermsPage() {
 
           <h2>Warranty</h2>
           <p>
-            Every repair carries a 6 Months warranty, including displays,
-            batteries and glass work. Motherboard repairs are the only exclusion.
+            Covered hardware repairs carry a 6 Months written hardware warranty,
+            including covered display, battery and glass work. Motherboard repairs
+            are excluded.
             The invoice is the warranty record: bring it with the device, or
             WhatsApp the invoice number and photos, and the diagnosis and covered
             repair are handled on that same invoice within 6 Months. Not covered:

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { apiMeta } from "@/config/apiMeta";
 import { REPAIR_STATUS_FLOW, wa } from "@/lib/site";
 import { rateLimit } from "@/lib/security/rateLimit";
+import { digitsOnly, phoneNumbersMatch } from "@/lib/phone";
 
 export const runtime = "nodejs";
 export const maxDuration = 15;
@@ -31,10 +32,6 @@ const stageKeyByStatus: Record<string, string> = {
   ready: "ready",
   delivered: "completed",
 };
-
-function digitsOnly(value: string | null | undefined): string {
-  return (value ?? "").replace(/\\D/g, "");
-}
 
 function maskPhone(value: string): string {
   const digits = digitsOnly(value);
@@ -80,7 +77,6 @@ export async function POST(request: Request) {
 
   const ticket = parsed.data.ticket.toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 80);
   const phone = digitsOnly(parsed.data.phone);
-  const last10 = phone.slice(-10);
   const phoneMasked = maskPhone(phone);
   const whatsapp = whatsappFallback(ticket, phone);
   const baseUrl = (process.env.CRM_SUPABASE_URL || process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
@@ -147,8 +143,7 @@ export async function POST(request: Request) {
       invoice = invoices[0];
     }
 
-    const registeredDigits = digitsOnly(customer?.phone || invoice?.phone);
-    const phoneMatches = registeredDigits.length >= 10 && registeredDigits.slice(-10) === last10;
+    const phoneMatches = phoneNumbersMatch(customer?.phone || invoice?.phone, parsed.data.phone);
     if (!phoneMatches) {
       return NextResponse.json({
         ...empty,

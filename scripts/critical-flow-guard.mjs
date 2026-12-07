@@ -11,8 +11,14 @@ const required = [
     '"customers"', '"repairs"', '"invoices"', "Cache-Control",
   ]],
   ["src/app/api/health/route.ts", [
-    "concierge: hasGemini", "crm,", "leadStorage",
+    "concierge: hasGemini", "crm,", "leadStorage", "pickupLeadCapture",
     "GEMINI_IMAGE_INPUT_ENABLED",
+  ]],
+  ["src/app/api/pickup-booking/route.ts", [
+    "rateLimit(", "captureWebsiteLead", "eventId: reference", "crmPersisted",
+  ]],
+  ["src/app/api/pricing/route.ts", [
+    "PRICES", "TURNAROUND", "GLASS_PRICE_ROWS", "Cache-Control",
   ]],
   ["src/app/api/lead/route.ts", [
     "Schema.safeParse", "rateLimit(", 'readRows<IdRow>(baseUrl, serviceKey, "leads"',
@@ -22,9 +28,10 @@ const required = [
 
 const failures = [];
 const modelSource = await readFile(new URL("../public/final-site.js", import.meta.url), "utf8");
-for (const invariant of ["DESKTOP_TABLET_NON_HERO_FIT", "profile.startsWith('desktop-')", "profile.startsWith('tablet-')", "id !== 'canvas-hero'", "MODEL_CAMERA_ZOOM_BOOST", "const layoutFit = isLargeScreen && isLowerStage && isMacbook ? 0.86 : 1;", "const machineZoom = isLargeScreen ? 1.05 : 0.86;", "const machine90LZoom = isLargeScreen ? 0.98 : 0.80;", "const isTbk90L = id === 'canvas-tbk-90l';", "const isComponentArchitecture = id === 'canvas-internals';", "const isEstimateTablet = id === 'canvas-estimate-ipad';", "const isPickupModel = id === 'canvas-pickup-iphone';", "(isComponentArchitecture || isEstimateTablet || isPickupModel) ? 1.04", "PERFORMANCE_DEFAULT_MOTION_OFF"]) {
+for (const invariant of ["DESKTOP_TABLET_NON_HERO_FIT", "profile.startsWith('desktop-')", "profile.startsWith('tablet-')", "MODEL_CAMERA_ZOOM_BOOST", "const layoutFit = isLargeScreen && isMacbook ? 0.86 : 1;", "const machineZoom = isLargeScreen ? 1.05 : 0.86;", "const machine90LZoom = isLargeScreen ? 0.98 : 0.80;", "id === 'canvas-tbk-90l' ? bubbleChamberZoom", "const isComponentArchitecture = id === 'canvas-internals';", "const isEstimateTablet = id === 'canvas-estimate-ipad';", "const isPickupModel = id === 'canvas-pickup-iphone';", "(isComponentArchitecture || isEstimateTablet || isPickupModel) ? 1.04", "PERFORMANCE_DEFAULT_MOTION_OFF"]) {
   if (!modelSource.includes(invariant)) failures.push(`public/final-site.js missing desktop/tablet model-fit invariant: ${invariant}`);
 }
+if (modelSource.includes("canvas-hero")) failures.push("public/final-site.js: owner-requested hero iPhone 3D model should remain removed");
 const webglPath = "public/final-site.js";
 try {
   const webgl = await readFile(new URL(`../${webglPath}`, import.meta.url), "utf8");
@@ -78,10 +85,10 @@ if (failures.length) {
 const htmlPath = "src/lib/final-site-html.ts";
 try {
   const html = await readFile(new URL(`../${htmlPath}`, import.meta.url), "utf8");
-  for (const marker of ["Glass Restoration And Repair Support", "TBK-958 Cold UV Laser", "#ZeroPasswordPolicy", "Get a Glass-restoration Quote", "ra-glass-capabilities", "AirPods Pro &amp; Charging Case", "Mobile Repairs", "Halasuru · Bengaluru"]) {
+  for (const marker of ["Glass Restoration And Repair Support", "TBK-958 Cold UV Laser", "Zero-password policy", "Get a Glass-restoration Quote", "ra-glass-capabilities", "AirPods Pro &amp; Charging Case", "Mobile Repairs", "Halasuru · Bengaluru"]) {
     if (!html.includes(marker)) failures.push(`${htmlPath}: missing ${marker}`);
   }
-  for (const removed of ['id="repair-capabilities"', "#Halasuru"]) {
+  for (const removed of ['id="repair-capabilities"', "#Halasuru", 'id="canvas-hero"']) {
     if (html.includes(removed)) failures.push(`${htmlPath}: obsolete glass section item remains: ${removed}`);
   }
 } catch {

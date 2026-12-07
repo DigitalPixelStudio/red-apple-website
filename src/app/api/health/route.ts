@@ -59,6 +59,7 @@ export async function GET() {
       bingConversionsApi: Boolean(process.env.BING_CAPI_ENDPOINT && process.env.BING_CAPI_ACCESS_TOKEN),
       leadWebhook: Boolean(process.env.LEAD_WEBHOOK_URL),
       leadStorage,
+      pickupLeadCapture: leadStorage,
       crm,
       websiteLeadLedger,
     },

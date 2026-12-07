@@ -39,14 +39,14 @@ export default function Footer() {
             <figure className="footer-store">
               <SmartImg
                 src="/images/gallery/store-glass-front.webp"
-                alt="The Red Apple Mobile Repair Store glass frontage on MG Road, Halasuru"
+                alt="Red Apple Mobile Repair Store frontage in Halasuru, Bengaluru"
                 width={480}
                 height={300}
                 className="footer-store-img"
               />
               <figcaption>
                 <span className="footer-store-dot" aria-hidden="true" />
-                MG Road, Halasuru · open 10 AM – 12 AM
+                Halasuru, Bengaluru · open 10 AM – 12 AM
               </figcaption>
             </figure>
           </div>
@@ -70,7 +70,7 @@ export default function Footer() {
               <li><Link href="/quote" className="text-[13px] text-white/75 hover:text-white">Get a Quote</Link></li>
               <li><Link href="/repair-status" className="text-[13px] text-white/75 hover:text-white">Repair Status</Link></li>
               <li><Link href="/contact" className="text-[13px] text-white/75 hover:text-white">Contact</Link></li>
-              <li><a href="#faq" className="text-[13px] text-white/75 hover:text-white">FAQ</a></li>
+              <li><Link href="/#faq" className="text-[13px] text-white/75 hover:text-white">FAQ</Link></li>
               <li><a href={SITE.justdialUrl || "#"} target="_blank" rel="noopener noreferrer" className="text-[13px] text-white/75 hover:text-white">JustDial</a></li>
               <li><Link href="/sitemap.xml" className="text-[13px] text-white/75 hover:text-white">Sitemap</Link></li>
             </ul>

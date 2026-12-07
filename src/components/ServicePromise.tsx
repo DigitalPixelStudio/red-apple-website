@@ -42,7 +42,7 @@ const PROMISES: Promise_[] = [
     step: "03",
     title: "You Watch the Whole Repair",
     body:
-      "You get CRM-driven WhatsApp updates at every stage — received, diagnosis, quote approved, repair, quality check and ready for handover — whether you walked in or booked free doorstep pickup. After the restore or repair, you get the final repair status and a professional handover. You never need to call us to ask where your device is.",
+      "You get CRM-driven WhatsApp updates at every stage — received, diagnosis, quote approved, repair, quality check and ready for handover — whether you walked in or booked doorstep pickup (free for eligible repairs above ₹2,999). After the restore or repair, you get the final repair status and a professional handover. You never need to call us to ask where your device is.",
     wash: "tile-wash-violet",
   },
   {
@@ -50,7 +50,7 @@ const PROMISES: Promise_[] = [
     step: "04",
     title: "Tested, Then Warrantied",
     body:
-      "Every device is checked before hand-back — touch, True Tone, Face ID, cameras, sensors, charging and thermals. You get a 6 Months repair warranty on all repairs, displays, batteries and glass. Claim it with your invoice; diagnosis and the covered repair are handled together. Motherboard repairs are excluded.",
+      "Every device is checked before hand-back — touch, True Tone, Face ID, cameras, sensors, charging and thermals. Covered hardware repairs, displays, batteries and glass work include a six-month written hardware warranty. Claim it with your invoice. Motherboard repairs are excluded.",
     wash: "tile-wash",
   },
 ];
@@ -147,7 +147,7 @@ export default function ServicePromise() {
               <ul className="mt-3 space-y-2 text-[13px] text-[var(--text-muted)]">
                 <li className="flex gap-2"><span className="fx-tick mt-0.5">✓</span> Your passcode — we never need it</li>
                 <li className="flex gap-2"><span className="fx-tick mt-0.5">✓</span> The SIM and memory card</li>
-                <li className="flex gap-2"><span className="fx-tick mt-0.5">✓</span> Any cash advance — you pay after diagnosis</li>
+                <li className="flex gap-2"><span className="fx-tick mt-0.5">✓</span> Approve the written quote; any part-procurement advance is stated before work</li>
               </ul>
             </div>
             <div>

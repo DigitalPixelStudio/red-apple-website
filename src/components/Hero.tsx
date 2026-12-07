@@ -17,8 +17,8 @@ export default function Hero() {
      badge never claims "Open now" at 2am. Falls back to the static label during
      SSR, then corrects itself on mount — no hydration mismatch. */
   const [status, setStatus] = useState<{ open: boolean; label: string }>({
-    open: true,
-    label: "Open now · Bangalore · 10:00 AM – 12:00 AM",
+    open: false,
+    label: "Store hours · 10:00 AM – 12:00 AM",
   });
 
   useEffect(() => {
@@ -128,10 +128,10 @@ export default function Hero() {
           Apple Device Repairs, <span className="hero-mastered">Mastered.</span>
         </h1>
         <p className="hero-sub hero-sub-rich mb-10 text-balance">
-          Component-Level Micro-Soldering, OEM Displays &amp; Front-Glass Restoration
-          On Specialised TBK Machinery — <strong>30-Minute Turnarounds</strong>, Right
-          Here In Bengaluru. Backed By Our{" "}
-          <strong>6 Months Repair Service Warranty</strong>.
+          Component-level micro-soldering, OEM-grade displays and front-glass restoration
+          on specialised TBK machinery. Repair timing depends on the device, fault and
+          parts availability. Covered hardware repairs include a{" "}
+          <strong>six-month written hardware warranty</strong>; motherboard repairs are excluded.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 mb-16">

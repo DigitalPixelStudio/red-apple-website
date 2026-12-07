@@ -87,14 +87,73 @@
       const estSummaryPrice = document.getElementById('est-summary-price');
       let selectedDev = 'iPhone';
       let selectedModel = 'iPhone 17 Pro Max';
-
+      let priceMatrix = null;
+      let turnaroundMatrix = null;
+      let glassPriceRows = [];
+      const estimateRepairKeyMap = {
+        'Front Display Replacement': 'Front Display Replacement',
+        'Front Glass Restoration (Keep Original OLED)': 'Front Glass Restoration',
+        'Back Glass Replacement (TBK-958 Cold UV Laser)': 'Back Glass Replacement',
+        'Battery Replacement': 'Battery Replacement',
+        'Camera Repair (Lens / OIS Module)': 'Camera Repair',
+        'Charging Port / Flex': 'Charging Port / Flex',
+        'Speaker / Mic / Haptics': 'Speaker / Mic / Haptics',
+        'Motherboard / IC Repair': 'Motherboard / IC Repair',
+        'Water Damage Revival': 'Water Damage Revival',
+        'Software / iOS Issue': 'System Diagnostics & Signed Firmware Restore',
+        'Data Recovery': 'Board-Level Storage IC Repair',
+        'Owner-Verified Factory Restore': 'Owner-Verified Factory Restore Assistance',
+        'OS / Firmware Installation': 'System Diagnostics & Signed Firmware Restore',
+        'Dent / Body / Frame Repair': 'Dent / Body / Frame Repair',
+        'Other / Not sure': 'Other / Not sure'
+      };
+      const formatInr = (value) => `₹${Number(value).toLocaleString('en-IN')}`;
+      function getEstimateDetails() {
+        const opt = estRepair?.options[estRepair.selectedIndex];
+        const repairLabel = estRepair?.value || 'Front Display Replacement';
+        const repairKey = estimateRepairKeyMap[repairLabel] || repairLabel;
+        let priceText = opt?.dataset.price || 'Quote after diagnosis';
+        const timeText = turnaroundMatrix?.[repairKey] || opt?.dataset.time || 'Timing confirmed after diagnosis';
+        if (repairKey === 'Front Glass Restoration') {
+          const glassRow = glassPriceRows.find((row) => row.model === selectedModel);
+          if (glassRow) priceText = formatInr(glassRow.price);
+        } else {
+          const row = priceMatrix?.[selectedModel]?.[repairKey];
+          if (Array.isArray(row) && row.length >= 2) {
+            priceText = Number(row[0]) === Number(row[1])
+              ? formatInr(row[0])
+              : `${formatInr(row[0])} – ${formatInr(row[1])}`;
+          }
+        }
+        return { model: selectedModel, repairLabel, repairKey, priceText, timeText };
+      }
       function syncEstimateSummary() {
         if (!estRepair) return;
-        const opt = estRepair.options[estRepair.selectedIndex];
-        const rep = opt ? opt.value : 'Front Display Replacement';
-        const price = opt ? (opt.dataset.price || 'Quote') : 'Quote';
-        if (estSummaryTitle) estSummaryTitle.textContent = `Ticket: ${selectedModel} · ${rep}`;
-        if (estSummaryPrice) estSummaryPrice.textContent = `Indicative: ${price} · 6 Months Warranty`;
+        const details = getEstimateDetails();
+        if (estSummaryTitle) estSummaryTitle.textContent = `Ticket: ${details.model} · ${details.repairLabel}`;
+        if (estSummaryPrice) estSummaryPrice.textContent = `${details.priceText} · ${details.timeText} · 6 Months hardware warranty on covered repairs`;
+      }
+      async function loadPricingMatrix() {
+        try {
+          const response = await fetch('/api/pricing', { cache: 'force-cache' });
+          if (!response.ok) return;
+          const data = await response.json();
+          priceMatrix = data?.prices && typeof data.prices === 'object' ? data.prices : null;
+          turnaroundMatrix = data?.turnaround && typeof data.turnaround === 'object' ? data.turnaround : null;
+          glassPriceRows = Array.isArray(data?.glassPrices) ? data.glassPrices : [];
+          if (priceMatrix) {
+            const models = Object.keys(priceMatrix);
+            const iphones = models.filter((model) => model.startsWith('iPhone '));
+            const ipads = models.filter((model) => model.startsWith('iPad '));
+            if (iphones.length) deviceModels.iPhone = iphones;
+            if (ipads.length) deviceModels.iPad = ipads;
+            if (!models.includes(selectedModel) && deviceModels.iPhone.length) selectedModel = deviceModels.iPhone[0];
+            renderEstimateModels();
+          }
+          syncEstimateSummary();
+        } catch (_) {
+          // Corrected minimum-price labels remain as a safe fallback if the catalogue is offline.
+        }
       }
 
       function renderEstimateModels() {
@@ -108,6 +167,7 @@
       estModelSel?.addEventListener('change', () => { selectedModel = estModelSel.value; syncEstimateSummary(); });
       estRepair?.addEventListener('change', syncEstimateSummary);
       renderEstimateModels();
+      loadPricingMatrix();
 
       const attributionStorageKey = 'red-apple:utm-session:v1';
       const attributionKeys = ['gclid', 'fbclid', 'msclkid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
@@ -145,9 +205,11 @@
         if (name.length < 2 || digits.length < 10) return;
         const a = captureAttribution();
         const eventId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('ra-' + Date.now() + '-' + Math.random().toString(36).slice(2));
-        const issue = (document.getElementById('est-wrong')?.value || 'Need bench inspection').trim();
+        const customerIssue = (document.getElementById('est-wrong')?.value || 'Need bench inspection').trim();
         const email = (document.getElementById('est-email')?.value || '').trim();
         const device = selectedDev + ' — ' + selectedModel;
+        const details = getEstimateDetails();
+        const issue = `${details.repairLabel} · ${customerIssue} · Indicative ${details.priceText} · Typical ${details.timeText}`.slice(0, 650);
         const common = {
           name, phone, email, device, issue, source: 'homepage_estimate',
           page: window.location.pathname, campaign: a.utm_campaign || '',
@@ -172,6 +234,7 @@
         const name = (document.getElementById('est-name')?.value || 'Customer').trim();
         const phone = (document.getElementById('est-phone')?.value || 'Not provided').trim();
         const email = (document.getElementById('est-email')?.value || 'Not provided').trim();
+        const estimateDetails = getEstimateDetails();
 
         return [
           'RED APPLE MOBILE REPAIR',
@@ -184,6 +247,9 @@
           `- Type  :  ${selectedDev}`,
           `- Model :  ${selectedModel}`,
           `- Repair:  ${repair}`,
+          `- Indicative price: ${estimateDetails.priceText}`,
+          `- Typical turnaround: ${estimateDetails.timeText}`,
+          '- Final quote is confirmed after diagnosis and customer approval.',
           '',
           'WHAT IS WRONG',
           wrong,
@@ -200,11 +266,16 @@
           ...(getAttributionRef() ? [getAttributionRef()] : []),
           '',
           '━━━━━━━━━━━━━━━━━━━━',
-          'Please confirm the exact price and the earliest slot. Thank you.'
+          'Please confirm the final written quote and the earliest available slot. Thank you.'
         ].join('\n');
       }
 
       document.getElementById('btn-send-wa')?.addEventListener('click', () => {
+        const name = (document.getElementById('est-name')?.value || '').trim();
+        const phone = (document.getElementById('est-phone')?.value || '').trim();
+        const digits = phone.replace(/\D/g, '');
+        if (name.length < 2) { document.getElementById('est-name')?.focus(); alert('Please enter your name.'); return; }
+        if (digits.length < 10 || digits.length > 15) { document.getElementById('est-phone')?.focus(); alert('Please enter a valid mobile number.'); return; }
         captureEstimateLeadBeforeWhatsApp();
         window.open('https://wa.me/918660663776?text=' + encodeURIComponent(buildExactWhatsAppTicket()), '_blank', 'noopener,noreferrer');
       });
@@ -290,14 +361,45 @@
       });
       document.getElementById('eta-zone')?.addEventListener('change', (e) => {
         const out = document.getElementById('eta-output');
-        if (out) out.textContent = 'Rider dispatch ETA: ' + e.target.value;
+        if (out) out.textContent = 'Selected area: ' + e.target.value + ' · arrival time confirmed by our team on WhatsApp.';
       });
-      document.getElementById('btn-book-pickup')?.addEventListener('click', () => {
-        const flat = document.getElementById('pick-flat')?.value || '';
-        const street = document.getElementById('pick-street')?.value || 'Bengaluru';
-        const pin = document.getElementById('pick-pin')?.value || '560008';
-        const txt = `Hi Red Apple, I want to book Free 24/7 Doorstep Pickup:\nDevice: ${pickupDev}\nAddress: ${flat} ${street}, Bengaluru ${pin}`;
-        window.open('https://wa.me/918660663776?text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
+      document.getElementById('btn-book-pickup')?.addEventListener('click', async (event) => {
+        const button = event.currentTarget;
+        const status = document.getElementById('pickup-status');
+        const name = document.getElementById('pick-name')?.value.trim() || '';
+        const phone = document.getElementById('pick-phone')?.value.trim() || '';
+        const flat = document.getElementById('pick-flat')?.value.trim() || '';
+        const street = document.getElementById('pick-street')?.value.trim() || '';
+        const pincode = document.getElementById('pick-pin')?.value.trim() || '';
+        const area = document.getElementById('eta-zone')?.value || '';
+        const phoneDigits = phone.replace(/\D/g, '');
+        if (name.length < 2) { if (status) status.textContent = 'Please enter your name to request pickup.'; document.getElementById('pick-name')?.focus(); return; }
+        if (phoneDigits.length < 10 || phoneDigits.length > 15) { if (status) status.textContent = 'Please enter a valid mobile number with 10–15 digits.'; document.getElementById('pick-phone')?.focus(); return; }
+        if (street.length < 5 || !/^\d{6}$/.test(pincode)) { if (status) status.textContent = 'Please enter your street address and a valid six-digit pincode.'; document.getElementById('pick-street')?.focus(); return; }
+        const address = [flat, street].filter(Boolean).join(', ');
+        const popup = window.open('about:blank', '_blank');
+        if (popup) popup.opener = null;
+        const oldLabel = button?.textContent;
+        if (button) { button.disabled = true; button.textContent = 'Preparing pickup…'; }
+        if (status) status.textContent = 'Saving your pickup request securely…';
+        try {
+          const response = await fetch('/api/pickup-booking', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+            body: JSON.stringify({ name, phone, model: pickupDev, issue: 'Doorstep pickup request', address, area, pincode, slot: 'ASAP' })
+          });
+          const data = await response.json().catch(() => null);
+          if (!response.ok || !data?.ok || !data.whatsapp) throw new Error(data?.error || 'pickup_request_failed');
+          if (status) status.textContent = data.crmPersisted
+            ? 'Request saved to the repair CRM. WhatsApp will open so the team can confirm your pickup time.'
+            : 'Request prepared. Please send the WhatsApp message so the team can confirm and log it manually if needed.';
+          if (popup && !popup.closed) popup.location.href = data.whatsapp;
+          else window.location.assign(data.whatsapp);
+        } catch (_) {
+          if (popup && !popup.closed) popup.close();
+          if (status) status.textContent = 'Pickup could not be prepared automatically. Please WhatsApp +91 86606 63776 with your name, device and pickup address.';
+        } finally {
+          if (button) { button.disabled = false; button.textContent = oldLabel || 'Request Pickup · Continue on WhatsApp'; }
+        }
       });
 
       // Interactive Glass Restoration Visualiser Slider
@@ -412,17 +514,17 @@
 
       // All 12 Repair Services Grid
       const servicesList = [
-        ['Front Display Replacement', '~45 min', 'OEM-grade OLED panels with True Tone calibrated while you wait.', '6 Months Warranty'],
+        ['Front Display Replacement', '~60 min', 'OEM-grade OLED panels with True Tone calibrated while you wait.', '6 Months Warranty'],
         ['Front Glass Restoration', 'Same day', 'Keep your original OLED panel using TBK OCA vacuum lamination.', '6 Months Warranty'],
         ['Back Glass Replacement', '~60 min', 'TBK-958 cold UV laser separation — MagSafe compatible finish.', '6 Months Warranty'],
-        ['Battery Replacement', '~30 min', 'High-capacity tested cells with free health diagnostics report.', '6 Months Warranty'],
+        ['Battery Replacement', '~45 min', 'High-capacity tested cells with free health diagnostics report.', '6 Months Warranty'],
         ['Camera Repair', '~60 min', 'Rear & front modules, sapphire lens, and OIS calibration.', '6 Months Warranty'],
-        ['Charging Port / Flex', '~40 min', 'Lightning / USB-C port, charging flex, and fast-charge restoration.', '6 Months Warranty'],
-        ['Water Damage Revival', 'Same day', 'Ultrasonic cleaning and corrosion treatment at chip level.', '6 Months Warranty'],
-        ['Motherboard / IC Repair', '1–2 days', 'Micro-soldering, PMIC, NAND & baseband diagnosis under microscope.', 'Excluded from standard cover'],
-        ['Speaker / Mic / Haptics', '~40 min', 'Earpiece, loudspeaker, microphones, and Taptic Engine replacement.', '6 Months Warranty'],
-        ['System Diagnostics & Signed Restore', '30–120 min', 'Signed iOS/iPadOS/macOS restore workflows & boot-loop diagnosis.', 'Zero-Passcode Workflow'],
-        ['Board-Level Storage IC Repair', '1–3 days', 'Confidential hardware diagnosis when photos/files are inaccessible.', 'Assessed first'],
+        ['Charging Port / Flex', '~60 min', 'Lightning / USB-C port, charging flex, and fast-charge restoration.', '6 Months Warranty'],
+        ['Water Damage Revival', '24–48 hrs', 'Ultrasonic cleaning and corrosion treatment at chip level.', '6 Months Warranty'],
+        ['Motherboard / IC Repair', '1–3 days', 'Micro-soldering, PMIC, NAND & baseband diagnosis under microscope.', 'Excluded from standard cover'],
+        ['Speaker / Mic / Haptics', '~45 min', 'Earpiece, loudspeaker, microphones, and Taptic Engine replacement.', '6 Months Warranty'],
+        ['System Diagnostics & Signed Restore', '~2 hrs', 'Signed iOS/iPadOS/macOS restore workflows & boot-loop diagnosis.', 'Zero-Passcode Workflow'],
+        ['Board-Level Storage IC Repair', '1–2 days', 'Confidential hardware diagnosis when photos/files are inaccessible.', 'Assessed first'],
         ['Face ID & Sensor Repair', 'Free diagnosis', 'Face ID, proximity, ambient-light and front-sensor fault assessment; repairability confirmed after model-specific testing.', 'Quote before repair']
       ];
       const servicesGrid = document.getElementById('services-grid');
@@ -448,10 +550,10 @@
       const triageData = [
         ['Cracked Screen', 'Front Display Replacement', '₹11,600', 'Front Glass Restoration option available if OLED is intact'],
         ['Only Top Glass Cracked', 'Front Glass Restoration (TBK OCA)', '₹5,500', 'Keeps your original Apple OLED & True Tone'],
-        ['Battery Drains Fast', 'Battery Replacement (~30 min)', '₹3,900', 'Includes free battery health & peak current check'],
+        ['Battery Drains Fast', 'Battery Replacement (timing confirmed after diagnosis)', '₹3,900', 'Includes free battery health & peak current check'],
         ['Cracked Back Glass', 'TBK-958 Cold UV Back Glass', '₹4,500', 'Zero-heat laser separation · MagSafe preserved'],
         ['Won\'t Charge', 'Charging Port / Flex Service', '₹2,800', 'Fast-charge & data sync tested before handover'],
-        ['Water Damage / Dead', 'Motherboard / Ultrasonic Revival', '₹10,500 – ₹14,500', 'Free microscope diagnosis before any work starts'],
+        ['Water Damage / Dead', 'Motherboard / Ultrasonic Revival', 'Quote after diagnosis', 'Free microscope diagnosis before any work starts'],
         ['Blurry Camera', 'Camera / OIS Module Repair', 'Quote', 'OEM sensor assembly with focus calibration'],
         ['Stuck on Apple Logo', 'System Diagnostics & Signed Restore', 'Quote', 'Zero-passcode firmware restore & boot-loop fix'],
         ['Lost Photos / Files', 'Board-Level Storage IC Diagnosis', 'Quote', 'Confidential hardware assessment before quoting'],
@@ -630,15 +732,15 @@
       // All 16 FAQs
       const faqs = [
         ['Which Apple Devices Do You Repair?', 'iPhone (all models), iPad, iPod touch, AirPods, Apple Watch, MacBook Pro/Air, Mac mini, iMac and Mac Studio.'],
-        ['How Long Does a Typical Repair Take?', 'Displays and batteries take 30–45 minutes while you wait; back glass ~60 minutes; board-level work 1–3 days.'],
-        ['Do You Give a Warranty?', 'Yes — a written 6 Months repair warranty on displays, front glass restoration, batteries, and standard parts (motherboard repairs excluded).'],
+        ['How Long Does a Typical Repair Take?', 'Display replacement is typically ~60 minutes; battery replacement ~45 minutes; back glass ~60 minutes; board-level work 1–3 days. Actual timing depends on diagnosis and parts.'],
+        ['Do You Give a Warranty?', 'Covered hardware repairs carry a written six-month hardware warranty, including covered displays, front glass and batteries. Motherboard repairs are excluded.'],
         ['How Do I Claim Under Warranty?', 'Simply bring your CRM invoice or Job ID — diagnosis and covered repair are handled on the same record.'],
         ['What Does the Warranty Not Cover?', 'Physical/accidental damage, liquid damage, repairs by another shop after us, normal wear, and motherboard repairs.'],
         ['Are Parts Precision-Tested?', 'We use OEM-grade, precision-tested components with full sourcing disclosure. Red Apple is an independent studio not affiliated with Apple Inc.'],
         ['Do I Need an Appointment?', 'No appointment needed — walk in anytime 10 AM – 12 AM midnight, all 7 days, or book 24/7 doorstep pickup.'],
         ['Can You Diagnose Inaccessible Photos or Files?', 'Yes, we perform board-level storage IC diagnosis confidentially. No data outcome is promised before assessment.'],
-        ['Do You Offer Pickup and Delivery?', 'Yes — free insured 24/7 doorstep pickup and drop across Bengaluru.'],
-        ['Where Are You Located?', 'Metro Pillar No. 125, No. 38, Opposite Bhadra Landmark, Halasuru, Bengaluru 560008 (1 min from Halasuru Metro).'],
+        ['Do You Offer Pickup and Delivery?', 'Yes — 24/7 doorstep pickup and drop across Bengaluru. Pickup is free for eligible repairs above ₹2,999; the team confirms any applicable fee and arrival time on WhatsApp.'],
+        ['Where Are You Located?', 'Metro Pillar No. 125, No. 38, next to Vignesh Dresses, opposite Bhadra Landmark, Halasuru, Bengaluru 560008 (1 min from Halasuru Metro).'],
         ['Will My Data Stay Safe?', '100% — we follow a strict Zero-Password Policy and never ask for your passcode or Apple ID.'],
         ['What If You Can\'t Fix It?', 'Free diagnosis — if we cannot fix it or you decline our quote, you pay nothing.'],
         ['How Do I Track My Repair Status?', 'Enter your CRM Job ID right on this website or follow automated WhatsApp stage updates.'],
@@ -680,6 +782,7 @@
       document.getElementById('btn-open-ai')?.addEventListener('click', () => {
         if (!aiDrawer) return;
         const isOpen = !aiDrawer.classList.contains('hidden');
+        if (isOpen) { stopVoiceRecognition(); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
         aiDrawer.classList.toggle('hidden', isOpen);
         aiDrawer.classList.toggle('flex', !isOpen);
         if (!isOpen) setTimeout(() => aiInput?.focus(), 60);
@@ -689,6 +792,14 @@
         aiDrawer?.classList.remove('flex');
       });
       document.getElementById('btn-clear-ai')?.addEventListener('click', () => {
+        aiHistory = [];
+        aiPendingImages.forEach((photo) => { if (photo?.previewUrl) URL.revokeObjectURL(photo.previewUrl); });
+        aiPendingImages = [];
+        lastAssistantText = ''; if (speakLastButton) speakLastButton.disabled = true; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); stopVoiceRecognition();
+        if (typeof renderAiPhotoPreview === 'function') renderAiPhotoPreview();
+        if (aiPhotoStatus) aiPhotoStatus.textContent = 'Attach up to 3 repair photos';
+        if (aiPhotoConsent) aiPhotoConsent.checked = false;
+        if (aiPhotoConsentWrap) aiPhotoConsentWrap.classList.add('hidden');
         if (aiMsgs) {
           aiMsgs.innerHTML = `<div class="rounded-2xl rounded-tl-sm border border-zinc-200 bg-white p-3 text-zinc-700 shadow-sm"><strong>Chat reset.</strong> Ask me about any Apple model, glass price, warranty, or 24/7 pickup!</div>`;
         }
@@ -856,14 +967,89 @@
       // Smooth dedicated chat entry: type a first message -> asks the bot directly
       const typingIn = document.getElementById('ai-typing-input');
       const typingSend = document.getElementById('ai-typing-send');
+      const voiceButton = document.getElementById('ai-voice-button');
+      const voiceLanguage = document.getElementById('ai-voice-language');
+      const voiceStatus = document.getElementById('ai-voice-status');
+      const speakLastButton = document.getElementById('ai-speak-last');
+      let lastAssistantText = '';
+      let speechRecognition = null;
+      let voiceListening = false;
+      const setVoiceStatus = (message) => { if (voiceStatus) voiceStatus.textContent = message; };
+      const stopVoiceRecognition = () => {
+        if (speechRecognition && voiceListening) speechRecognition.stop();
+      };
+      const speechLanguageFor = (text) => /[\u0C80-\u0CFF]/.test(text) ? 'kn-IN' : /[\u0900-\u097F]/.test(text) ? 'hi-IN' : 'en-IN';
+      const readLatestAssistantReply = () => {
+        if (!lastAssistantText || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          setVoiceStatus('Read-aloud is not available in this browser.'); return;
+        }
+        window.speechSynthesis.cancel();
+        const cleanText = lastAssistantText.replace(/```[\s\S]*?```/g, ' ').replace(/[*_`#>]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = speechLanguageFor(cleanText);
+        utterance.rate = 1;
+        utterance.onstart = () => setVoiceStatus('Reading the latest AI reply aloud…');
+        utterance.onend = () => setVoiceStatus('Read-aloud finished.');
+        utterance.onerror = () => setVoiceStatus('Read-aloud could not start on this device.');
+        window.speechSynthesis.speak(utterance);
+      };
+      const SpeechRecognitionApi = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognitionApi && voiceButton) {
+        speechRecognition = new SpeechRecognitionApi();
+        speechRecognition.continuous = false;
+        speechRecognition.interimResults = false;
+        speechRecognition.maxAlternatives = 1;
+        speechRecognition.onstart = () => {
+          voiceListening = true;
+          voiceButton.setAttribute('aria-pressed', 'true');
+          voiceButton.classList.add('border-red-500', 'bg-red-50', 'text-red-700');
+          setVoiceStatus('Listening… speak your question.');
+        };
+        speechRecognition.onresult = (event) => {
+          const transcript = event.results?.[0]?.[0]?.transcript?.trim();
+          if (transcript && typingIn) {
+            typingIn.value = transcript;
+            typingIn.focus();
+            setVoiceStatus('Dictation captured. Review the text, then tap Ask AI to send.');
+          }
+        };
+        speechRecognition.onerror = (event) => {
+          setVoiceStatus(event.error === 'not-allowed' || event.error === 'service-not-allowed'
+            ? 'Microphone permission is blocked. Allow it for this site in browser settings.'
+            : 'Voice input is unavailable right now. You can type your question instead.');
+        };
+        speechRecognition.onend = () => {
+          voiceListening = false;
+          voiceButton.setAttribute('aria-pressed', 'false');
+          voiceButton.classList.remove('border-red-500', 'bg-red-50', 'text-red-700');
+        };
+        voiceButton.addEventListener('click', () => {
+          if (voiceListening) { stopVoiceRecognition(); return; }
+          speechRecognition.lang = voiceLanguage?.value || 'en-IN';
+          try { speechRecognition.start(); }
+          catch (_) { setVoiceStatus('Voice input is already starting. Please wait a moment.'); }
+        });
+      } else if (voiceButton) {
+        voiceButton.disabled = true;
+        voiceButton.title = 'Voice input is not supported in this browser';
+        setVoiceStatus('Voice input is not supported here. You can still type your question.');
+      }
+      if (speakLastButton) {
+        speakLastButton.disabled = !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined';
+        speakLastButton.addEventListener('click', readLatestAssistantReply);
+      }
+      document.getElementById('btn-close-ai')?.addEventListener('click', () => {
+        stopVoiceRecognition();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      });
       if (typingIn && typingSend && !typingIn.dataset.bound) {
         typingIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') typingSend.click(); });
         typingSend.addEventListener('click', () => { const t = typingIn.value.trim(); typingIn.value = ''; if (t || aiPendingImages.length) replyToUser(t); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && aiDrawer && !aiDrawer.classList.contains('hidden')) { aiDrawer.classList.add('hidden'); aiDrawer.classList.remove('flex'); } });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && aiDrawer && !aiDrawer.classList.contains('hidden')) { stopVoiceRecognition(); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); aiDrawer.classList.add('hidden'); aiDrawer.classList.remove('flex'); } });
       const copyBtn = document.getElementById('copy-address');
       if (copyBtn) {
         copyBtn.addEventListener('click', () => {
-          const address = 'Metro Pillar No. 125, No. 38, Opposite Bhadra Landmark, Halasuru, Bengaluru 560008';
+          const address = copyBtn.dataset.copyAddress || 'Metro Pillar No. 125, No. 38, next to Vignesh Dresses, opposite Bhadra Landmark, Halasuru, Bengaluru 560008';
           const lbl = document.getElementById('address-copied');
           if (lbl) lbl.classList.remove('hidden');
           // Do not await clipboard I/O in the interaction task: let the browser
@@ -878,9 +1064,9 @@
         const lower = q.toLowerCase();
         const matched = fullPrices.find(([m]) => lower.includes(m.toLowerCase().replace('iphone ', '')));
         if (matched) return '<strong>' + matched[0] + '</strong> Front Glass Restoration (Keep Original OLED) is <strong>₹' + matched[1].toLocaleString('en-IN') + '</strong> with 6 Months written CRM warranty.';
-        if (lower.includes('motherboard') || lower.includes('board') || lower.includes('ic')) return '<strong>Motherboard / IC Repair:</strong> ₹10,500 – ₹14,500 after free microscope diagnosis. Motherboard work is excluded from the standard 6 Months warranty.';
-        if (lower.includes('warranty')) return '<strong>6 Months Written Warranty</strong> covers displays, glass, batteries and standard repairs via your CRM invoice (motherboard work excluded).';
-        if (lower.includes('pickup') || lower.includes('24')) return '<strong>Free 24/7 Doorstep Pickup</strong> across Bengaluru, insured and sealed, with zero-password privacy.';
+        if (lower.includes('motherboard') || lower.includes('board') || lower.includes('ic')) return '<strong>Motherboard / IC Repair:</strong> Free microscope diagnosis first; the written quote depends on your exact model and fault. Motherboard repairs are excluded from the six-month hardware warranty.';
+        if (lower.includes('warranty')) return '<strong>Six-month hardware warranty</strong> covers eligible hardware repairs, displays, glass and batteries via your CRM invoice. Motherboard repairs are excluded.';
+        if (lower.includes('pickup') || lower.includes('24')) return '<strong>24/7 Doorstep Pickup</strong> across Bengaluru. Pickup is free for eligible repairs above ₹2,999; the team confirms any applicable fee and arrival time on WhatsApp.';
         return 'Our Halasuru technicians repair iPhone, iPad, Apple Watch, AirPods and MacBook with free inspection and a fixed written CRM quote. Ask for a model to see its exact front-glass price.';
       }
 
@@ -948,10 +1134,10 @@
         const images = aiPendingImages.slice(0, 3);
         const q = (rawText || '').trim() || (images.length ? 'Please inspect the attached repair photo(s). Describe only what is visibly damaged and what needs technician confirmation.' : '');
         if (!q || !aiMsgs) return;
-        if (images.length && !aiPhotoConsent?.checked) { if (aiPhotoStatus) aiPhotoStatus.textContent = 'Please confirm the photo-sharing notice before sending images through FaiCodex AI (Google Gemini).'; return; }
+        if (images.length && !aiPhotoConsent?.checked) { if (aiPhotoStatus) aiPhotoStatus.textContent = 'Please confirm the photo-sharing notice before sending images through Red Apple AI Bench (Google Gemini).'; return; }
         aiPendingImages = []; images.forEach((photo) => { if (photo.previewUrl) URL.revokeObjectURL(photo.previewUrl); }); renderAiPhotoPreview();
         if (aiPhotoConsent) aiPhotoConsent.checked = false;
-        if (aiPhotoStatus) aiPhotoStatus.textContent = images.length ? 'Sending ' + images.length + ' photo(s) to FaiCodex AI…' : 'Attach up to 3 repair photos';
+        if (aiPhotoStatus) aiPhotoStatus.textContent = images.length ? 'Sending ' + images.length + ' photo(s) to Google Gemini…' : 'Attach up to 3 repair photos';
         if (aiPhotoButton) aiPhotoButton.disabled = images.length > 0;
         aiMsgs.innerHTML += '<div class="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-zinc-900 px-3 py-2 text-white shadow-sm">' + escHtml(q) + (images.length ? '<div class="mt-1 text-[10px] text-orange-200">📷 ' + images.length + ' photo(s) attached</div>' : '') + '</div>';
         const bid = 'ai-' + Date.now() + Math.random().toString(36).slice(2, 6);
@@ -981,7 +1167,7 @@
           if (aiPhotoButton) aiPhotoButton.disabled = false;
           if (bubble) bubble.innerHTML = escHtml(full).replace(/\\n/g, '<br>') +
             '<div class="mt-2 text-[9px] font-bold ' + (src === 'gemini' ? 'text-red-600' : 'text-amber-700') + '">' +
-            (src === 'gemini' ? '✦ FaiCodex AI · live photo-aware answer' : imageFailed ? '⚠ Photo review unavailable · no image analysis was performed' : '● Verified local knowledge') + '</div>';
+            (src === 'gemini' ? '✦ Red Apple AI Bench · live photo-aware answer' : imageFailed ? '⚠ Photo review unavailable · no image analysis was performed' : '● Verified local knowledge') + '</div>';
           aiHistory.push({ role: 'user', text: q }, { role: 'model', text: full });
         } catch {
           if (images.length && aiPhotoStatus) aiPhotoStatus.textContent = 'Photo upload or analysis failed. Your images were not confirmed as analysed; please retry.';
@@ -989,6 +1175,8 @@
           full = images.length ? 'The photo could not be sent for live assessment. Please try again or contact our technician for a manual review.' : localBotAnswer(q);
           if (bubble) bubble.innerHTML = escHtml(full) + '<div class="mt-2 text-[9px] font-bold ' + (images.length ? 'text-amber-700' : 'text-emerald-700') + '">' + (images.length ? '⚠ Photo review unavailable' : '● Verified local knowledge') + '</div>';
         }
+        lastAssistantText = full;
+        if (speakLastButton) speakLastButton.disabled = !full || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined';
         const wa = 'https://wa.me/918660663776?text=' + encodeURIComponent('Hi Red Apple Bench, I asked AI Bench: ' + q);
         if (bubble) bubble.innerHTML += '<a href="' + wa + '" target="_blank" rel="noopener noreferrer" class="mt-2 inline-block rounded-full bg-emerald-600 px-3 py-1 text-[10px] font-bold text-white">Continue on WhatsApp →</a>';
         const handoff = document.getElementById('ai-wa-handoff');
@@ -1242,11 +1430,10 @@
 
         // v9: responsive per-model framing (Faisu's MODEL_FRAMING spec).
         // ADAPTATION: we keep the document's fill math + 3/4 camera, but DO NOT call
-        // renderer.setSize/setPixelRatio here — the renderer is SHARED by all 10 stages
+        // renderer.setSize/setPixelRatio here — the renderer is SHARED by all 9 stages
         // and resizing it per slot reintroduces the old bottom-right shift bug.
         // MODEL_FRAMING = frozen baseline. Shared renderer — NEVER per-slot setSize.
         const MODEL_FRAMING = {
-          'canvas-hero': { fill: 0.98, fov: 34 },
           // iPad is portrait geometry — a RIGID landscape turn (no stretch) makes it fill width.
           'canvas-estimate-ipad': { fill: 0.95, fov: 34, rotZ: -Math.PI / 2 },
           'canvas-pickup-iphone': { fill: 0.95, fov: 34 },
@@ -1259,36 +1446,36 @@
           'canvas-macbook':       { fill: 0.90, fov: 34 }, // FROZEN at 0.90 (no device override)
         };
         // Independent fill targets for all six device/orientation profiles.
-        // Hero and Free Pickup iPhones deliberately share identical values in every profile.
+        // The Free Pickup iPhone retains its approved framing in every profile.
         // TBK machines receive a measured increase; mobile MacBook/AirPods are zoomed in.
         const MODEL_PROFILE_FILL = {
           'mobile-portrait': {
-            'canvas-hero': 0.98, 'canvas-pickup-iphone': 0.95,
+'canvas-pickup-iphone': 0.95,
             'canvas-estimate-ipad': 0.95, 'canvas-tbk-oca': 1.10, 'canvas-tbk-90l': 0.98, 'canvas-tbk-958': 0.98,
             'canvas-internals': 0.95, 'canvas-airpods': 0.90, 'canvas-watch': 0.95, 'canvas-macbook': 1.08,
           },
           'mobile-landscape': {
-            'canvas-hero': 0.98, 'canvas-pickup-iphone': 0.92,
+'canvas-pickup-iphone': 0.92,
             'canvas-estimate-ipad': 0.92, 'canvas-tbk-oca': 1.08, 'canvas-tbk-90l': 0.96, 'canvas-tbk-958': 0.96,
             'canvas-internals': 0.92, 'canvas-airpods': 0.92, 'canvas-watch': 0.92, 'canvas-macbook': 1.06,
           },
           'tablet-portrait': {
-            'canvas-hero': 0.98, 'canvas-pickup-iphone': 0.94,
+'canvas-pickup-iphone': 0.94,
             'canvas-estimate-ipad': 0.90, 'canvas-tbk-oca': 0.81, 'canvas-tbk-90l': 0.71, 'canvas-tbk-958': 0.71,
             'canvas-internals': 0.90, 'canvas-airpods': 0.63, 'canvas-watch': 0.90, 'canvas-macbook': 0.90,
           },
           'tablet-landscape': {
-            'canvas-hero': 0.98, 'canvas-pickup-iphone': 0.92,
+'canvas-pickup-iphone': 0.92,
             'canvas-estimate-ipad': 0.88, 'canvas-tbk-oca': 0.79, 'canvas-tbk-90l': 0.69, 'canvas-tbk-958': 0.69,
             'canvas-internals': 0.88, 'canvas-airpods': 0.65, 'canvas-watch': 0.88, 'canvas-macbook': 0.88,
           },
           'desktop-portrait': {
-            'canvas-hero': 0.98, 'canvas-pickup-iphone': 0.92,
+'canvas-pickup-iphone': 0.92,
             'canvas-estimate-ipad': 0.86, 'canvas-tbk-oca': 0.77, 'canvas-tbk-90l': 0.67, 'canvas-tbk-958': 0.67,
             'canvas-internals': 0.86, 'canvas-airpods': 0.61, 'canvas-watch': 0.86, 'canvas-macbook': 0.86,
           },
           'desktop-landscape': {
-            'canvas-hero': 0.98, 'canvas-pickup-iphone': 0.90,
+'canvas-pickup-iphone': 0.90,
             'canvas-estimate-ipad': 0.84, 'canvas-tbk-oca': 0.75, 'canvas-tbk-90l': 0.65, 'canvas-tbk-958': 0.65,
             'canvas-internals': 0.84, 'canvas-airpods': 0.58, 'canvas-watch': 0.84, 'canvas-macbook': 0.84,
           },
@@ -1352,16 +1539,15 @@
             // DESKTOP_TABLET_NON_HERO_FIT: the lower-stage models were filling
             // too much of their containers on wider layouts. Reduce camera fill
             // (increase camera distance) without scaling or deforming model meshes.
-            // Keep the hero and every mobile profile exactly at their approved values.
+            // Keep every remaining mobile profile at its approved values.
             const isLargeScreen = profile.startsWith('desktop-') || profile.startsWith('tablet-');
-            const isLowerStage = id !== 'canvas-hero';
             const isMacbook = id === 'canvas-macbook';
             const isTbkMachine = id === 'canvas-tbk-oca' || id === 'canvas-tbk-90l' || id === 'canvas-tbk-958';
             // Preserve the MacBook's previous large-screen framing; do not shrink every
             // other lower-stage model. The old blanket 0.86 multiplier made the zoom
             // boost net-negative on tablets/desktops.
-            const layoutFit = isLargeScreen && isLowerStage && isMacbook ? 0.86 : 1;
-            // MODEL_CAMERA_ZOOM_BOOST: camera-only framing; hero and laptop stay unchanged.
+            const layoutFit = isLargeScreen && isMacbook ? 0.86 : 1;
+            // MODEL_CAMERA_ZOOM_BOOST: camera-only framing; laptop stays unchanged.
             // Machinery gets a measured stronger fill; other non-hero models get a modest increase.
             const machineZoom = isLargeScreen ? 1.05 : 0.86; // keep OCA press unchanged
             const machine90LZoom = isLargeScreen ? 0.98 : 0.80; // baseline invariant
@@ -1372,13 +1558,11 @@
             // adjustment. Camera-only values preserve mesh scale, materials,
             // lighting, animation, texture resolution and renderer quality.
             // Slight, isolated camera-only zoom increases for the bubble chamber and UV laser.
-            const isTbk90L = id === 'canvas-tbk-90l';
-            const isAirpods = id === 'canvas-airpods';
+                        const isAirpods = id === 'canvas-airpods';
             const isComponentArchitecture = id === 'canvas-internals';
             const isEstimateTablet = id === 'canvas-estimate-ipad';
             const isPickupModel = id === 'canvas-pickup-iphone';
-            const modelZoom = id === 'canvas-hero' ? 1.04
-              : id === 'canvas-tbk-90l' ? bubbleChamberZoom
+            const modelZoom = id === 'canvas-tbk-90l' ? bubbleChamberZoom
               : id === 'canvas-tbk-958' ? machine958Zoom
               : isTbkMachine ? machineZoom
               : isMacbook ? 1.14
@@ -1440,89 +1624,9 @@
         const pcbMat = new THREE.MeshStandardMaterial({ color: 0x15803d, metalness: 0.35, roughness: 0.4 });
         const glassClear = new THREE.MeshStandardMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.32, roughness: 0.08 });
 
-        function fillRoundedRect(g, x, y, w, h, r) {
-          g.beginPath();
-          g.moveTo(x + r, y);
-          g.lineTo(x + w - r, y);
-          g.quadraticCurveTo(x + w, y, x + w, y + r);
-          g.lineTo(x + w, y + h - r);
-          g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-          g.lineTo(x + r, y + h);
-          g.quadraticCurveTo(x, y + h, x, y + h - r);
-          g.lineTo(x, y + r);
-          g.quadraticCurveTo(x, y, x + r, y);
-          g.closePath();
-          g.fill();
-        }
-
-        function makeLockScreenTexture() {
-          const c = document.createElement('canvas');
-          c.width = 512; c.height = 1024;
-          const g = c.getContext('2d');
-          const bg = g.createLinearGradient(0, 0, 512, 1024);
-          bg.addColorStop(0, '#1c0a04');
-          bg.addColorStop(0.32, '#7c2d12');
-          bg.addColorStop(0.58, '#ea580c');
-          bg.addColorStop(0.84, '#991b1b');
-          bg.addColorStop(1, '#09090b');
-          g.fillStyle = bg;
-          g.fillRect(0, 0, 512, 1024);
-
-          // v8: clean corner-slotted lock screen — date top-left, status top-right,
-          // time centred, motif moved BELOW the time, caption in its own bottom card.
-          // Nothing overlaps any other text element.
-          g.textAlign = 'left';
-          g.fillStyle = 'rgba(255,255,255,0.92)';
-          g.font = '600 24px Inter, sans-serif';
-          g.fillText('Friday, 20 November', 34, 62);
-          g.textAlign = 'right';
-          g.font = '600 18px Inter, sans-serif';
-          g.fillText('●●●', 478, 62);
-
-          g.textAlign = 'center';
-          g.fillStyle = '#ffffff';
-          g.font = '800 128px Inter, sans-serif';
-          g.fillText('9:41', 256, 292);
-
-          g.strokeStyle = 'rgba(255, 237, 213, 0.22)';
-          g.lineWidth = 4;
-          for (let i = 0; i < 4; i++) {
-            g.beginPath();
-            g.arc(256, 700 + i * 26, 150 + i * 22, Math.PI * 1.08, Math.PI * 1.92);
-            g.stroke();
-          }
-
-          g.fillStyle = 'rgba(9, 9, 11, 0.66)';
-          fillRoundedRect(g, 66, 824, 380, 84, 26);
-          g.fillStyle = '#fb923c';
-          g.font = '700 19px Inter, sans-serif';
-          g.fillText('RED APPLE · HALASURU LAB', 256, 857);
-          g.fillStyle = '#e4e4e7';
-          g.font = '500 16px Inter, sans-serif';
-          g.fillText('Original OLED · True Tone Active', 256, 885);
-
-          g.fillStyle = 'rgba(255,255,255,0.85)';
-          fillRoundedRect(g, 166, 982, 180, 10, 5);
-
-          const tex = new THREE.CanvasTexture(c);
-          tex.anisotropy = 4;
-          return tex;
-        }
-
-        const heroScreenTex = makeLockScreenTexture();
-        const heroOledMat = new THREE.MeshStandardMaterial({
-          map: heroScreenTex,
-          emissiveMap: heroScreenTex,
-          emissive: new THREE.Color(0xffffff),
-          emissiveIntensity: 0.45,
-          roughness: 0.08,
-          metalness: 0.15
-        });
-        const cosmicOrangeFrame = new THREE.MeshStandardMaterial({ color: 0xea580c, metalness: 0.84, roughness: 0.22 });
-        const cosmicOrangeBack = new THREE.MeshStandardMaterial({ color: 0xc2410c, metalness: 0.52, roughness: 0.32 });
         const lensOpticMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x1d4ed8, emissiveIntensity: 0.45, metalness: 0.96, roughness: 0.05 });
 
-        function buildBeveledPhone(matBody, useHeroScreen = false) {
+        function buildBeveledPhone(matBody) {
           const g = new THREE.Group();
           const bodyGeo = new THREE.ExtrudeGeometry(roundedShape(1.48, 2.98, 0.24), {
             depth: 0.15, bevelEnabled: true, bevelThickness: 0.028, bevelSize: 0.025, bevelSegments: 5
@@ -1530,7 +1634,7 @@
           bodyGeo.center();
           g.add(new THREE.Mesh(bodyGeo, matBody));
 
-          const backPlate = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 2.84), useHeroScreen ? cosmicOrangeBack : matBody);
+          const backPlate = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 2.84), matBody);
           backPlate.rotation.y = Math.PI;
           backPlate.position.z = -0.105;
           g.add(backPlate);
@@ -1548,7 +1652,7 @@
             screenUvs[i * 2 + 1] = (screenPositions.getY(i) + 1.39) / 2.78;
           }
           screenGeo.setAttribute('uv', new THREE.Float32BufferAttribute(screenUvs, 2));
-          const scr = new THREE.Mesh(screenGeo, useHeroScreen ? heroOledMat : screenMat);
+          const scr = new THREE.Mesh(screenGeo, screenMat);
           scr.position.z = 0.108;
           const pill = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.08, 0.012), darkObs);
           pill.position.set(0, 1.24, 0.114);
@@ -1588,8 +1692,6 @@
           return g;
         }
 
-        // 1. HERO: Flagship Keynote iPhone 17 Pro Max · Orange
-        let heroAmbient = false;
         // Anti-jank: build 9 remaining models in idle slices (~50ms each)
         // instead of one ~500ms main-thread block during initial load.
         const slotBuildQueue = [];
@@ -1609,44 +1711,6 @@
         }
         scheduleSlice(drainSlots);
 
-        const heroSlot = registerSlot('canvas-hero', 6.1, (root) => {
-          const phone = buildBeveledPhone(cosmicOrangeFrame, true);
-          const laserScan = new THREE.Mesh(
-            new THREE.BoxGeometry(1.86, 0.022, 0.38),
-            new THREE.MeshBasicMaterial({ color: 0xfb923c, transparent: true, opacity: 0.78 })
-          );
-          const halo1 = new THREE.Mesh(
-            new THREE.TorusGeometry(1.74, 0.014, 14, 72),
-            new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.4 })
-          );
-          halo1.rotation.x = Math.PI / 2.25;
-          const halo2 = new THREE.Mesh(
-            new THREE.TorusGeometry(2.02, 0.01, 12, 72),
-            new THREE.MeshBasicMaterial({ color: 0xdc2626, transparent: true, opacity: 0.24 })
-          );
-          halo2.rotation.x = -Math.PI / 2.55;
-          const shadow = new THREE.Mesh(
-            new THREE.CircleGeometry(1.18, 40),
-            new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.38 })
-          );
-          shadow.rotation.x = -Math.PI / 2;
-          shadow.position.y = -1.82;
-          root.add(phone, laserScan, halo1, halo2, shadow);
-          return (t) => {
-            const fy = Math.sin(t * 1.4) * 0.12;
-            phone.position.y = fy;
-            phone.rotation.z = Math.sin(t * 0.8) * 0.045;
-            laserScan.position.y = fy + Math.sin(t * 2.0) * 1.38;
-            halo1.rotation.z = t * 0.55;
-            halo2.rotation.z = -t * 0.38;
-            shadow.scale.setScalar(1.0 - fy * 0.35);
-          };
-        }, -0.35, 0.06);
-
-
-        document.getElementById('btn-hero-reset')?.addEventListener('click', () => {
-          if (heroSlot) heroSlot.orbit.reset();
-        });
 
         // 2. 30-Second Estimate — Animated 3D iPad Pro
         queueSlot(() => { registerSlot('canvas-estimate-ipad', 6.0, (root) => {
@@ -1669,7 +1733,7 @@
 
         // 3. Free Doorstep Pickup 24/7 — Animated 3D iPhone
         queueSlot(() => { registerSlot('canvas-pickup-iphone', 5.9, (root) => {
-          const phone = buildBeveledPhone(slateMat, false);
+          const phone = buildBeveledPhone(slateMat);
           const halo = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.02, 12, 60), new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.5 }));
           halo.rotation.x = Math.PI / 2.3;
           // Position-only refinement: preserve the phone geometry, scale and camera fill.
@@ -1986,7 +2050,7 @@
               centerAndFitResponsive(s.camera, s.root, id);
             }
             if (typeof ResizeObserver === 'undefined') { s.camera.aspect = cw / ch; s.camera.updateProjectionMatrix(); }
-            s.orbit.update((s === heroSlot && heroAmbient ? 0.0028 : 0.0016), frameScale);
+            s.orbit.update(0.0016, frameScale);
             if (s.onTick) s.onTick(t);
             renderer.setViewport(0, 0, rw, rh);
             renderer.setScissor(0, 0, rw, rh);
@@ -1999,7 +2063,6 @@
         for (const slot of slots) {
           // v8: Hero keeps its clean keynote styling — no enlarge button (Faisu's call).
           // The other 9 stages keep the fullscreen control.
-          if (slot.canvas.id === 'canvas-hero') continue;
           const fsBtn = document.createElement('button');
           fsBtn.setAttribute('type','button'); fsBtn.dataset.fsToggle = '1';
           fsBtn.className = 'absolute top-2.5 right-2.5 z-20 pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full bg-white/95 border border-zinc-300 shadow-lg transition-all hover:scale-110 hover:bg-red-600 hover:text-white';

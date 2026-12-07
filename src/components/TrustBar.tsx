@@ -55,7 +55,7 @@ export default function TrustBar() {
               <p className="mt-2 max-w-[800px] text-[12.5px] leading-relaxed text-[var(--text-muted)]">
                 Red Apple sends live WhatsApp updates from our repair CRM at every
                 repair stage, right through to final handover — for walk-in customers
-                and for free doorstep pickup customers alike. You always know where
+                and doorstep-pickup customers alike (free for eligible repairs above ₹2,999). You always know where
                 your device is and what happens next, so you never need to call us
                 for a status update.
               </p>

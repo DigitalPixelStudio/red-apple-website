@@ -1,20 +1,20 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { SITE, wa } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { LineIcon } from "./Icons";
 import SmartImg from "./SmartImg";
 
 const LINKS = [
-  { href: "#ecosystem", label: "Devices" },
-  { href: "#repairs", label: "Repairs" },
-  { href: "#glass", label: "Glass Lab" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#process", label: "How It Works" },
-  { href: "#quote", label: "Get Quote" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#visit", label: "Visit" },
+  { href: "/#ecosystem-3d", label: "Devices" },
+  { href: "/#services-grid", label: "Repairs" },
+  { href: "/#glass-lab", label: "Glass Lab" },
+  { href: "/#estimate", label: "Pricing & Quote" },
+  { href: "/#paired-crm", label: "Repair Status" },
+  { href: "/#reviews", label: "Reviews" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#halasuru-map", label: "Visit" },
 ];
 
 export default function Navbar() {
@@ -26,7 +26,7 @@ export default function Navbar() {
     >
       <span className="header-beam" aria-hidden="true" />
       <nav className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-3 md:pt-12 lg:px-8">
-        <a href="/#top" className="group flex items-center gap-2.5" aria-label="Red Apple Mobile Repair Store home">
+        <Link href="/#hero" className="group flex items-center gap-2.5" aria-label="Red Apple Mobile Repair Store home">
           <SmartImg
             src="/logo.png"
             alt="Red Apple Mobile Repair Store"
@@ -39,13 +39,13 @@ export default function Navbar() {
             <span className="brand-name block whitespace-nowrap font-apple text-[18px] font-extrabold tracking-tight">Red Apple</span>
             <span className="brand-sub block whitespace-nowrap text-[10px] font-extrabold uppercase tracking-[0.14em] sm:text-[11px] sm:tracking-[0.2em]">Mobile Repair Store</span>
           </span>
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-3.5 xl:flex">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="whitespace-nowrap text-[12.5px] font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text)]">
+            <Link key={l.href} href={l.href} className="whitespace-nowrap text-[12.5px] font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text)]">
               {l.label}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -80,9 +80,9 @@ export default function Navbar() {
         <div className="mx-4 mb-4 rounded-3xl bg-white p-6 shadow-2xl xl:hidden">
           <div className="grid gap-1">
             {LINKS.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 text-[15px] font-medium text-[var(--text)] hover:bg-black/[0.04]">
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 text-[15px] font-medium text-[var(--text)] hover:bg-black/[0.04]">
                 {l.label}
-              </a>
+              </Link>
             ))}
           </div>
           <div className="mt-4 flex gap-2">

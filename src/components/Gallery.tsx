@@ -3,7 +3,7 @@
 /**
  * Gallery — the real shop, photographed.
  *
- * These are actual photos of the MG Road store and bench, not stock. That
+ * These are actual photos of the Halasuru store and bench, not stock. That
  * matters: a repair shop's biggest objection is "is this a real place with a
  * real bench, or a guy with a laptop?" This section answers it visually.
  *
@@ -28,8 +28,8 @@ type Shot = {
 const SHOTS: Shot[] = [
   {
     src: "/images/gallery/store-glass-front.webp",
-    alt: "Red Apple Mobile Repair glass storefront on MG Road, Halasuru, lit from inside",
-    caption: "Walk in off MG Road — one minute from Halasuru Metro",
+    alt: "Red Apple Mobile Repair glass storefront in Halasuru, Bengaluru, lit from inside",
+    caption: "Walk in at Halasuru — one minute from the metro",
     tag: "Store",
     wide: true,
   },
@@ -123,7 +123,7 @@ export default function Gallery() {
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-[var(--text-muted)]">
             Before you hand over a <span className="text-shine">₹80,000 phone</span>, you
-            should know where it goes. This is our store on MG Road, our benches, and
+            should know where it goes. This is our Halasuru store, our benches, and
             the people who will open it — <span className="text-shine">photographed, not illustrated.</span>
           </p>
         </div>

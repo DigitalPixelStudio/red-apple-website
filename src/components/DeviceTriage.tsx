@@ -137,7 +137,7 @@ export default function DeviceTriage() {
     `Issue: ${symptom.label} (${symptom.repair})\n` +
     `Published price: ${priceText}\n` +
     `Typical turnaround: ${turnaround}\n` +
-    `6 Months repair warranty on all work incl. displays, batteries & glass · motherboard repairs excluded · invoice is the warranty record\n` +
+    `Six-month written hardware warranty on covered repairs, including covered displays, batteries and glass work · motherboard repairs excluded · invoice is the warranty record\n` +
     `${SITE.address} · ${SITE.phone} · ${SITE.addressVerified}`;
 
   const copyEstimate = async () => {

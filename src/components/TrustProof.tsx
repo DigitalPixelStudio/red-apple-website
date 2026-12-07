@@ -22,7 +22,7 @@ const CERTS: Cert[] = [
     icon: "shield",
     title: "6 Months Written Warranty",
     desc:
-      "6 Months of cover on all repairs, displays, batteries and glass. Claim with your invoice — diagnosis and the covered repair are handled on the same record. Not covered: physical or accidental damage, liquid damage, a repair by another shop after us, or normal wear and tear. Motherboard repairs excluded.",
+      "Six-month written hardware warranty on covered hardware repairs, including covered displays, batteries and glass work. Claim with your invoice. Motherboard repairs, physical or liquid damage after hand-back, third-party opening, misuse and normal wear are excluded.",
     wash: "tile-wash-violet",
   },
   {

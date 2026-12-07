@@ -209,8 +209,8 @@ function systemPrompt(query: string): string {
     "- Never instruct customers to open the phone, heat it, short pins, probe a battery, bypass Activation Lock, defeat passcodes or attempt board-level soldering. For data-loss risk, stop before restore/reset and recommend technician review. Never promise Face ID or True Tone preservation before model-specific testing.",
     "- Keep it short and friendly: two to four sentences, one question at most.",
     "- When photos are attached, inspect only visible evidence. Identify visible cracks, black spots, lines, discoloration, lifted glass, bent frames, camera-lens damage and missing parts. State confidence and alternatives; never claim to see hidden board faults, internal liquid damage or Face ID failure. Ask for exact model, symptom onset, impact/liquid history and whether the device powers on when those facts matter. Quote only an exact matching approved price-matrix row; a photo alone is not a fixed quote. For swollen batteries, heat, smoke or liquid exposure, give safe handling advice and request technician assessment.",
-    "- NEVER quote any shorter warranty period. The warranty is 6 Months on every repair, display, battery and glass job; motherboard repairs are the only exclusion. The invoice is the warranty record and the customer can claim diagnosis and a covered repair on that same invoice within 6 Months.",
-    "- NEVER give the old address (No. 1 Mahatma Gandhi Road or 'opposite Bhadra Landmark' by itself). The verified address is " + SITE.address + " — " + SITE.addressVerified + ".",
+    "- NEVER quote any shorter warranty period. Covered hardware repairs carry a 6 Months written hardware warranty, including covered displays, batteries and glass work; motherboard repairs are excluded. Do not imply that software-only services are covered. The invoice is the warranty record.",
+    "- Always use the full owner-confirmed address, including the Vignesh Dresses landmark and opposite Bhadra Landmark. Never use the obsolete No. 1 Mahatma Gandhi Road address. The verified address is " + SITE.address + ".",
     "- Rating is 4.9 from " + SITE.ratingCount + " Google reviews. Verified listing: " + SITE.gmbUrl + ".",
     "",
     "VERIFIED SHOP FACTS:",
@@ -220,7 +220,8 @@ function systemPrompt(query: string): string {
     "- Doorstep pickup: " + SITE.pickupHours + " across Bengaluru; free for repairs above ₹2,999.",
     "- We repair supported iPhone models listed in the website model list, plus iPad, Apple Watch, iPod, AirPods and MacBook.",
     "- Independent repair workshop. NOT an Apple Authorised Service Provider; never imply Apple affiliation.",
-    "- 6 Months repair warranty on all repairs, displays, batteries and glass work; motherboard repairs are the only exclusion. The invoice is the warranty record: bring the invoice and the device, or WhatsApp the invoice number and photos, and diagnosis plus a covered repair are handled on that same invoice within 6 Months. Excluded: physical/impact or liquid damage after hand-back, repair or opening by another shop after us, accidental damage, normal wear and tear, misuse, cosmetic issues, and unrelated software faults.",
+    "- Six-month written hardware warranty on covered hardware repairs, displays, batteries and glass work; motherboard repairs are excluded. The invoice is the warranty record. Exclusions include physical/impact or liquid damage after hand-back, repair or opening by another shop after us, accidental damage, normal wear and tear, misuse, cosmetic issues and unrelated software faults.",
+    "- The customer must approve the written quote before work starts. Payment timing and any part-procurement requirement are stated in the quote; never promise no advance or payment only after repair unless the written quote explicitly says so.",
     "- Repair progress is tracked in our CRM. Walk-in and doorstep-pickup customers get WhatsApp stage updates (received, diagnosis, in repair, quality check, ready for hand-back, delivered). Point customers to the repair-status page or WhatsApp; never claim a specific stage is complete.",
     "- " + SITE.addressVerified + ": " + SITE.address + ". Google reviews: " + SITE.gmbUrl + ".",
     "- Front Glass Restoration is a separate service from Front Display Replacement. Published glass-only prices run from ₹" + GLASS_PRICE_MIN.toLocaleString("en-IN") + " to ₹" + GLASS_PRICE_MAX.toLocaleString("en-IN") + " by model, with a " + GLASS_WARRANTY_MONTHS + "-month hardware warranty. Eligibility is confirmed on inspection; if the OLED or touch layer itself is damaged, recommend full display replacement instead.",
@@ -229,7 +230,7 @@ function systemPrompt(query: string): string {
     "- Devices in transit and on the bench are covered by the shop care policy and photographed at collection and hand-back.",
     "- Customers may watch bench work through the workshop glass wall. We do not copy, read or retain customer data; repair records contain only model, fault, part, price and date.",
     "- Diagnosis is free. Customer receives a fixed quote and approves it before work or payment.",
-    "- Payment is after diagnosis and approval; no advance. UPI, card and cash are accepted.",
+    "- Diagnosis is free and the written quote must be approved before work. Payment timing and any part-procurement advance are stated in the quote; never promise no advance or payment only after repair. UPI, card and cash are accepted.",
     "",
     "PRICE RULES — STRICT:",
     "- Retrieved price entries below are the only source for numeric repair prices. Never invent, estimate, interpolate, or use a price remembered from another conversation.",
@@ -285,40 +286,45 @@ function localAnswer(message: string): string {
   const model = Object.keys(PRICES)
     .sort((a, b) => b.length - a.length)
     .find((m) => lower.includes(m.toLowerCase()));
-  if (model && PRICES[model]["Front Glass Restoration"]) {
-    const [min, max] = PRICES[model]["Front Glass Restoration"];
-    const price = min === max ? inr(min) : `${inr(min)} – ${inr(max)}`;
-    return `${model} front-glass restoration (we keep your original OLED) is ${price} with our 6 Months written CRM warranty. Glass is restored on our TBK OCA press at the Halasuru studio, usually the same day. Would you like a walk-in slot or free 24/7 doorstep pickup?`;
+  if (lower.includes("front glass") || lower.includes("glass restoration") || lower.includes("original oled")) {
+    const glassRow = GLASS_PRICE_ROWS.find((entry) => lower.includes(entry.model.toLowerCase()));
+    if (glassRow) {
+      return `${glassRow.model} front-glass restoration is ${inr(glassRow.price)}. The original OLED is retained only if it passes inspection. Covered glass work carries the six-month hardware warranty; motherboard repairs are excluded.`;
+    }
+    return `Front-glass restoration is model-specific, with published prices from ${inr(GLASS_PRICE_MIN)} to ${inr(GLASS_PRICE_MAX)}. The original OLED must pass inspection before the glass-only process is approved.`;
   }
   // Exact grounded prices for other common intents (no hallucination, from PRICES).
   const issueRows: Array<[string[], string]> = [
+    [["front display", "screen", "display"], "Front Display Replacement"],
     [["back glass", "backglass", "rear glass"], "Back Glass Replacement"],
     [["battery"], "Battery Replacement"],
     [["camera"], "Camera Repair"],
     [["charging port", "charging", "port"], "Charging Port / Flex"],
+    [["speaker", "microphone", "mic", "haptics"], "Speaker / Mic / Haptics"],
+    [["motherboard", "board", "ic "], "Motherboard / IC Repair"],
   ];
   for (const [keys, row] of issueRows) {
     if (model && PRICES[model]?.[row]) {
       const [lo, hi] = PRICES[model][row];
       const p = lo === hi ? inr(lo) : `${inr(lo)} – ${inr(hi)}`;
       if (keys.some((k) => lower.includes(k))) {
-        return `${model} ${row.toLowerCase()} is ${p}. We quote a fixed price after a free bench inspection and back it with our 6 Months written CRM warranty. Would you like a Halasuru walk-in slot or 24/7 pickup?`;
+        return `${model} ${row.toLowerCase()} is ${p}. We quote a fixed price after a free bench inspection and back it with our six-month written hardware warranty on covered hardware repairs. Would you like a Halasuru walk-in slot or 24/7 pickup?`;
       }
     }
   }
   if (lower.includes("motherboard") || lower.includes("board") || lower.includes("ic ") || lower.includes("water")) {
-    return "Board-level and water-damage work starts with a free microscope diagnosis. Typical motherboard / IC repair is ₹10,500 – ₹14,500 depending on the fault; we never promise a data outcome. Motherboard work is excluded from the standard 6 Months warranty, which we explain on your CRM invoice.";
+    return "Board-level and water-damage work starts with a free microscope diagnosis. The written quote depends on the exact model and fault; we never invent a generic motherboard price or promise a data outcome. Motherboard repairs are excluded from the six-month hardware warranty.";
   }
   if (lower.includes("warranty")) {
-    return "Every standard repair carries a 6 Months written CRM warranty — displays, front glass, batteries and most board work are quoted on the invoice. Motherboard repairs are the only exclusion. Your invoice is the warranty record; just bring it back within 6 Months.";
+    return "Covered hardware repairs carry a six-month written hardware warranty, including covered displays, front glass and batteries. Motherboard repairs are excluded. Your repair invoice is the warranty record.";
   }
   if (lower.includes("pickup") || lower.includes("doorstep") || lower.includes("24")) {
-    return `We offer 24/7 insured doorstep pickup across Bengaluru with zero-password privacy — free for repairs above ₹2,999. The Halasuru bench is open 10 AM – 12 AM, all 7 days. Share your device and fault and we will arrange a slot.`;
+    return `We offer 24/7 doorstep pickup across Bengaluru with zero-password privacy; pickup is free for eligible repairs above ₹2,999, and the team confirms any applicable fee and arrival time on WhatsApp. The Halasuru bench is open 10 AM – 12 AM, all 7 days. Share your device and fault and we will arrange a slot.`;
   }
   if (lower.includes("address") || lower.includes("location") || lower.includes("visit") || lower.includes("halasuru")) {
     return `You will find us at ${SITE.address} — ${SITE.addressVerified}. We are open 10 AM – 12 AM, all 7 days, one minute from Halasuru Metro. Rated 4.9 from ${SITE.ratingCount} Google reviews.`;
   }
-  return `At ${SITE.name} we repair iPhone, iPad, Apple Watch, AirPods and MacBook — including front-glass restoration that keeps your original OLED. We are independent (not Apple-authorised), give a fixed written CRM quote and a 6 Months warranty, and offer 24/7 pickup (free above ₹2,999). Tell me the exact device and fault and I will guide you to a price.`;
+  return `At ${SITE.name} we repair iPhone, iPad, Apple Watch, AirPods and MacBook — including front-glass restoration that keeps your original OLED. We are independent (not Apple-authorised), give a fixed written quote and a six-month hardware warranty on covered hardware repairs; motherboard repairs are excluded. Tell me the exact device and fault and I will guide you to a model-specific price.`;
 }
 
 function localResponse(message: string, reason: string): Response {

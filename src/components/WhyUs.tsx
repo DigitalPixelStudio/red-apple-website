@@ -26,7 +26,7 @@ const PILLARS: Pillar[] = [
     icon: "board",
     title: "Board-Level, Not Part-Swapping",
     body:
-      "Most shops replace whole assemblies. We micro-solder at component level, which is why we can fix a water-damaged logic board others write off — and why a repair often costs a third of the replacement.",
+      "We diagnose and repair supported faults at component level, including selected logic-board and water-damage issues. The technician confirms whether board-level repair is suitable and provides a written quote before work begins.",
     proof: "Micro-soldering bench · hot-air + BGA rework",
   },
   {
@@ -40,14 +40,14 @@ const PILLARS: Pillar[] = [
     icon: "clock",
     title: "Same-Day, Because You Need the Phone",
     body:
-      "A phone in a drawer for three days is a business losing money. Display and battery work is done in 30–45 minutes while you wait, and 24/7 doorstep pickup means you never have to close your shop to come to ours.",
-    proof: "~45 min display · 24/7 pickup",
+      "Common repairs may be completed the same day, while board-level work can take longer. The technician confirms the expected timing after diagnosis; 24/7 doorstep pickup is available across Bengaluru, with free pickup for eligible repairs above ₹2,999.",
+    proof: "~60 min display · 24/7 pickup",
   },
   {
     icon: "eye",
     title: "You Watch the Whole Repair",
     body:
-      "Our repair CRM sends WhatsApp updates at every stage — whether you walked in or used free doorstep pickup — and you never need to call for a status update. We do not ask for your passcode and we never will.",
+      "Our repair CRM sends WhatsApp status updates at each recorded stage for walk-in and doorstep-pickup repairs. We do not ask for your device passcode or account passwords.",
     proof: "CRM WhatsApp updates · zero password policy",
   },
 ];
@@ -57,8 +57,8 @@ const PILLAR_WASHES = ["tile-wash", "tile-wash-violet", "tile-wash-mint", "tile-
 
 const PROOF_POINTS = [
   { k: "4.9", v: "Google Rating", s: "Verified Google reviews" },
-  { k: "9+", v: "Years on MG Road", s: "Same location" },
-  { k: "6 Months", v: "Repair Warranty", s: "Claim with invoice" },
+  { k: "9+", v: "Years of Experience", s: "Halasuru, Bengaluru" },
+  { k: "6 Months", v: "Hardware Warranty", s: "Covered repairs only" },
   { k: "32", v: "Quality Checks", s: "Before hand-back" },
 ];
 

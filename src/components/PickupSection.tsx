@@ -17,8 +17,8 @@ const PERKS = [
   },
   {
     icon: "shield" as const,
-    title: "Insured Handling",
-    body: "Sealed, tracked and insured from your door to the bench and back again.",
+    title: "Sealed Handling",
+    body: "Your device is sealed for collection and tracked through the repair handover process.",
   },
   {
     icon: "pin" as const,
@@ -54,7 +54,7 @@ export function PickupSection() {
         } else {
           setError("Invalid pincode or service not available in this region.");
         }
-      } catch (err) {
+      } catch {
         // Fallback for Bangalore general
         if (val.startsWith("56")) {
           setArea({ area: "Bangalore Urban", city: "Bangalore", state: "Karnataka" });
@@ -111,10 +111,10 @@ export function PickupSection() {
           <span className="inline-block rounded-full bg-[var(--accent)]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
             Doorstep Convenience
           </span>
-          <h2 className="head-gradient section-title mt-4">Free Doorstep Pickup, 24/7.</h2>
+          <h2 className="head-gradient section-title mt-4">24/7 Doorstep Pickup.</h2>
           <p className="section-subtitle mx-auto mt-4">
-            Free insured pickup and drop across Bengaluru — <strong>24 hours a day, 7 days a week</strong>.
-            Zero password policy, live status tracking and an expert diagnosis before we touch a screw.
+            Doorstep pickup and drop are available across Bengaluru — <strong>24 hours a day, 7 days a week</strong>.
+            Pickup is free for eligible repairs above ₹2,999. Arrival time and any applicable fee are confirmed on WhatsApp.
           </p>
         </div>
 
@@ -140,7 +140,7 @@ export function PickupSection() {
 
           {/* ---- centre: the booking form (fields unchanged) ---- */}
           <div className="order-1 rounded-3xl border border-[var(--border)] bg-[var(--bg)] p-6 shadow-lg sm:p-8 lg:order-2">
-            <h3 className="mb-2 text-center text-lg font-bold">Book Free Doorstep Pickup</h3>
+            <h3 className="mb-2 text-center text-lg font-bold">Request Doorstep Pickup</h3>
             <p className="mb-6 text-center text-xs text-[var(--text-muted)]">
               Select your device and provide pickup address details.
             </p>
@@ -253,7 +253,7 @@ export function PickupSection() {
                 <LineIcon name="clock" size={12} /> 24/7 Pickup
               </span>
               <span className="pickup-badge pickup-badge-2">
-                <LineIcon name="shield" size={12} /> Insured &amp; Tracked
+                <LineIcon name="shield" size={12} /> Sealed &amp; Tracked
               </span>
               <p className="pickup-visual-caption">
                 Your device never travels unaccounted for.

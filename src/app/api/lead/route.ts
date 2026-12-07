@@ -108,7 +108,7 @@ export async function POST(request: Request) {
       } else {
         // Reuse the CRM customer record by phone suffix, or create one if this
         // is the first website enquiry from that number.
-        let customers = await readRows<IdRow>(baseUrl, serviceKey, "customers", {
+        const customers = await readRows<IdRow>(baseUrl, serviceKey, "customers", {
           select: "id", phone: `ilike.*${last10}`, is_test: "eq.false",
           order: "created_at.desc", limit: "1",
         });
