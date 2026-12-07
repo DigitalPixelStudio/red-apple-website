@@ -5,15 +5,15 @@ export const finalSiteHtml = `
   <!-- Left-Side Dark Breathing Page Indicator (Desktop) -->
   <aside class="fixed left-3 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-full bg-zinc-950 px-2 py-3 text-[10px] font-bold text-zinc-300 shadow-xl xl:flex">
     <span id="rail-label" class="heading-breathe mb-1 [writing-mode:vertical-rl] rotate-180 tracking-widest text-orange-400">HERO</span>
-    <a href="#hero" data-rail="HERO" class="page-rail-dot is-active h-2 w-2 rounded-full bg-zinc-600" title="Hero"></a>
-    <a href="#real-shop" data-rail="SHOP" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="Real Shop"></a>
-    <a href="#estimate" data-rail="ESTIMATE" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="30s Estimate"></a>
-    <a href="#glass-lab" data-rail="GLASS LAB" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="Glass Lab"></a>
-    <a href="#tbk-machines" data-rail="TBK 4D" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="TBK Lab"></a>
-    <a href="#ecosystem-3d" data-rail="DEVICES" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="Apple Ecosystem"></a>
-    <a href="#comparison" data-rail="COMPARE" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="Comparison"></a>
-    <a href="#reviews" data-rail="REVIEWS" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="Reviews"></a>
-    <a href="#halasuru-map" data-rail="VISIT" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="Halasuru Map"></a>
+    <a href="#hero" data-rail="HERO" class="page-rail-dot is-active h-2 w-2 rounded-full bg-zinc-600" title="Hero" aria-label="Scroll to Hero section"></a>
+    <a href="#real-shop" data-rail="SHOP" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="Real Shop" aria-label="Scroll to Real Shop section"></a>
+    <a href="#estimate" data-rail="ESTIMATE" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="30s Estimate" aria-label="Scroll to 30s Estimate section"></a>
+    <a href="#glass-lab" data-rail="GLASS LAB" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="Glass Lab" aria-label="Scroll to Glass Lab section"></a>
+    <a href="#tbk-machines" data-rail="TBK 4D" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="TBK Lab" aria-label="Scroll to TBK Lab section"></a>
+    <a href="#ecosystem-3d" data-rail="DEVICES" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="Apple Ecosystem" aria-label="Scroll to Apple Ecosystem section"></a>
+    <a href="#comparison" data-rail="COMPARE" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="Comparison" aria-label="Scroll to Comparison section"></a>
+    <a href="#reviews" data-rail="REVIEWS" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="Reviews" aria-label="Scroll to Reviews section"></a>
+    <a href="#halasuru-map" data-rail="VISIT" class="page-rail-dot h-2 w-2 rounded-full bg-zinc-600" title="Halasuru Map" aria-label="Scroll to Halasuru Map section"></a>
   </aside>
 
   <!-- STICKY HEADER (No "Visit Us" in Header per Client Lock) -->
@@ -182,7 +182,7 @@ export const finalSiteHtml = `
         <div class="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="1600" height="1200" src="/images/gallery/store-glass-front.webp" alt="Red Apple Mobile Repair storefront in Halasuru, Bengaluru" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/store-glass-front.webp'">
+              <img loading="lazy" decoding="async" width="1600" height="1200" src="/images/optimized/gallery/store-glass-front.webp" alt="Red Apple Mobile Repair storefront in Halasuru, Bengaluru" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/store-glass-front.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">01 · Store</span>
             </div>
@@ -194,7 +194,7 @@ export const finalSiteHtml = `
 
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="1800" height="1350" src="/images/gallery/lab-wide-three-techs.webp" alt="Three benches, three technicians, one room" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/lab-wide-three-techs.webp'">
+              <img loading="lazy" decoding="async" width="1800" height="1350" src="/images/optimized/gallery/lab-wide-three-techs.webp" alt="Three benches, three technicians, one room" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/lab-wide-three-techs.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">02 · Store</span>
             </div>
@@ -206,7 +206,7 @@ export const finalSiteHtml = `
 
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="1200" height="1600" src="/images/gallery/tech-at-microscope.webp" alt="Board-level work under the microscope" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/tech-at-microscope.webp'">
+              <img loading="lazy" decoding="async" width="1200" height="1600" src="/images/optimized/gallery/tech-at-microscope.webp" alt="Board-level work under the microscope" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/tech-at-microscope.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">03 · Bench</span>
             </div>
@@ -218,7 +218,7 @@ export const finalSiteHtml = `
 
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="765" height="1020" src="/images/gallery/bench-phone-store.webp" alt="Our Halasuru bench — live repair in progress with a restored iPhone" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/bench-phone-store.webp'">
+              <img loading="lazy" decoding="async" width="765" height="1020" src="/images/optimized/gallery/bench-phone-store.webp" alt="Our Halasuru bench — live repair in progress with a restored iPhone" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/bench-phone-store.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">04 · Bench</span>
             </div>
@@ -230,7 +230,7 @@ export const finalSiteHtml = `
 
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="1600" height="1146" src="/images/gallery/tech-under-red-apple-sign.webp" alt="Our own sign, our own bench" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/tech-under-red-apple-sign.webp'">
+              <img loading="lazy" decoding="async" width="1600" height="1146" src="/images/optimized/gallery/tech-under-red-apple-sign.webp" alt="Our own sign, our own bench" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/tech-under-red-apple-sign.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">05 · Store</span>
             </div>
@@ -242,7 +242,7 @@ export const finalSiteHtml = `
 
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="620" height="1400" src="/images/gallery/logo-counter.jpg" alt="Where Repair Meets Connectivity" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/logo-counter.jpg'">
+              <img loading="lazy" decoding="async" width="620" height="1400" src="/images/optimized/gallery/logo-counter.webp" alt="Where Repair Meets Connectivity" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/logo-counter.jpg'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">06 · Store</span>
             </div>
@@ -254,7 +254,7 @@ export const finalSiteHtml = `
 
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-orange-200 bg-orange-50/40 shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-orange-600 sm:h-72">
-              <img loading="lazy" decoding="async" width="1361" height="1400" src="/images/gallery/orange-wall.jpg" alt="The orange wall" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/orange-wall.jpg'">
+              <img loading="lazy" decoding="async" width="1361" height="1400" src="/images/optimized/gallery/orange-wall.webp" alt="The orange wall" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/orange-wall.jpg'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">07 · Store</span>
             </div>
@@ -266,7 +266,7 @@ export const finalSiteHtml = `
 
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="1400" height="620" src="/images/gallery/waiting-area.jpg" alt="Diagnostics desk" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/waiting-area.jpg'">
+              <img loading="lazy" decoding="async" width="1400" height="620" src="/images/optimized/gallery/waiting-area.webp" alt="Diagnostics desk" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/waiting-area.jpg'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">08 · Store</span>
             </div>
@@ -362,14 +362,14 @@ export const finalSiteHtml = `
             </div>
 
             <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <select id="est-device" aria-label="Choose device" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2.5 text-xs font-bold text-zinc-900 outline-none focus:border-red-600">
+              <label class="sr-only" for="est-device">Choose device type</label><select id="est-device" aria-label="Choose device" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2.5 text-xs font-bold text-zinc-900 outline-none focus:border-red-600">
                 <option value="iPhone">iPhone</option>
                 <option value="iPad">iPad</option>
                 <option value="MacBook">MacBook</option>
                 <option value="Apple Watch">Apple Watch</option>
                 <option value="AirPods">AirPods</option>
               </select>
-              <select id="est-model" aria-label="Choose model" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2.5 text-xs font-bold text-zinc-900 outline-none focus:border-red-600">
+              <label class="sr-only" for="est-model">Choose device model</label><select id="est-model" aria-label="Choose model" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2.5 text-xs font-bold text-zinc-900 outline-none focus:border-red-600">
                 <option value="">Select a model</option>
               </select>
             </div>
@@ -397,12 +397,12 @@ export const finalSiteHtml = `
 
             <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <input id="est-wrong" type="text" placeholder="What is wrong? (e.g. Cracked glass / working display, fell down, battery draining...)" class="col-span-full w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
-              <select id="est-mode" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-medium outline-none focus:border-red-600">
+              <label class="sr-only" for="est-mode">Choose service or pickup option</label><select id="est-mode" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-medium outline-none focus:border-red-600">
                 <option value="Walk-in at store">Walk-in at store</option>
                 <option value="24/7 Doorstep Pickup · Free above ₹2,999">24/7 Doorstep Pickup · Free above ₹2,999</option>
               </select>
               <input id="est-when" type="text" value="Today at 2 PM" placeholder="Preferred Time" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs outline-none focus:border-red-600">
-              <select id="est-urgency" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-medium outline-none focus:border-red-600">
+              <label class="sr-only" for="est-urgency">Choose repair urgency</label><select id="est-urgency" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-xs font-medium outline-none focus:border-red-600">
                 <option value="Urgent — Need it fixed today">Urgent — Need it fixed today</option>
                 <option value="Standard — Within 24 hours">Standard — Within 24 hours</option>
               </select>
@@ -485,7 +485,7 @@ export const finalSiteHtml = `
             </div>
             <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5">
               <div class="text-[11px] font-extrabold uppercase text-emerald-800">Pickup coverage area</div>
-              <select id="eta-zone" aria-label="Pickup coverage area" class="mt-1.5 w-full rounded-xl border border-emerald-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-900">
+              <label class="sr-only" for="eta-zone">Choose pickup coverage area</label><select id="eta-zone" aria-label="Pickup coverage area" class="mt-1.5 w-full rounded-xl border border-emerald-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-900">
                 <option value="Halasuru / Indiranagar / MG Road">Halasuru / Indiranagar / MG Road</option>
                 <option value="Koramangala / HSR / Domlur">Koramangala / HSR / Domlur</option>
                 <option value="Whitefield / Marathahalli / Bellandur">Whitefield / Marathahalli / Bellandur</option>
@@ -573,7 +573,7 @@ export const finalSiteHtml = `
         <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           <div class="overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
             <div class="studio-photo-frame relative h-72 bg-amber-500/20 sm:h-80">
-              <img loading="lazy" decoding="async" width="1800" height="993" src="/images/craft/before-after-screen.webp" alt="Screen replacement Before and After" class="h-full w-full object-cover object-center" onerror="this.src='/images/craft/before-after-screen.webp'">
+              <img loading="lazy" decoding="async" width="1800" height="993" src="/images/optimized/craft/before-after-screen.webp" alt="Screen replacement Before and After" class="h-full w-full object-cover object-center" onerror="this.src='/images/craft/before-after-screen.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-3 py-1 text-[10px] font-bold uppercase text-white">Screen Replacement · Before / After</span>
             </div>
@@ -585,7 +585,7 @@ export const finalSiteHtml = `
 
           <div class="overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
             <div class="studio-photo-frame relative h-72 bg-amber-500/20 sm:h-80">
-              <img loading="lazy" decoding="async" width="1800" height="1150" src="/images/craft/before-after-backglass.webp" alt="Back glass Before and After" class="h-full w-full object-cover object-center" onerror="this.src='/images/craft/before-after-backglass.webp'">
+              <img loading="lazy" decoding="async" width="1800" height="1150" src="/images/optimized/craft/before-after-backglass.webp" alt="Back glass Before and After" class="h-full w-full object-cover object-center" onerror="this.src='/images/craft/before-after-backglass.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-3 py-1 text-[10px] font-bold uppercase text-white">Back Glass · Before / After</span>
             </div>
@@ -638,7 +638,7 @@ export const finalSiteHtml = `
         <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           <div class="card-sheen overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
             <div class="studio-photo-frame h-56 bg-zinc-900">
-              <img loading="lazy" decoding="async" width="1200" height="1551" src="/images/craft/uv-laser-station.webp" alt="UV Laser Separation" class="h-full w-full object-cover object-center" onerror="this.src='/images/craft/uv-laser-station.webp'">
+              <img loading="lazy" decoding="async" width="1200" height="1551" src="/images/optimized/craft/uv-laser-station.webp" alt="UV Laser Separation" class="h-full w-full object-cover object-center" onerror="this.src='/images/craft/uv-laser-station.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
             </div>
             <div class="p-4">
@@ -648,7 +648,7 @@ export const finalSiteHtml = `
           </div>
           <div class="card-sheen overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
             <div class="studio-photo-frame h-56 bg-zinc-900">
-              <img loading="lazy" decoding="async" width="1200" height="1600" src="/images/craft/microsolder-setup.webp" alt="Micro-Soldering Station" class="h-full w-full object-cover object-center" onerror="this.src='/images/craft/microsolder-setup.webp'">
+              <img loading="lazy" decoding="async" width="1200" height="1600" src="/images/optimized/craft/microsolder-setup.webp" alt="Micro-Soldering Station" class="h-full w-full object-cover object-center" onerror="this.src='/images/craft/microsolder-setup.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
             </div>
             <div class="p-4">
@@ -658,7 +658,7 @@ export const finalSiteHtml = `
           </div>
           <div class="card-sheen overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm">
             <div class="studio-photo-frame h-56 bg-zinc-900">
-              <img loading="lazy" decoding="async" width="1200" height="1805" src="/images/craft/bench-overhead-tools.webp" alt="Organised by Part, Not by Habit" class="h-full w-full object-cover object-center" onerror="this.src='/images/craft/bench-overhead-tools.webp'">
+              <img loading="lazy" decoding="async" width="1200" height="1805" src="/images/optimized/craft/bench-overhead-tools.webp" alt="Organised by Part, Not by Habit" class="h-full w-full object-cover object-center" onerror="this.src='/images/craft/bench-overhead-tools.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
             </div>
             <div class="p-4">
@@ -671,7 +671,7 @@ export const finalSiteHtml = `
         <!-- Every Repair, On Record (Preserved CRM Editorial Collage with Signature Orange Glass Effect) -->
         <div class="mt-8 grid grid-cols-1 items-stretch overflow-hidden rounded-3xl border border-orange-200 bg-white shadow-md lg:grid-cols-12">
           <div class="studio-photo-frame min-h-[260px] bg-zinc-900 lg:col-span-6">
-            <img loading="lazy" decoding="async" width="1800" height="1350" src="/images/craft/website-crm-desk.webp" alt="Every Repair On Record CRM Desk" class="h-full w-full object-cover object-center" onerror="this.src='/images/craft/website-crm-desk.webp'">
+            <img loading="lazy" decoding="async" width="1800" height="1350" src="/images/optimized/craft/website-crm-desk.webp" alt="Every Repair On Record CRM Desk" class="h-full w-full object-cover object-center" onerror="this.src='/images/craft/website-crm-desk.webp'">
             <span class="studio-laser-hairline" aria-hidden="true"></span>
           </div>
           <div class="flex flex-col justify-center p-6 sm:p-8 lg:col-span-6">
@@ -707,7 +707,7 @@ export const finalSiteHtml = `
                 <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Select Your iPhone</span>
                 <span class="rounded-full border border-orange-500/40 bg-orange-500/15 px-2.5 py-0.5 text-[10px] font-bold text-orange-300">6 Months WARRANTY</span>
               </div>
-              <select id="glass-model-select" class="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm font-bold text-white outline-none focus:border-orange-500"></select>
+              <label class="sr-only" for="glass-model-select">Choose iPhone model for glass restoration</label><select id="glass-model-select" class="mt-2 w-full rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2.5 text-sm font-bold text-white outline-none focus:border-orange-500"></select>
               <div id="glass-price-display" class="price-breathe mt-4 font-display text-4xl font-extrabold text-orange-400 font-mono-num">₹16,500</div>
               <div id="glass-model-sub" class="mt-1 text-xs text-zinc-400">iPhone 17 Pro Max · front glass restoration only</div>
               <p class="mt-3 rounded-xl border border-zinc-800 bg-zinc-900/80 p-3 text-[11px] leading-relaxed text-zinc-300">
@@ -814,7 +814,7 @@ export const finalSiteHtml = `
           <div class="reveal-up grid grid-cols-1 overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-md">
             <div class="flex flex-col">
               <div class="studio-photo-frame machine-frame relative aspect-[3/4] w-full overflow-hidden bg-[#F7EFE6]">
-                <img loading="lazy" decoding="async" width="1613" height="2160" src="/images/tbk-oca-studio.webp" alt="TBK OCA Laminating Vacuum Hydraulic Press" class="h-full w-full object-contain object-center p-1" onerror="this.src='/images/machines/tbk-oca-press.webp'">
+                <img loading="lazy" decoding="async" width="1613" height="2160" src="/images/optimized/tbk-oca-studio.webp" alt="TBK OCA Laminating Vacuum Hydraulic Press" class="h-full w-full object-contain object-center p-1" onerror="this.src='/images/machines/tbk-oca-press.webp'">
                 <span class="studio-laser-hairline" aria-hidden="true"></span>
                 <span class="absolute left-3 top-3 z-20 rounded-full bg-red-700/90 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">01 · OCA VACUUM LAMINATION</span>
               </div>
@@ -836,7 +836,7 @@ export const finalSiteHtml = `
           <div class="reveal-up grid grid-cols-1 overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-md">
             <div class="flex flex-col">
               <div class="studio-photo-frame machine-frame relative aspect-[3/4] w-full overflow-hidden bg-[#F7EFE6]">
-                <img loading="lazy" decoding="async" width="1613" height="2160" src="/images/tbk-90l-studio.webp" alt="TBK 90-Litre High-Pressure Bubble Remover Chamber" class="h-full w-full object-contain object-center p-1" onerror="this.src='/images/machines/tbk-bubble-chamber.webp'">
+                <img loading="lazy" decoding="async" width="1613" height="2160" src="/images/optimized/tbk-90l-studio.webp" alt="TBK 90-Litre High-Pressure Bubble Remover Chamber" class="h-full w-full object-contain object-center p-1" onerror="this.src='/images/machines/tbk-bubble-chamber.webp'">
                 <span class="studio-laser-hairline" aria-hidden="true"></span>
                 <span class="absolute left-3 top-3 z-20 rounded-full bg-red-700/90 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">02 · 90-LITRE AUTOCLAVE</span>
               </div>
@@ -858,7 +858,7 @@ export const finalSiteHtml = `
           <div class="reveal-up grid grid-cols-1 overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-md">
             <div class="flex flex-col">
               <div class="studio-photo-frame machine-frame relative aspect-[3/4] w-full overflow-hidden bg-[#F7EFE6]">
-                <img loading="lazy" decoding="async" width="1613" height="2160" src="/images/tbk-958-studio.webp" alt="TBK-958 Cold UV Purple Laser" class="h-full w-full object-contain object-center p-1" onerror="this.src='/images/machines/tbk-uv-laser.webp'">
+                <img loading="lazy" decoding="async" width="1613" height="2160" src="/images/optimized/tbk-958-studio.webp" alt="TBK-958 Cold UV Purple Laser" class="h-full w-full object-contain object-center p-1" onerror="this.src='/images/machines/tbk-uv-laser.webp'">
                 <span class="studio-laser-hairline" aria-hidden="true"></span>
                 <span class="absolute left-3 top-3 z-20 rounded-full bg-red-700/90 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">03 · COLD UV LASER</span>
               </div>
@@ -1167,7 +1167,7 @@ export const finalSiteHtml = `
             </div>
           </div>
           <div class="studio-photo-frame relative h-56 rounded-2xl border-2 border-orange-300 bg-zinc-900 shadow-lg lg:col-span-6">
-            <img loading="lazy" decoding="async" width="1400" height="620" src="/images/gallery/waiting-area.jpg" alt="Software and Signed Restore Desk" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/waiting-area.jpg'">
+            <img loading="lazy" decoding="async" width="1400" height="620" src="/images/optimized/gallery/waiting-area.webp" alt="Software and Signed Restore Desk" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/waiting-area.jpg'">
             <span class="studio-laser-hairline" aria-hidden="true"></span>
             <span class="absolute bottom-3 left-3 z-20 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-orange-800 shadow">Data-Safe First</span>
           </div>
@@ -1278,7 +1278,7 @@ export const finalSiteHtml = `
           <div class="mt-3 inline-flex items-center gap-3 rounded-2xl border border-amber-200 bg-white px-5 py-3 shadow-sm">
             <span class="font-display text-3xl font-extrabold text-zinc-950 font-mono-num">4.9</span>
             <div class="text-left text-xs">
-              <div class="font-bold text-amber-500">★★★★★</div>
+              <div class="font-bold text-amber-700">★★★★★</div>
               <div class="font-bold text-zinc-800">1,107 Verified Google Reviews</div>
             </div>
           </div>
@@ -1364,7 +1364,7 @@ export const finalSiteHtml = `
       <!-- Enlarged Real Store Photo Banner -->
       <div class="mb-8 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 p-4 sm:p-5 lg:grid-cols-12">
         <div class="studio-photo-frame h-64 overflow-hidden rounded-2xl bg-zinc-900 lg:col-span-5 sm:h-72">
-          <img loading="lazy" decoding="async" width="1600" height="1200" src="/images/gallery/store-glass-front.webp" alt="Red Apple Mobile Repair storefront in Halasuru, Bengaluru" class="aspect-square h-full w-full object-cover object-center" onerror="this.src='/images/gallery/store-glass-front.webp'">
+          <img loading="lazy" decoding="async" width="1600" height="1200" src="/images/optimized/gallery/store-glass-front.webp" alt="Red Apple Mobile Repair storefront in Halasuru, Bengaluru" class="aspect-square h-full w-full object-cover object-center" onerror="this.src='/images/gallery/store-glass-front.webp'">
           <span class="studio-laser-hairline" aria-hidden="true"></span>
         </div>
         <div class="lg:col-span-7">
@@ -1502,7 +1502,7 @@ export const finalSiteHtml = `
         <button type="button" id="ai-voice-button" aria-label="Dictate a message" aria-pressed="false" class="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-zinc-300 bg-zinc-50 px-2.5 text-[10px] font-bold text-zinc-700 hover:border-red-300">
           <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>Mic
         </button>
-        <select id="ai-voice-language" aria-label="Voice input language" class="h-8 min-w-0 rounded-lg border border-zinc-300 bg-white px-2 text-[10px] font-semibold text-zinc-700">
+        <label class="sr-only" for="ai-voice-language">Choose voice input language</label><select id="ai-voice-language" aria-label="Voice input language" class="h-8 min-w-0 rounded-lg border border-zinc-300 bg-white px-2 text-[10px] font-semibold text-zinc-700">
           <option value="en-IN">English</option>
           <option value="hi-IN">हिन्दी</option>
           <option value="kn-IN">ಕನ್ನಡ</option>
@@ -1521,7 +1521,7 @@ export const finalSiteHtml = `
       <div id="ai-photo-consent-wrap" class="ai-photo-consent hidden"><label for="ai-photo-consent"><input id="ai-photo-consent" type="checkbox" class="mr-2 h-4 w-4 accent-red-600" />I agree to send this device photo through Red Apple AI Bench (Google Gemini) for image analysis. Google Gemini processes the image for this reply. On free-tier processing, submitted prompts and images may be used by that service to improve its products. Upload device-only photos. Do not include names, phone numbers, passcodes, Apple IDs, or other personal or sensitive information.</label></div>
       
       <div id="ai-triage" class="grid grid-cols-3 gap-1.5 pb-2">
-        <select id="ai-device" aria-label="Device" class="rounded-xl border border-zinc-300 bg-zinc-50 px-1.5 py-2 text-[10px] font-bold text-zinc-800 outline-none focus:border-red-600">
+        <label class="sr-only" for="ai-device">Choose device for AI repair assistant</label><select id="ai-device" aria-label="Device" class="rounded-xl border border-zinc-300 bg-zinc-50 px-1.5 py-2 text-[10px] font-bold text-zinc-800 outline-none focus:border-red-600">
           <option value="">Device</option>
           <option value="iPhone">iPhone</option>
           <option value="iPad">iPad</option>
@@ -1529,10 +1529,10 @@ export const finalSiteHtml = `
           <option value="Apple Watch">Apple Watch</option>
           <option value="AirPods">AirPods</option>
         </select>
-        <select id="ai-model" aria-label="Model" disabled class="rounded-xl border border-zinc-300 bg-zinc-50 px-1.5 py-2 text-[10px] font-bold text-zinc-800 outline-none focus:border-red-600">
+        <label class="sr-only" for="ai-model">Choose model for AI repair assistant</label><select id="ai-model" aria-label="Model" disabled class="rounded-xl border border-zinc-300 bg-zinc-50 px-1.5 py-2 text-[10px] font-bold text-zinc-800 outline-none focus:border-red-600">
           <option value="">Model</option>
         </select>
-        <select id="ai-issue" aria-label="Issue" class="rounded-xl border border-zinc-300 bg-zinc-50 px-1.5 py-2 text-[10px] font-bold text-zinc-800 outline-none focus:border-red-600">
+        <label class="sr-only" for="ai-issue">Choose repair issue for AI assistant</label><select id="ai-issue" aria-label="Issue" class="rounded-xl border border-zinc-300 bg-zinc-50 px-1.5 py-2 text-[10px] font-bold text-zinc-800 outline-none focus:border-red-600">
           <option value="">Issue</option>
           <option>Front Glass Restoration (Keep OLED)</option>
           <option>Front Display Replacement</option>

@@ -76,6 +76,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    parser.add_argument("--skip-noindex", action="store_true", help="skip only X-Robots checks for protected Vercel previews")
     args = parser.parse_args()
 
     statuses: dict[str, dict] = {}
@@ -86,7 +87,7 @@ def main() -> int:
             "status": status,
             "x_robots_tag": xrobots,
             "error": error,
-            "ok": status == 200 and not noindex,
+            "ok": status == 200 and (args.skip_noindex or not noindex),
             "noindex": noindex,
         }
 
@@ -98,7 +99,7 @@ def main() -> int:
 
     all_200 = all(row["status"] == 200 for row in statuses.values())
     no_noindex = all(not row["noindex"] for row in statuses.values())
-    ok = all_200 and no_noindex
+    ok = all_200 and (args.skip_noindex or no_noindex)
     if args.json:
         print(
             json.dumps(
@@ -107,6 +108,7 @@ def main() -> int:
                     "base_url": args.base_url,
                     "all_200": all_200,
                     "no_noindex": no_noindex,
+                    "noindex_check_skipped": args.skip_noindex,
                     "routes": statuses,
                     "build_id": build_id,
                 },
@@ -119,7 +121,7 @@ def main() -> int:
             shown = row["status"] if row["status"] is not None else row["error"]
             suffix = f"  X-Robots-Tag={row['x_robots_tag']!r}" if row["x_robots_tag"] else ""
             print(f"  [{'OK ' if row['ok'] else 'BAD'}] {path}: {shown}{suffix}")
-        print(f"ALL 200: {all_200} | NO NOINDEX: {no_noindex}")
+        print(f"ALL 200: {all_200} | NO NOINDEX: {no_noindex}" + (" (preview protection intentionally skipped)" if args.skip_noindex else ""))
         print(f"BUILD_ID: {build_id or 'not found'}")
     return 0 if ok else 1
 

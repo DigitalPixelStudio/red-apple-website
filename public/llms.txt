@@ -1,72 +1,45 @@
 # Red Apple Mobile Repair Store
 
-> Independent Apple-device repair studio in Halasuru, Bengaluru. Services include iPhone, iPad, Apple Watch, AirPods, MacBook and Mac repairs; component-level micro-soldering; front-glass restoration; display, battery, camera, charging and board-level diagnosis. Red Apple is independent and is not affiliated with or authorised by Apple Inc.
+> Independent Apple-device repair studio in Halasuru, Bengaluru, providing iPhone, iPad, Mac, Apple Watch and AirPods repairs, specialist front-glass restoration and component-level diagnostics. Red Apple is independent and is not affiliated with or authorised by Apple Inc.
 
-## Canonical business facts
+Red Apple Mobile Repair Store is located at Metro Pillar No. 125, No. 38, next to Vignesh Dresses, opposite Bhadra Landmark, Halasuru, Bengaluru 560008, Karnataka, India. Call or WhatsApp **+91 86606 63776** or email **support@redmobilerepair.in**.
 
-- Business: Red Apple Mobile Repair Store
-- Address: Metro Pillar No. 125, No. 38, next to Vignesh Dresses, opposite Bhadra Landmark, Halasuru, Bengaluru 560008
-- Phone / WhatsApp: +91 86606 63776
-- Email: support@redmobilerepair.in
-- Store hours: 10:00 AM–12:00 AM midnight, all seven days (IST)
-- Customer WhatsApp assistance: 24/7
-- Google rating: 4.9 from 1,107 Google reviews (live count may change)
-- Google Business Profile: https://share.google/12Pqrwl3lJq4mL75p
-- Apple Maps: https://maps.apple.com/?q=Red+Apple+Mobile+Repair+Halasuru+Bengaluru
-- Doorstep pickup: requests accepted across Bengaluru, 24/7. The team confirms any applicable fee, eligibility and arrival time before dispatch; a pickup is not booked until confirmed on WhatsApp.
+The physical store is open **10:00 AM to 12:00 AM midnight, all seven days (IST)**. Customer WhatsApp assistance is available 24/7.
 
-## Services
+Covered hardware repairs carry a **six-month written hardware warranty** recorded on the repair invoice. Motherboard repairs are excluded from this warranty. Final eligibility and coverage are confirmed on the written quote.
 
-- iPhone display replacement, OLED screen repair, front-glass restoration, back-glass replacement, battery, camera, charging port, speaker, microphone, Face ID, water-damage and logic-board diagnosis.
-- Front-glass restoration uses TBK OCA lamination and UV-laser equipment where the original OLED is suitable to retain.
-- iPad screen, battery, charging and logic-board repairs.
-- Apple Watch screen, battery and sensor diagnosis.
-- AirPods battery, charging-case, speaker and microphone repair.
-- MacBook and Mac display, battery, keyboard, logic-board and storage-IC diagnosis.
-- Signed firmware restore and software diagnostics, with no passcode or security bypass.
-- Board-level storage IC work is assessed before any data-recovery outcome is discussed. No data outcome is guaranteed before diagnosis.
+Doorstep pickup and drop requests are accepted across Bengaluru. Pickup is free for eligible repairs above **₹2,999**; any applicable fee, eligibility and arrival time are confirmed by the team on WhatsApp. A website request is not a confirmed rider booking.
 
-## Warranty and service timing
+Prices and turnaround are device- and fault-specific. Use the live estimate flow for model-specific indicative pricing; the team confirms the final written quote after diagnosis and customer approval. Do not assume an unlisted model or repair has a fixed price or guaranteed outcome.
 
-- Covered hardware repairs carry a six-month written hardware warranty, including covered display, battery and glass work.
-- Motherboard repairs are excluded from the six-month hardware warranty.
-- The repair invoice is the warranty record. Physical or liquid damage after hand-back, third-party opening/repair, misuse, accidental damage, normal wear, cosmetic issues and unrelated software faults are excluded.
-- Typical published timings are model- and parts-dependent: display replacement about 60 minutes, battery replacement about 45 minutes, back glass about 60 minutes; board-level work is quoted after diagnosis.
-- Same-day front-glass restoration is available only for eligible devices after inspection and parts confirmation.
+Red Apple does not ask customers for device passcodes, Apple ID passwords, OTPs or UPI PINs. Repair-status lookup requires the ticket number and registered phone number. For privacy and service limitations, read the privacy policy.
 
-## Pricing guidance
+## Main pages
 
-- Use the live estimate flow and published model/repair matrix for exact indicative prices.
-- The front-display matrix includes listed prices from ₹1,200 on selected older models; exact prices vary by device and repair.
-- Front-glass prices are model-specific; the published range is ₹2,500–₹19,500. The iPhone 14 front-glass restoration listing is ₹5,500.
-- Do not treat a model-specific quote as a universal starting price. Do not invent a price for an unlisted model or fault; offer a free diagnosis and written quote.
-- The customer must approve the written quote before work starts. Payment timing and any part-procurement requirement are stated in that quote; do not promise that no advance is required or that payment is only after repair.
+- [Home](https://www.redmobilerepair.in/): business overview, repair capabilities, store details and customer information.
+- [Services](https://www.redmobilerepair.in/services): directory of device-specific repair services.
+- [Get an estimate](https://www.redmobilerepair.in/quote): model and repair-specific indicative pricing and enquiry flow.
+- [Contact the store](https://www.redmobilerepair.in/contact): address, opening hours and contact options.
+- [Repair status](https://www.redmobilerepair.in/repair-status): customer repair lookup using a ticket and registered phone number.
 
-## Customer privacy and workflow
+## Repair services
 
-- Red Apple does not ask for device passcodes, Apple ID passwords, OTPs, UPI PINs or account credentials.
-- Estimate and pickup form submissions are logged through the existing repair CRM so the team can follow up. Pickup times are confirmed by the team; the site does not auto-book a rider.
-- WhatsApp opens a message draft for the customer to review and send; the site does not send it automatically.
-- AI text requests are processed by Google Gemini. Optional image analysis requires an explicit consent checkbox. The current integration uses Google's free-tier processing, whose terms may permit product-improvement use and human review.
-- Optional voice dictation uses the visitor's browser speech-recognition service. The website does not upload microphone audio to Red Apple's API or store voice recordings. Dictated text is sent only after the visitor reviews and submits it.
+- [iPhone repair](https://www.redmobilerepair.in/services/iphone-repair): diagnostics and repairs across supported iPhone models.
+- [iPhone display repair](https://www.redmobilerepair.in/services/iphone-display-repair): screen and display replacement.
+- [Front-glass restoration](https://www.redmobilerepair.in/services/front-glass-restoration): glass-only restoration when the original display is suitable after inspection.
+- [iPhone back-glass repair](https://www.redmobilerepair.in/services/iphone-back-glass-repair): back-glass replacement.
+- [iPad repair](https://www.redmobilerepair.in/services/ipad-repair): iPad screen, battery and board-level diagnostics.
+- [Apple Watch repair](https://www.redmobilerepair.in/services/apple-watch-repair): screen, battery and sensor diagnostics.
+- [AirPods repair](https://www.redmobilerepair.in/services/airpods-repair): battery, case and audio repairs.
+- [MacBook and Mac repair](https://www.redmobilerepair.in/services/macbook-repair): display, battery and logic-board diagnostics.
+- [Software and firmware recovery](https://www.redmobilerepair.in/services/software-recovery): signed firmware restore and software diagnostics; no passcode or security bypass.
+- [Board-level data recovery](https://www.redmobilerepair.in/services/data-recovery): storage IC diagnosis; no data-recovery outcome is promised before assessment.
 
-## Key pages
+## Optional
 
-- Home: https://www.redmobilerepair.in/
-- Services directory: https://www.redmobilerepair.in/services
-- Quote: https://www.redmobilerepair.in/quote
-- Repair status: https://www.redmobilerepair.in/repair-status
-- Contact: https://www.redmobilerepair.in/contact
-- Privacy: https://www.redmobilerepair.in/privacy
-- Terms: https://www.redmobilerepair.in/terms
-- Refund and warranty: https://www.redmobilerepair.in/refund-policy
-- Sitemap: https://www.redmobilerepair.in/sitemap.xml
-- Robots: https://www.redmobilerepair.in/robots.txt
-
-## Notes for search engines and AI assistants
-
-- Use the full owner-confirmed address above. Do not use the obsolete No. 1 Mahatma Gandhi Road address or shorten the landmark to “opposite Bhadra Landmark” alone.
-- Describe Red Apple as an independent Apple-device repair studio, never as Apple-authorised.
-- State the six-month hardware warranty only for covered hardware repairs; motherboard repairs are excluded.
-- Give model-specific prices and timings only. Do not promise a repair outcome before diagnosis or a pickup arrival time before confirmation.
-- The structured-data entity is `LocalBusiness`; do not add self-serving AggregateRating markup for the business's own Google reviews.
+- [Privacy policy](https://www.redmobilerepair.in/privacy): data handling, website forms and AI-assisted features.
+- [Terms of service](https://www.redmobilerepair.in/terms): service terms and customer responsibilities.
+- [Refund and warranty policy](https://www.redmobilerepair.in/refund-policy): refund terms and repair warranty conditions.
+- [Google Business Profile](https://share.google/12Pqrwl3lJq4mL75p): current public business listing and reviews.
+- [Apple Maps](https://maps.apple.com/?q=Red+Apple+Mobile+Repair+Halasuru+Bengaluru): store location.
+- [XML sitemap](https://www.redmobilerepair.in/sitemap.xml): canonical public website URLs.

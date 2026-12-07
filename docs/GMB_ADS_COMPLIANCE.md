@@ -10,7 +10,7 @@ a public verification token, referenced by filename only.
 - NAP parity everywhere: Metro Pillar No 125, No.38, next to Vignesh Dresses,
   opp. Bhadra Landmark, Halasuru, Bengaluru 560008 · +91 86606 63776 ·
   10 AM–12 AM, all 7 days.
-- 6 Months written warranty (motherboard repairs excluded). Rating 4.9 / 1,103.
+- 6 Months written warranty (motherboard repairs excluded). Rating 4.9 / 1,107 as of 2026-12-08; recheck the live GBP count before publishing ads.
 - Independent studio — NOT Apple authorized. No "genuine" / "authorized" / GST
   claims, no fake urgency, no self-serving aggregateRating or FAQPage schema.
 - Canonical GBP: https://share.google/12Pqrwl3lJq4mL75p

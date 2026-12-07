@@ -8,7 +8,7 @@
 const base = process.argv[2] || "https://www.redmobilerepair.in";
 const digits = (s) => String(s || "").replace(/\D/g, "");
 const mustPhone = "918660663776"; // +91 country code + 8660663776
-const mustAddr = /Metro Pillar No 125/i;
+const mustAddr = /Metro Pillar No\.? 125/i;
 const banned = [/Mahatma Gandhi Road/i, /90-day/i, /genuine Apple/i, /Authorized Service/i];
 
 let failed = false;
@@ -47,5 +47,5 @@ try {
   console.error("ERROR", e);
   failed = true;
 }
-// Sandbox may emit a teardown signal after stdout; report via console only.
-void failed;
+// Return a real failing exit code so CI and predeploy gates can trust this audit.
+if (failed) process.exitCode = 1;

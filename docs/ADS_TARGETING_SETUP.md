@@ -105,7 +105,7 @@ booked job**.
 | `repair_status_check` | custom engagement | event | status page |
 
 ## 6. Compliance do / don't
-**Do:** keep NAP, hours, 6 Months warranty and 4.9/1103 consistent; say "independent";
+**Do:** keep NAP, hours, 6 Months warranty and 4.9/1107 consistent; say "independent";
 quote published ranges; disclose `ADS_DISCLAIMER`; use real store photography.
 **Don't:** run Google Search/LSA repair ads; buy "authorized"/"genuine Apple" keywords;
 use retired Google Guaranteed badges; create 17 near-duplicate zone pages; run fake
