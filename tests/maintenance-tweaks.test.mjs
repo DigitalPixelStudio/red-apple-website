@@ -49,3 +49,11 @@ test("premium motion is enabled by default while reduced-motion remains respecte
   assert.match(css, /html\[data-motion="on"\] \.brand-icon-glow/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
+
+
+test("3D setup waits until the first model stage approaches the viewport", () => {
+  assert.match(script, /const webglStartObserver = new IntersectionObserver/);
+  assert.match(script, /rootMargin: '320px 0px'/);
+  assert.match(script, /requestIdleCallback\(startWebGL, \{ timeout: 3500 \}\)/);
+  assert.match(script, /applyTitleCaseWhenIdle/);
+});
