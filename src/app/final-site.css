@@ -1689,8 +1689,8 @@ main > section.border-t > div.mx-auto > div.font-mono-num.text-orange-600 {
   50% { box-shadow: 0 0 0 2px rgba(220,38,38,.24), 0 0 21px rgba(234,88,12,.42); }
 }
 @keyframes raKickerTint {
-  0%, 100% { color: #9a3412; }
-  50% { color: #c2410c; }
+  0%, 100% { text-shadow: 0 0 0 rgba(234,88,12,0); }
+  50% { text-shadow: 0 0 9px rgba(234,88,12,.34); }
 }
 html[data-motion="on"] .heading-breathe {
   animation: raHeadingBreath 7.2s ease-in-out infinite !important;
@@ -1720,8 +1720,8 @@ html[data-motion="on"] .brand-icon-glow {
   animation: raLogoGlow 5.2s ease-in-out infinite !important;
 }
 html[data-motion="on"] .logo-laser::before {
-  animation: raStatusBreath 6s ease-in-out infinite !important;
-  opacity: .28 !important;
+  animation: raLogoGlow 6s ease-in-out infinite !important;
+  opacity: .34 !important;
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-motion="on"] .heading-breathe,
