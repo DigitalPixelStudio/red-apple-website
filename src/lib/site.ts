@@ -34,10 +34,13 @@ export const SITE = {
   warrantyNote:
     "6 Months written hardware repair warranty on covered hardware repairs, displays, batteries and glass work — motherboard repairs are excluded. Claims are made with your repair invoice.",
   placeId: "ChIJmY-X9asXrjsRCLyeUhrkrfk",
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Red+Apple+Mobile+Repair+Store+Halasuru+Bengaluru&query_place_id=ChIJmY-X9asXrjsRCLyeUhrkrfk",
+  // Owner-supplied verified Google Maps listing. Keep this exact destination
+  // across every directions CTA so it never resolves to the neighbouring shop.
+  mapsUrl: "https://maps.app.goo.gl/KXwfV8PyMW12WT3X6?g_st=ac",
   mapsReviewUrl: "https://share.google/12Pqrwl3lJq4mL75p",
-  mapsEmbed: `https://www.google.com/maps?q=${encodeURIComponent(FULL_ADDRESS)}&z=17&output=embed`,
+  // Search by the store name for the embedded map; the exact owner-supplied
+  // listing above is used for every click-through / directions action.
+  mapsEmbed: "https://www.google.com/maps?q=Red+Apple+Mobile+Repair+Store+Halasuru+Bengaluru&z=17&output=embed",
   gmbUrl: "https://share.google/12Pqrwl3lJq4mL75p",
   justdialUrl: "https://www.justdial.com/Bengaluru/Red-Apple-Mobile-Repair-Store-Halasuru",
   youtubeUrl: "https://youtube.com/@redmobilerepairinginstitute340",

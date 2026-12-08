@@ -38,7 +38,7 @@
       transform: scaleX(.85) translateZ(0); opacity: .38;
       animation: none !important; pointer-events: none;
     }
-    .kicker-shift { color: #ea580c; } /* static: no per-frame text repaint */
+    .kicker-shift { color: #9a3412 !important; } /* WCAG AA contrast on light surfaces; static paint */
     .price-breathe { color: #dc2626; } /* static: no text scale jitter */
     .badge-breathe {
       opacity: 1;
@@ -1635,4 +1635,15 @@ html[data-theme="dark"] [class*="from-orange-50"][class*="via-amber-50"] .text-b
 .page-rail-dot:hover::before { background:#ea580c; transform:scale(1.5); }
 @media (prefers-reduced-motion: reduce) {
   .page-rail-dot::before { transition:none; }
+}
+
+
+/* Focused accessibility fixes from the Dec 8 Lighthouse mobile report. */
+#footer-contact a[href^="tel:"],
+#footer-contact a[href*="youtube.com"] {
+  min-height: 44px;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  display: inline-flex !important;
+  align-items: center;
 }

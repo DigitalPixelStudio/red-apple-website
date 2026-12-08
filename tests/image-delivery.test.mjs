@@ -38,3 +38,18 @@ test("optimized image manifest proves originals remain and derivatives are small
     assert.ok(row.optimizedBytes < row.sourceBytes, `no saving for ${row.source}`);
   }
 });
+
+
+test("large gallery photos offer responsive WebP candidates without removing originals", () => {
+  const expected = ["lab-wide-three-techs", "tech-under-red-apple-sign", "store-glass-front", "tech-at-microscope", "logo-counter", "bench-phone-store"];
+  for (const stem of expected) {
+    const widths = stem === "logo-counter" ? [480, 620] : [480, 640, 960];
+    const preferred = stem === "logo-counter" ? 620 : 640;
+    assert.match(html, new RegExp(`/images/optimized/responsive/${stem}-${preferred}\\.webp ${preferred}w`), `missing srcset for ${stem}`);
+    for (const width of widths) {
+      assert.ok(existsSync(join("public", `images/optimized/responsive/${stem}-${width}.webp`)), `missing responsive image ${stem}-${width}`);
+    }
+  }
+  assert.ok(existsSync("public/images/optimized/brandmark-96.webp"));
+  assert.ok(existsSync("public/images/optimized/brandmark-320.webp"));
+});

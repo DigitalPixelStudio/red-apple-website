@@ -25,6 +25,9 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  // The mono face is used for small labels, not first-screen body/headline copy.
+  // Avoid making it part of the initial font preload chain.
+  preload: false,
 });
 
 export const metadata: Metadata = {
