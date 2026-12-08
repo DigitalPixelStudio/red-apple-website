@@ -43,7 +43,13 @@
         const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
         nodes.forEach(titleCaseTextNode);
       };
-      titleCaseTree(document.body);
+      // Keep the initial render free of a full-document text mutation pass.
+      const applyTitleCaseWhenIdle = () => titleCaseTree(document.body);
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(applyTitleCaseWhenIdle, { timeout: 1800 });
+      } else {
+        window.setTimeout(applyTitleCaseWhenIdle, 900);
+      }
       // ============================================================
       // 1. LIVE BENGALURU IST BENCH CLOCK
       // ============================================================
@@ -1242,8 +1248,9 @@
       // ============================================================
       // 5. RAZOR-SHARP HiDPI SINGLE-CONTEXT WEBGL ENGINE (ALL 10 MODELS)
       // ============================================================
-      if (typeof THREE === 'undefined') return;
-      try {
+      const startWebGL = () => {
+        if (typeof THREE === 'undefined') return;
+        try {
         // Six explicit device/orientation profiles. UA + touch capability prevents
         // Chrome Desktop Site on Android tablets from being mistaken for a PC.
         function getDeviceProfile() {
@@ -2100,8 +2107,26 @@
           if (slot) { resizeSlot(slot); requestAnimationFrame(() => resizeSlot(slot)); }
         });
         wakeWebGLLoop();
-      } catch (err) {
-        console.warn('3D fallback active:', err);
+        } catch (err) {
+          console.warn('3D fallback active:', err);
+        }
+      };
+
+      // Build the shared WebGL renderer only when the first 3D stage approaches
+      // the viewport. The models, geometry, controls and render loop are unchanged.
+      const first3DStage = document.querySelector('.stage-3d-box, .stage-3d-white');
+      if (first3DStage && 'IntersectionObserver' in window) {
+        const webglStartObserver = new IntersectionObserver((entries, observer) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            startWebGL();
+          }
+        }, { rootMargin: '320px 0px' });
+        webglStartObserver.observe(first3DStage);
+      } else if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(startWebGL, { timeout: 3500 });
+      } else {
+        window.setTimeout(startWebGL, 1800);
       }
     };
   if (document.readyState === 'complete' && typeof window.onload === 'function') {
