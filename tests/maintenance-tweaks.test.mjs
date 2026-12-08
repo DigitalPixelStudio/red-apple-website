@@ -7,6 +7,7 @@ const config = readFileSync("next.config.ts", "utf8");
 const alias = readFileSync("src/app/repairs/page.tsx", "utf8");
 const css = readFileSync("src/app/final-site.css", "utf8");
 const html = readFileSync("src/lib/final-site-html.ts", "utf8");
+const script = readFileSync("public/final-site.js", "utf8");
 
 test("all directions CTAs use the owner-supplied Google Maps listing", () => {
   assert.match(site, /mapsUrl: "https:\/\/maps\.app\.goo\.gl\/KXwfV8PyMW12WT3X6\?g_st=ac"/);
@@ -39,4 +40,12 @@ test("responsive gallery and logo assets exist while original logo remains", () 
     "public/icon-512.png",
   ]) assert.ok(existsSync(file), `missing ${file}`);
   assert.match(html, /srcset="\/images\/optimized\/responsive\/lab-wide-three-techs-480\.webp/);
+});
+
+test("premium motion is enabled by default while reduced-motion remains respected", () => {
+  assert.match(script, /prefersReducedMotion \? 'off' : 'on'/);
+  assert.match(script, /dataset\.motion = 'on'/);
+  assert.match(css, /html\[data-motion="on"\] \.heading-breathe/);
+  assert.match(css, /html\[data-motion="on"\] \.brand-icon-glow/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
