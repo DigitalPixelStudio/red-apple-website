@@ -41,7 +41,7 @@ export const SITE = {
   // Search by the store name for the embedded map; the exact owner-supplied
   // listing above is used for every click-through / directions action.
   mapsEmbed: "https://www.google.com/maps?q=Red+Apple+Mobile+Repair+Store+Halasuru+Bengaluru&z=17&output=embed",
-  gmbUrl: "https://share.google/12Pqrwl3lJq4mL75p",
+  gmbUrl: "https://maps.app.goo.gl/KXwfV8PyMW12WT3X6?g_st=ac",
   justdialUrl: "https://www.justdial.com/Bengaluru/Red-Apple-Mobile-Repair-Store-Halasuru",
   youtubeUrl: "https://youtube.com/@redmobilerepairinginstitute340",
   facebookUrl: "https://www.facebook.com/profile.php?id=100082952451220",
