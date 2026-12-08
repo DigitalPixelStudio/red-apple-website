@@ -107,5 +107,3 @@ test("anchor scroll inline script parses before it is shipped", () => {
   assert.ok(inlineScript, "anchor scroll script must remain present");
   assert.doesNotThrow(() => new Function(inlineScript[1]));
 });
-
-[executed on device: localhost (c61180b9-7516-4c35-9dcc-b06d77564d1b)]
