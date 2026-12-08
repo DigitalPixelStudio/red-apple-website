@@ -1647,3 +1647,18 @@ html[data-theme="dark"] [class*="from-orange-50"][class*="via-amber-50"] .text-b
   display: inline-flex !important;
   align-items: center;
 }
+
+/* Exact Lighthouse Dec 8 contrast failures — local same-hue adjustments only. */
+#pickup-standard a.mt-6 {
+  background-color: #c2410c !important;
+  color: #ffffff !important;
+}
+#pickup-standard a.mt-6:hover { background-color: #9a3412 !important; }
+.marquee-track > .reveal-up > .text-xs.font-extrabold.text-orange-600 {
+  color: #c2410c !important;
+}
+main > section.border-t > div.mx-auto > div.font-mono-num.text-orange-600 {
+  color: #c2410c !important;
+}
+
+[executed on device: localhost (c61180b9-7516-4c35-9dcc-b06d77564d1b)]
