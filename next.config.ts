@@ -30,7 +30,6 @@ const nextConfig: NextConfig = {
       // The actual tracking page is /repair-status (the API is /api/crm-status).
       { source: "/track", destination: "/repair-status", permanent: true },
       { source: "/book", destination: "/quote", permanent: true },
-      { source: "/repairs", destination: "/services", permanent: true },
       { source: "/warranty", destination: "/refund-policy", permanent: true },
       { source: "/privacy-policy", destination: "/privacy", permanent: true },
     ];

@@ -23,7 +23,7 @@ export const finalSiteHtml = `
     <div class="pt-2">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
       <a href="#hero" class="flex items-center gap-2.5">
-        <img loading="lazy" decoding="async" src="/icon-512.png" alt="Red Apple Logo" class="h-10 w-10 sm:h-11 sm:w-11 shrink-0 block rounded-[3px] border border-red-200 object-contain shadow-md brand-icon-glow" onerror="this.src='/icon-512.png'">
+        <img loading="lazy" decoding="async" src="/icon-512.png" srcset="/images/optimized/brandmark-96.webp 96w, /images/optimized/brandmark-320.webp 320w" sizes="44px" alt="Red Apple Logo" class="h-10 w-10 sm:h-11 sm:w-11 shrink-0 block rounded-[3px] border border-red-200 object-contain shadow-md brand-icon-glow" onerror="this.src='/icon-512.png'">
         <div class="flex flex-col items-center">
           <div class="font-display text-[10px] font-extrabold leading-none text-zinc-950 sm:text-lg">Red Apple</div>
           <div class="mt-0.5 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-[.12em] text-red-600 sm:text-[11px]">Mobile Repairs</div>
@@ -182,7 +182,7 @@ export const finalSiteHtml = `
         <div class="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="1600" height="1200" src="/images/optimized/gallery/store-glass-front.webp" alt="Red Apple Mobile Repair storefront in Halasuru, Bengaluru" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/store-glass-front.webp'">
+              <img loading="lazy" decoding="async" width="1600" height="1200" src="/images/optimized/gallery/store-glass-front.webp" srcset="/images/optimized/responsive/store-glass-front-480.webp 480w, /images/optimized/responsive/store-glass-front-640.webp 640w, /images/optimized/responsive/store-glass-front-960.webp 960w" sizes="(min-width: 1024px) 658px, (min-width: 640px) 50vw, 100vw" alt="Red Apple Mobile Repair storefront in Halasuru, Bengaluru" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/store-glass-front.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">01 · Store</span>
             </div>
@@ -194,7 +194,7 @@ export const finalSiteHtml = `
 
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="1800" height="1350" src="/images/optimized/gallery/lab-wide-three-techs.webp" alt="Three benches, three technicians, one room" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/lab-wide-three-techs.webp'">
+              <img loading="lazy" decoding="async" width="1800" height="1350" src="/images/optimized/gallery/lab-wide-three-techs.webp" srcset="/images/optimized/responsive/lab-wide-three-techs-480.webp 480w, /images/optimized/responsive/lab-wide-three-techs-640.webp 640w, /images/optimized/responsive/lab-wide-three-techs-960.webp 960w" sizes="(min-width: 1024px) 658px, (min-width: 640px) 50vw, 100vw" alt="Three benches, three technicians, one room" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/lab-wide-three-techs.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">02 · Store</span>
             </div>
@@ -206,7 +206,7 @@ export const finalSiteHtml = `
 
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="1200" height="1600" src="/images/optimized/gallery/tech-at-microscope.webp" alt="Board-level work under the microscope" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/tech-at-microscope.webp'">
+              <img loading="lazy" decoding="async" width="1200" height="1600" src="/images/optimized/gallery/tech-at-microscope.webp" srcset="/images/optimized/responsive/tech-at-microscope-480.webp 480w, /images/optimized/responsive/tech-at-microscope-640.webp 640w, /images/optimized/responsive/tech-at-microscope-960.webp 960w" sizes="(min-width: 1024px) 658px, (min-width: 640px) 50vw, 100vw" alt="Board-level work under the microscope" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/tech-at-microscope.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">03 · Bench</span>
             </div>
@@ -218,7 +218,7 @@ export const finalSiteHtml = `
 
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="765" height="1020" src="/images/optimized/gallery/bench-phone-store.webp" alt="Our Halasuru bench — live repair in progress with a restored iPhone" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/bench-phone-store.webp'">
+              <img loading="lazy" decoding="async" width="765" height="1020" src="/images/optimized/gallery/bench-phone-store.webp" srcset="/images/optimized/responsive/bench-phone-store-480.webp 480w, /images/optimized/responsive/bench-phone-store-640.webp 640w, /images/optimized/responsive/bench-phone-store-960.webp 960w" sizes="(min-width: 1024px) 658px, (min-width: 640px) 50vw, 100vw" alt="Our Halasuru bench — live repair in progress with a restored iPhone" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/bench-phone-store.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">04 · Bench</span>
             </div>
@@ -230,7 +230,7 @@ export const finalSiteHtml = `
 
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="1600" height="1146" src="/images/optimized/gallery/tech-under-red-apple-sign.webp" alt="Our own sign, our own bench" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/tech-under-red-apple-sign.webp'">
+              <img loading="lazy" decoding="async" width="1600" height="1146" src="/images/optimized/gallery/tech-under-red-apple-sign.webp" srcset="/images/optimized/responsive/tech-under-red-apple-sign-480.webp 480w, /images/optimized/responsive/tech-under-red-apple-sign-640.webp 640w, /images/optimized/responsive/tech-under-red-apple-sign-960.webp 960w" sizes="(min-width: 1024px) 658px, (min-width: 640px) 50vw, 100vw" alt="Our own sign, our own bench" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/tech-under-red-apple-sign.webp'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">05 · Store</span>
             </div>
@@ -242,7 +242,7 @@ export const finalSiteHtml = `
 
           <article class="reveal-up card-sheen group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm transition-transform duration-300 hover:-translate-y-1">
             <div class="studio-photo-frame relative h-64 w-full shrink-0 overflow-hidden bg-zinc-900 sm:h-72">
-              <img loading="lazy" decoding="async" width="620" height="1400" src="/images/optimized/gallery/logo-counter.webp" alt="Where Repair Meets Connectivity" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/logo-counter.jpg'">
+              <img loading="lazy" decoding="async" width="620" height="1400" src="/images/optimized/gallery/logo-counter.webp" srcset="/images/optimized/responsive/logo-counter-480.webp 480w, /images/optimized/responsive/logo-counter-620.webp 620w" sizes="(min-width: 1024px) 658px, (min-width: 640px) 50vw, 100vw" alt="Where Repair Meets Connectivity" class="h-full w-full object-cover object-center" onerror="this.src='/images/gallery/logo-counter.jpg'">
               <span class="studio-laser-hairline" aria-hidden="true"></span>
               <span class="absolute left-3 top-3 z-20 rounded-full bg-zinc-950/80 px-2.5 py-0.5 font-mono-num text-[10px] font-bold text-white">06 · Store</span>
             </div>
@@ -439,8 +439,8 @@ export const finalSiteHtml = `
               <span class="rounded-full bg-zinc-900 px-3 py-1 text-white">1. Received</span>
               <span class="rounded-full bg-zinc-900 px-3 py-1 text-white">2. Diagnosis</span>
               <span class="rounded-full bg-red-600 px-3 py-1 text-white">3. Quote Approved</span>
-              <span class="rounded-full bg-orange-600 px-3 py-1 text-white">4. Repair</span>
-              <span class="rounded-full bg-emerald-600 px-3 py-1 text-white">5. Quality Check</span>
+              <span class="rounded-full bg-orange-700 px-3 py-1 text-white">4. Repair</span>
+              <span class="rounded-full bg-emerald-700 px-3 py-1 text-white">5. Quality Check</span>
               <span class="rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-emerald-800">6. Ready For Handover</span>
             </div>
           </div>
@@ -1271,7 +1271,7 @@ export const finalSiteHtml = `
           <div class="logo-laser relative mb-5 flex h-72 w-72 sm:h-80 sm:w-80 lg:h-96 lg:w-96 items-center justify-center rounded-3xl border border-red-200 bg-white p-2 shadow-xl">
             <span class="aura-ring"></span>
             <span class="aura-ring aura-ring-2"></span>
-            <img loading="lazy" decoding="async" width="512" height="512" src="/icon-512.png" alt="Red Apple Original Logo" class="relative z-10 h-[94%] w-[94%] object-contain" onerror="this.src='/logo.png'">
+            <img loading="lazy" decoding="async" width="512" height="512" src="/icon-512.png" srcset="/images/optimized/brandmark-96.webp 96w, /images/optimized/brandmark-320.webp 320w" sizes="320px" alt="Red Apple Original Logo" class="relative z-10 h-[94%] w-[94%] object-contain" onerror="this.src='/logo.png'">
           </div>
           <div class="kicker-shift font-mono-num text-[11px] font-bold uppercase tracking-widest">Reviews · Apple Device Repairs, Perfected.</div>
           <h2 class="heading-breathe mt-1 font-display text-3xl font-black text-zinc-950 sm:text-4xl">Trusted by <span class="text-brand-grad">Halasuru &amp; Bengaluru.</span></h2>
@@ -1364,7 +1364,7 @@ export const finalSiteHtml = `
       <!-- Enlarged Real Store Photo Banner -->
       <div class="mb-8 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50 p-4 sm:p-5 lg:grid-cols-12">
         <div class="studio-photo-frame h-64 overflow-hidden rounded-2xl bg-zinc-900 lg:col-span-5 sm:h-72">
-          <img loading="lazy" decoding="async" width="1600" height="1200" src="/images/optimized/gallery/store-glass-front.webp" alt="Red Apple Mobile Repair storefront in Halasuru, Bengaluru" class="aspect-square h-full w-full object-cover object-center" onerror="this.src='/images/gallery/store-glass-front.webp'">
+          <img loading="lazy" decoding="async" width="1600" height="1200" src="/images/optimized/gallery/store-glass-front.webp" srcset="/images/optimized/responsive/store-glass-front-480.webp 480w, /images/optimized/responsive/store-glass-front-640.webp 640w, /images/optimized/responsive/store-glass-front-960.webp 960w" sizes="(min-width: 1024px) 658px, (min-width: 640px) 50vw, 100vw" alt="Red Apple Mobile Repair storefront in Halasuru, Bengaluru" class="aspect-square h-full w-full object-cover object-center" onerror="this.src='/images/gallery/store-glass-front.webp'">
           <span class="studio-laser-hairline" aria-hidden="true"></span>
         </div>
         <div class="lg:col-span-7">
