@@ -9,7 +9,9 @@ const css = readFileSync("src/app/final-site.css", "utf8");
 const html = readFileSync("src/lib/final-site-html.ts", "utf8");
 
 test("all directions CTAs use the owner-supplied Google Maps listing", () => {
-  assert.match(site, /https:\/\/maps\.app\.goo\.gl\/KXwfV8PyMW12WT3X6\?g_st=ac/);
+  assert.match(site, /mapsUrl: "https:\/\/maps\.app\.goo\.gl\/KXwfV8PyMW12WT3X6\?g_st=ac"/);
+  assert.match(site, /gmbUrl: "https:\/\/maps\.app\.goo\.gl\/KXwfV8PyMW12WT3X6\?g_st=ac"/);
+  assert.match(site, /mapsReviewUrl: "https:\/\/share\.google\/12Pqrwl3lJq4mL75p"/);
   assert.match(site, /mapsEmbed: "https:\/\/www\.google\.com\/maps\?q=Red\+Apple\+Mobile\+Repair\+Store\+Halasuru\+Bengaluru/);
 });
 
