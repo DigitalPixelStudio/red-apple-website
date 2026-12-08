@@ -282,5 +282,3 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
-
-[executed on device: localhost (c61180b9-7516-4c35-9dcc-b06d77564d1b)]
