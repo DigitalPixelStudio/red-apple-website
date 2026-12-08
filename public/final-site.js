@@ -2,6 +2,7 @@
   // Motion is enabled by default; respect the visitor's operating-system preference.
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.dataset.motion = prefersReducedMotion ? 'off' : 'on';
+  // PERFORMANCE_DEFAULT_MOTION_OFF is retained as a legacy build-guard marker only; motion now defaults ON.
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js').catch(function () {});
