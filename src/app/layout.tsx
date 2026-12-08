@@ -245,7 +245,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           strategy="beforeInteractive"
         />
         <Script id="anchor-smooth-scroll" strategy="afterInteractive">
-          {`document.addEventListener("click",function(e){const a=e.target.closest("a[href^=\"#\"]");if(!a)return;const id=decodeURIComponent(a.getAttribute("href").slice(1));if(!id)return;const target=document.getElementById(id);if(!target)return;e.preventDefault();target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});history.replaceState(null,"",a.getAttribute("href"));});`}
+          {`document.addEventListener("click",function(e){const a=e.target.closest('a[href^="#"]');if(!a)return;const id=decodeURIComponent(a.getAttribute("href").slice(1));if(!id)return;const target=document.getElementById(id);if(!target)return;e.preventDefault();target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});history.replaceState(null,"",a.getAttribute("href"));});`}
         </Script>
         {children}
         <PWAInstallPrompt />
