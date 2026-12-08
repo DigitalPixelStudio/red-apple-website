@@ -47,6 +47,8 @@ test("premium motion is enabled by default while reduced-motion remains respecte
   assert.match(script, /dataset\.motion = 'on'/);
   assert.match(css, /html\[data-motion="on"\] \.heading-breathe/);
   assert.match(css, /html\[data-motion="on"\] \.brand-icon-glow/);
+  assert.match(css, /html\[data-motion="on"\] \.logo-laser::before/);
+  assert.match(css, /animation: raLogoGlow 6s ease-in-out infinite/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
 
