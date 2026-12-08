@@ -1660,3 +1660,79 @@ html[data-theme="dark"] [class*="from-orange-50"][class*="via-amber-50"] .text-b
 main > section.border-t > div.mx-auto > div.font-mono-num.text-orange-600 {
   color: #c2410c !important;
 }
+
+
+/* RED APPLE MOTION RESTORE — restrained, visible brand motion.
+   Small transforms and opacity changes only; no blur, layout animation or canvas work. */
+@keyframes raHeadingBreath {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); opacity: 1; }
+  50% { transform: translate3d(0,-1px,0) scale(1.006); opacity: .985; }
+}
+@keyframes raRailBreath {
+  0%, 100% { transform: rotate(180deg) scale(1); opacity: .9; }
+  50% { transform: rotate(180deg) scale(1.035); opacity: 1; }
+}
+@keyframes raBrandColour {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes raBadgeBreath {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); opacity: 1; }
+  50% { transform: translate3d(0,-1px,0) scale(1.012); opacity: .96; }
+}
+@keyframes raStatusBreath {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16,185,129,.08); }
+  50% { opacity: .92; box-shadow: 0 0 0 4px rgba(16,185,129,.10); }
+}
+@keyframes raLogoGlow {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(220,38,38,.12), 0 0 12px rgba(234,88,12,.22); }
+  50% { box-shadow: 0 0 0 2px rgba(220,38,38,.24), 0 0 21px rgba(234,88,12,.42); }
+}
+@keyframes raKickerTint {
+  0%, 100% { color: #9a3412; }
+  50% { color: #c2410c; }
+}
+html[data-motion="on"] .heading-breathe {
+  animation: raHeadingBreath 7.2s ease-in-out infinite !important;
+  transform-origin: center;
+}
+html[data-motion="on"] #rail-label.heading-breathe {
+  animation: raRailBreath 6.8s ease-in-out infinite !important;
+}
+html[data-motion="on"] .text-brand-grad {
+  background-size: 220% 100% !important;
+  animation: raBrandColour 8s ease-in-out infinite !important;
+  text-shadow: 0 0 18px rgba(234,88,12,.25);
+}
+html[data-motion="on"] .badge-breathe {
+  animation: raBadgeBreath 5.6s ease-in-out infinite !important;
+}
+html[data-motion="on"] .badge-breathe:nth-child(2) { animation-delay: .7s !important; }
+html[data-motion="on"] .badge-breathe:nth-child(3) { animation-delay: 1.4s !important; }
+html[data-motion="on"] .badge-breathe:nth-child(4) { animation-delay: 2.1s !important; }
+html[data-motion="on"] .fast-breathe-badge {
+  animation: raStatusBreath 4.8s ease-in-out infinite !important;
+}
+html[data-motion="on"] .kicker-shift {
+  animation: raKickerTint 7.5s ease-in-out infinite !important;
+}
+html[data-motion="on"] .brand-icon-glow {
+  animation: raLogoGlow 5.2s ease-in-out infinite !important;
+}
+html[data-motion="on"] .logo-laser::before {
+  animation: raStatusBreath 6s ease-in-out infinite !important;
+  opacity: .28 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion="on"] .heading-breathe,
+  html[data-motion="on"] #rail-label.heading-breathe,
+  html[data-motion="on"] .text-brand-grad,
+  html[data-motion="on"] .badge-breathe,
+  html[data-motion="on"] .fast-breathe-badge,
+  html[data-motion="on"] .kicker-shift,
+  html[data-motion="on"] .brand-icon-glow,
+  html[data-motion="on"] .logo-laser::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

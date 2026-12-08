@@ -1,7 +1,7 @@
 (function () {
-  // Motion defaults ON; only an explicit saved preference or OS reduced-motion
-  // preference disables decorative typography motion. The 3D renderer is untouched.
-  document.documentElement.dataset.motion = 'off'; // PERFORMANCE_DEFAULT_MOTION_OFF
+  // Motion is enabled by default; respect the visitor's operating-system preference.
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.dataset.motion = prefersReducedMotion ? 'off' : 'on';
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('/sw.js').catch(function () {});
@@ -1190,9 +1190,9 @@
       });
 
 
-      // Motion defaults ON for the premium experience; preserve OS reduced-motion accessibility.
+      // Keep the premium motion system enabled unless the OS requests reduced motion.
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.dataset.motion = 'off';
+        document.documentElement.dataset.motion = 'on';
         document.dispatchEvent(new Event('ra-motion-change'));
       }
       // Premium typography motion: accent colour and subtle breathing only while visible.
